@@ -1653,7 +1653,7 @@ addEventListener('resize',()=>{if(realResize())sizeSc()});addEventListener('orie
 const QS=$('quote'),QBG=$('qbg');
 function quote(){const r=QS.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;const p=lin(vh*.85,vh*.15-r.height*.25,r.top);
 const n=Math.round(p*QW.length*1.15);if(n!==qp){qp=n;QW.forEach((w,i)=>w.classList.toggle('on',i<n))}
-if(!RM)QBG.style.transform=`translate3d(0,${((r.top+r.height/2-vh/2)*-.12).toFixed(1)}px,0) scale(1.05)`}
+QBG.style.transform=`translate3d(0,${RM?0:((r.top+r.height/2-vh/2)*-.06).toFixed(1)}px,0) rotate(${document.documentElement.dir==='rtl'?1.6:-1.6}deg)`}
 /* boucle unique, douce */
 const CUR=$('cur');let ux=-100,uy=-100,ax=-100,ay=-100;
 var LSC=-1,SCF=1,SDIRTY=1;addEventListener('scroll',()=>{SDIRTY=1},{passive:true});addEventListener('resize',()=>{SDIRTY=1;SCF=1});
@@ -1976,6 +1976,27 @@ main #lettres.pan>div:hover:before,main #apropos .cols .col:hover:before,main #e
 /* avancement : fond vert foncé simple (sans photo) */
 main #rouleau .prog,main #rouleau .prog:hover{background:linear-gradient(180deg,rgba(18,56,32,.55),rgba(6,22,12,.6))!important}
 main #rouleau .prog:before{display:none!important}
+/* Nos Chayalim et la fin : même vert foncé que le bloc d'avancement */
+#chayalim,section.fin,footer{background:linear-gradient(180deg,#0b2414 0%,#071a0e 55%,#04110a 100%)!important}
+#chayalim:before,section.fin:before{display:none!important}
+/* « En leur honneur » : vrai parchemin ancien + photo collée au mur avec du scotch */
+section.quote{background:url(img/parchemin-mur.webp) 50% 50%/cover no-repeat,#e6d3ab!important}
+section.quote .qbg{padding:12px 12px 14px!important;background:#fbf7ee!important;border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 3px rgba(60,40,18,.22),0 18px 36px rgba(70,46,18,.28),0 40px 70px rgba(70,46,18,.16)!important;overflow:visible!important}
+section.quote .qbg img{border-radius:1px;filter:saturate(.96) contrast(1.02)!important}
+section.quote .qbg:before,section.quote .qbg:after{content:""!important;display:block!important;position:absolute!important;inset:auto!important;z-index:3!important;width:118px;height:34px;border:0!important;pointer-events:none;background:linear-gradient(180deg,rgba(246,238,214,.78),rgba(232,220,190,.72))!important;box-shadow:none;-webkit-clip-path:polygon(0 8%,4% 0,9% 10%,14% 1%,19% 9%,24% 0,29% 8%,100% 4%,96% 92%,91% 100%,86% 90%,81% 100%,76% 91%,71% 100%,66% 92%,0 96%);clip-path:polygon(0 8%,4% 0,9% 10%,14% 1%,19% 9%,24% 0,29% 8%,100% 4%,96% 92%,91% 100%,86% 90%,81% 100%,76% 91%,71% 100%,66% 92%,0 96%);filter:drop-shadow(0 1px 1px rgba(60,40,18,.18));opacity:.95;transform:none}
+section.quote .qbg:before{top:-15px!important;left:-34px!important;transform:rotate(-38deg)!important}
+section.quote .qbg:after{top:-15px!important;right:-34px!important;left:auto!important;transform:rotate(36deg)!important}
+/* textes accordés au parchemin */
+section.quote>.eb{color:#6b4e2c!important}
+section.quote>.eb:before{background:#8c6a40!important}
+section.quote q{color:#2a1b0c!important}
+section.quote q .w{color:rgba(42,27,12,.2)!important}
+section.quote q .w.on{color:#2a1b0c!important}
+section.quote q .w.on.gw{color:#7a3a17!important}
+section.quote q:before,section.quote q:after{color:#7a3a17!important}
+section.quote>p{color:#5b4428!important}
+section.quote>p:after{background:linear-gradient(90deg,#5b3a18,transparent)!important}
+[dir=rtl] section.quote>p:after{background:linear-gradient(270deg,#5b3a18,transparent)!important}
 </style>
 <div id="ot-consent" role="dialog" aria-live="polite" aria-label="Cookies">
 <p id="ot-consent-t"></p>
