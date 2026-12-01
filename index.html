@@ -1028,7 +1028,7 @@ header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 <div id="ld" aria-hidden="true"><div class="ld-t"><span>Otiyot · אותיות</span><span data-i="h_eb">Un Sefer Torah pour nos soldats</span></div>
 <div><div class="ld-c"><span class="ld-n" id="ldn">0</span><img class="ld-e" src="img/05.webp" alt=""><span class="ld-a">א</span></div><span class="ld-b"><i></i></span></div></div>
 <div id="cur" aria-hidden="true"></div>
-<header><button class="logo lgc" onclick="home()" aria-label="Otiyot — אותיות"><span class="la">Otiyot</span><span class="lh">אותיות</span></button>
+<header><div class="logo lgc"><button type="button" class="la" onclick="logoLang('fr')" lang="fr" aria-label="Otiyot — Français">Otiyot</button><button type="button" class="lh" onclick="logoLang('he')" lang="he" aria-label="אותיות — עברית">אותיות</button></div>
 <nav class="top"><a href="#apropos" data-i="n_ab">À propos</a><a href="#rouleau" data-i="n_buy">Acheter une lettre</a><a href="#chayalim" data-i="n_ch">Nos soldats</a><a href="#sefer" data-i="n_sf">Notre Sefer Torah</a><a href="#contact" data-i="n_ct">Contact</a></nav>
 <div class="lg"></div>
 <button class="btn gf hcta" onclick="jump('rouleau')"><span class="l" data-i="cta">Faire la mitsva</span><span class="s" data-i="cta_s">Faire la mitsva</span></button>
@@ -1059,11 +1059,11 @@ header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 
 
 <div class="pan" id="lettres">
-<div class="rv pfree"><span class="eb" data-i="p_free">Montant libre</span><label class="amt"><span>₪</span><input id="fa" type="number" inputmode="numeric" min="1" max="100000" step="1" data-p="fa_ph" onkeydown="if(event.key==='Enter')giveFree()" placeholder="Votre montant"></label><div class="sug" id="sug"><button type="button" data-v="26"><b>26 ₪</b><span data-i="p1">Une lettre</span></button><button type="button" data-v="613"><b>613 ₪</b><span data-i="p2">Une ligne</span></button></div><button class="btn gf" onclick="giveFree()" data-i="give">Donner</button></div>
 <div class="rv"><span class="eb" data-i="p1">Une lettre</span><span class="n">26 ₪</span><button class="btn" onclick="pick()" data-i="buy">Acheter</button></div>
 <div class="rv"><span class="eb" data-i="p2">Une ligne</span><span class="n">613 ₪</span><button class="btn" onclick="pick(1)" data-i="buyl">Acheter la ligne</button></div>
 <div class="rv pbig"><span class="eb" data-i="p_col">Une colonne · Amoud</span><span class="n">31 800 ₪</span><span class="pdesc" data-i="p_cold">Une colonne entière du Sefer Torah, à votre nom.</span><span class="disc" data-i="p_cdisc">−18,46 %</span><button class="btn" onclick="chooseCol()" data-i="p_colb">Acheter la colonne</button></div>
 <div class="rv pbig"><span class="eb" data-i="p_par">Une paracha complète</span><span class="n"><small class="pfrom" data-i="p_from">dès</small> <bdi id="pmin"></bdi></span><span class="pdesc pgold" data-i="p_pard">Votre nom inscrit sur la couverture du Sefer Torah.</span><span class="disc" data-i="p_pdisc">−14,17 %</span><button class="btn" onclick="choosePar()" data-i="p_parb">Choisir la paracha</button></div>
+<div class="rv pfree"><span class="eb" data-i="p_free">Montant libre</span><label class="amt"><span>₪</span><input id="fa" type="number" inputmode="numeric" min="1" max="100000" step="1" data-p="fa_ph" onkeydown="if(event.key==='Enter')giveFree()" placeholder="Votre montant"></label><div class="sug" id="sug"><button type="button" data-v="26"><b>26 ₪</b><span data-i="p1">Une lettre</span></button><button type="button" data-v="613"><b>613 ₪</b><span data-i="p2">Une ligne</span></button></div><button class="btn gf" onclick="giveFree()" data-i="give">Donner</button></div>
 </div>
 <section id="apropos">
 <div class="hd rv"><span class="eb g" data-i="ab_eb">Le projet</span><h2 data-i="ab_h">Un Sefer Torah écrit<br>par tout un peuple</h2></div>
@@ -1160,7 +1160,7 @@ add:['Ajouter au panier · 26 ₪','Add to basket · ₪26','הוסף לסל · 
 inc:['Cette lettre est dans votre panier','This letter is in your basket','האות הזו בסל שלכם'],rm:['Retirer du panier','Remove from basket','הסר מהסל'],look:['Voir le rouleau','See the scroll','לגלילה'],li:['Touchez une lettre du rouleau, puis choisissez « Toute la ligne ».','Touch a letter on the scroll, then choose “The whole line”.','לחצו על אות בגלילה ואז בחרו ״השורה כולה״.'],
 cl:['lettre','letter','אות'],cls:['lettres','letters','אותיות'],clr:['Vider','Clear','ריקון'],cpay:['Payer','Pay','תשלום'],payh:['Paiement','Payment','תשלום'],pline:['Ligne · % lettres','Line · % letters','שורה · % אותיות'],plet:['Lettre','Letter','אות'],total:['Total','Total','סה״כ'],
 cn:['Numéro de carte','Card number','מספר כרטיס'],ce:['Expiration','Expiry','תוקף'],cm:['E-mail pour le reçu','E-mail for the receipt','אימייל לקבלה'],pbtn:['Payer','Pay','לשלם'],proc:['Traitement…','Processing…','מעבד…'],sim:['Simulation : aucune donnée n’est envoyée ni enregistrée.','Simulation: no data is sent or stored.','הדגמה: שום מידע לא נשלח או נשמר.'],
-p_free:['Montant libre','Free amount','סכום חופשי'],fa_ph:['Votre montant','Your amount','הסכום שלכם'],give:['Donner','Give','לתרום'],gift:['Don libre','Free donation','תרומה חופשית'],gadd:['Ajouter','Add','הוסף'],ok_g:['Votre don libre de % ₪ a bien été reçu.','Your free donation of ₪% has been received.','תרומתכם החופשית בסך % ₪ התקבלה.'],
+p_free:['Don libre','Free donation','תרומה חופשית'],fa_ph:['Votre montant','Your amount','הסכום שלכם'],give:['Donner','Give','לתרום'],gift:['Don libre','Free donation','תרומה חופשית'],gadd:['Ajouter','Add','הוסף'],ok_g:['Votre don libre de % ₪ a bien été reçu.','Your free donation of ₪% has been received.','תרומתכם החופשית בסך % ₪ התקבלה.'],
 nv_prev:['Colonne précédente','Previous column','העמודה הקודמת'],nv_next:['Colonne suivante','Next column','העמודה הבאה'],nv_sl:['Position dans le Sefer Torah','Position in the Sefer Torah','מיקום בספר התורה'],nv_par:['Choisir une parasha','Choose a parasha','בחרו פרשה'],nv_go:['Lettre n°','Letter no.','אות מס׳'],nv_gol:['Aller à cette lettre','Go to this letter','עברו לאות זו'],nv_col:['Colonne','Column','עמודה'],nv_line:['ligne','line','שורה'],nv_drag:['Faites glisser le rouleau, utilisez les flèches ou choisissez une parasha : du début de Béréchit à la fin de Devarim.','Drag the scroll, use the arrows or pick a parasha: from the start of Bereshit to the end of Devarim.','גררו את הגלילה, השתמשו בחצים או בחרו פרשה: מתחילת בראשית ועד סוף דברים.'],scl:['Rouleau du Sefer Torah : flèches gauche et droite pour le dérouler, Entrée pour choisir une lettre.','Sefer Torah scroll: left and right arrow keys to unroll it, Enter to choose a letter.','גלילת ספר התורה: חצים ימינה ושמאלה לגלילה, Enter לבחירת אות.'],wa:['Nous écrire sur WhatsApp','Message us on WhatsApp','כתבו לנו בוואטסאפ'],
 ok_h:['Toda raba !','Toda raba!','תודה רבה!'],ok1:['Votre lettre est inscrite dans le Sefer Torah, au nom de','Your letter is inscribed in the Sefer Torah, in the name of','האות שלכם נכתבה בספר התורה, על שם'],okn:['lettres sont inscrites dans le Sefer Torah, au nom de','letters are inscribed in the Sefer Torah, in the name of','אותיות נכתבו בספר התורה, על שם'],oko:['et des autres personnes indiquées','and the other people named','ושאר האנשים שצוינו']};
 let lang='fr';const LI={fr:0,en:1,he:2},LOC={fr:'fr-FR',en:'en-GB',he:'he-IL'};
@@ -1590,6 +1590,7 @@ function inStory(){const y=scrollY;return y>=STORY.offsetTop-2&&y<=STORY.offsetT
 const storyY=p=>STORY.offsetTop+(STORY.offsetHeight-VHP())*p;
 /* stabilisation uniquement à la fin du déroulé : on n'y reste jamais à moitié ouvert */
 addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY){lastDir=y>lastY?1:-1;lastY=y}clearTimeout(idleT);idleT=setTimeout(()=>{if(tweening||AUTO||RM)return;const p=storyP();if(p>.745&&p<.915){if(lastDir>0)tweenTo(rollY(),700);else tweenTo(storyY(.74),600)}},180)},{passive:true});
+function logoLang(l){setLang(l);try{localStorage.setItem('otiyot-lang',l)}catch(e){}home()}
 function home(){menu(0);tweenTo(0,RM?0:Math.min(1800,500+scrollY*.12))}
 function flashSc(){const sh=document.querySelector('.stick .sheet');if(!sh)return;sh.classList.remove('flash');void sh.offsetWidth;sh.classList.add('flash')}
 function jump(id){menu(0);if(id==='rouleau')setTimeout(flashSc,Math.min(2100,700+Math.abs(rollY()-scrollY)*.18)+100);if(id==='rouleau'&&AUTO){AT0=performance.now()-16500;STORY.scrollIntoView({behavior:'smooth'});return}if(id==='rouleau'){const y=rollY();tweenTo(y,RM?0:Math.min(2000,700+Math.abs(y-scrollY)*.18));return}const el=$(id);if(!el)return home();el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
@@ -1625,7 +1626,7 @@ function scene(p,now){
 const LS=LSq(),desk=innerWidth>900||LS,W=STK.clientWidth,Hs=STK.clientHeight;
 /* pose libre */
 const sm2=Hs<720,Hpx=desk?Math.min(Hs*(LS?.66:.72),660):Math.min(Hs*(sm2?.37:.42),370);
-let X=W/2+(desk?((LS?.2:.15)*(1-sm(.33,.41,p))-.17*sm(.33,.41,p)*(1-sm(.53,.61,p)))*W:0);
+const RTLD=desk&&!LS&&H.dir==='rtl';let X=W/2+(RTLD?-(.15*(1-sm(.33,.41,p))+.17*sm(.33,.41,p))*(1-sm(.53,.61,p))*W:desk?((LS?.2:.15)*(1-sm(.33,.41,p))-.17*sm(.33,.41,p)*(1-sm(.53,.61,p)))*W:0);
 let Y=Hs*(desk?(LS?.56:.57):sm2?.315:.355)+(RM||!desk?0:0*(1-sm(.6,.7,p)));
 let S=Hpx*(1+sm(.53,.62,p)*.05),E=.1;
 /* alignement exact sur le rouleau interactif */
@@ -1895,6 +1896,32 @@ html.gxo,html.gxo body{overflow:hidden}
 .stick .glow{display:none!important}
 .stick .sheet{background:radial-gradient(130% 120% at 50% 45%,rgba(255,248,230,.55) 0%,rgba(255,248,230,0) 55%),linear-gradient(90deg,rgba(120,84,40,.28) 0,rgba(120,84,40,0) 7%,rgba(120,84,40,0) 93%,rgba(120,84,40,.28) 100%),linear-gradient(180deg,rgba(150,110,60,.22) 0,rgba(150,110,60,0) 9%,rgba(150,110,60,0) 91%,rgba(150,110,60,.24) 100%),url(img/04.webp) 0 0/420px repeat,#efe0bf!important}
 @media(min-aspect-ratio:4/5){.stick:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,10,5,.42) 0,rgba(2,10,5,.12) 34%,transparent 50%,transparent 62%,rgba(2,10,5,.18) 100%)}}
+
+/* ===== V11 ===== */
+/* logo : « Otiyot » = français, « אותיות » = hébreu */
+.logo.lgc{display:flex;align-items:baseline}
+.logo.lgc button{background-color:transparent;border:0;padding:0;margin:0;cursor:pointer;line-height:1}
+@media(min-aspect-ratio:4/5){html[dir=rtl] .stick:before{background:linear-gradient(270deg,rgba(2,10,5,.42) 0,rgba(2,10,5,.12) 34%,transparent 50%,transparent 62%,rgba(2,10,5,.18) 100%)!important}}
+.logo.lgc button:focus-visible{outline:1px solid var(--sil,#d6dbdc);outline-offset:4px;border-radius:4px}
+/* hébreu, ordinateur : les textes de l'ouverture toujours à droite */
+@media(min-width:901px){
+ html[dir=rtl]:not(.ls) .stick .cap.c0,html[dir=rtl]:not(.ls) .stick .cap.c1,html[dir=rtl]:not(.ls) .stick .cap.c2,html[dir=rtl]:not(.ls) .stick .cap.c4{left:auto!important;right:var(--px)!important;text-align:start!important}
+ html[dir=rtl]:not(.ls) .stick .cap.c2 .body{margin-inline-start:0!important}
+}
+/* tarifs : petits carrés en haut, « Don libre » en grand en bas */
+@media(min-width:901px){
+ #lettres.pan{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #lettres.pan>div{grid-column:auto!important}
+ #lettres.pan>div .n{font-size:clamp(34px,3.2vw,50px)}
+ #lettres.pan>div .pdesc{font-size:13px}
+ #lettres.pan>div.pfree{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:clamp(24px,3vw,48px);row-gap:18px;padding:34px clamp(28px,3vw,44px) 36px!important}
+ #lettres.pan>div.pfree .eb{grid-column:1/-1}
+ #lettres.pan>div.pfree .amt{grid-column:1}
+ #lettres.pan>div.pfree .amt input{font-size:clamp(44px,4.4vw,68px)}
+ #lettres.pan>div.pfree .amt input::placeholder{font-size:22px}
+ #lettres.pan>div.pfree .sug{grid-column:1;max-height:none;opacity:1;transform:none}
+ #lettres.pan>div.pfree>.btn{grid-column:2;grid-row:2;align-self:end;margin:0;min-width:200px;justify-content:center}
+}
 </style>
 <div id="ot-consent" role="dialog" aria-live="polite" aria-label="Cookies">
 <p id="ot-consent-t"></p>
