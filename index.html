@@ -1944,6 +1944,34 @@ header .hcta.btn.gf:focus-visible,.stick .cap.c0 .cta .btn.gf:focus-visible,.btn
 #lettres.pan .btn:not(.gf){border-color:rgba(240,242,241,.85)!important;color:#f3f5f4!important;border-radius:99px}
 #lettres.pan .amt{border-color:rgba(232,236,234,.55)!important}
 #apropos .cols .col p{color:#b9c0bd!important}
+/* ===== cartes velours : zoom + velours qui bouge au toucher (toutes les cartes) ===== */
+main #lettres.pan>div,main #apropos .cols .col,main #etapes .cols .col,main #rouleau .prog{position:relative;isolation:isolate;overflow:hidden;background:#020604!important;border:1px solid rgba(232,236,234,.72)!important;border-radius:28px!important;box-shadow:0 18px 44px rgba(0,0,0,.45)!important;transition:transform .7s cubic-bezier(.2,.7,.2,1),border-color .5s,box-shadow .7s,opacity .9s!important;will-change:transform}
+main #lettres.pan>div:before,main #apropos .cols .col:before,main #etapes .cols .col:before,main #rouleau .prog:before{content:""!important;display:block!important;position:absolute!important;inset:-6%!important;height:auto!important;z-index:-1!important;border-radius:0!important;opacity:1!important;transform:scale(1) translate3d(0,0,0)!important;transform-origin:60% 60%;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)!important;background:linear-gradient(180deg,rgba(2,14,7,.64) 0%,rgba(2,14,7,.4) 42%,rgba(2,14,7,.52) 100%),url(img/velours-carte.webp) 50% 50%/cover no-repeat!important;pointer-events:none}
+main #lettres.pan>div:nth-child(2n):before,main #apropos .cols .col:nth-child(2n):before,main #etapes .cols .col:nth-child(2n):before{background-position:0 0,30% 70%!important}
+main #lettres.pan>div:nth-child(3n):before,main #apropos .cols .col:nth-child(3n):before,main #etapes .cols .col:nth-child(3n):before{background-position:0 0,80% 20%!important}
+main #rouleau .prog:before{background:linear-gradient(90deg,rgba(2,14,7,.7) 0%,rgba(2,14,7,.48) 55%,rgba(2,14,7,.6) 100%),url(img/velours-carte.webp) 50% 60%/cover no-repeat!important}
+main #apropos .cols .col:after,main #etapes .cols .col:after{display:none!important}
+main #lettres.pan>div:hover,main #apropos .cols .col:hover,main #etapes .cols .col:hover,main #rouleau .prog:hover,main .vtc{transform:scale(1.035)!important;border-color:rgba(255,255,255,.96)!important;box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)!important;background:#020604!important;z-index:2}
+main #rouleau .prog:hover{transform:scale(1.015)!important}
+main #lettres.pan>div:hover:before,main #apropos .cols .col:hover:before,main #etapes .cols .col:hover:before,main #rouleau .prog:hover:before,main .vtc:before{transform:scale(1.12) translate3d(-2.2%,1.4%,0)!important;animation:vdrift 7s ease-in-out .6s infinite alternate}
+@keyframes vdrift{0%{transform:scale(1.12) translate3d(-2.2%,1.4%,0)}50%{transform:scale(1.14) translate3d(1.6%,-1%,0)}100%{transform:scale(1.11) translate3d(-.8%,-1.8%,0)}}
+@media (prefers-reduced-motion:reduce){main #lettres.pan>div:hover:before,main .vtc:before{animation:none}}
+/* étapes : même présentation que « Le projet » */
+#etapes .cols .col h3{color:#f1f3f2!important}
+#etapes .cols .col p{color:#b9c0bd!important}
+#etapes .cols .col .no{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:500!important;font-variant-numeric:oldstyle-nums;letter-spacing:0!important;background:linear-gradient(180deg,#fbeac0 0%,#e8c27e 38%,#c9954a 62%,#e7c486 86%,#f6e0ac 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#e2b976!important}
+/* fond noir avec rayons : étapes, Notre Sefer Torah, contact */
+#etapes,#sefer,#contact{background:url(img/fond-noir.webp) 50% 20%/cover no-repeat,#010302!important}
+#etapes:before,#sefer:before,#contact:before{display:none!important}
+/* anneau d'avancement : boule, lettres et goutte en or */
+.rorb circle{fill:#f3d28c!important;filter:drop-shadow(0 0 5px rgba(240,196,110,.95)) drop-shadow(0 0 12px rgba(214,160,70,.6))!important}
+.rlet text{fill:rgba(232,194,122,.82)!important}
+.rtk{stroke:rgba(226,186,112,.42)!important}
+.pgl:after{background:linear-gradient(90deg,transparent,rgba(246,214,140,.95),transparent)!important}
+.prog .pgo em,.prog .pgo span{color:#e9d3a2}
+/* Notre Sefer Torah : noms des familles en or */
+#sefer .hall span{background:linear-gradient(180deg,#fbeac0 0%,#e8c27e 40%,#c9954a 70%,#efcf92 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#e2b976!important;border-color:rgba(226,186,112,.42)!important;font-weight:500}
+#sefer .hall span:hover{border-color:rgba(246,214,140,.8)!important}
 </style>
 <div id="ot-consent" role="dialog" aria-live="polite" aria-label="Cookies">
 <p id="ot-consent-t"></p>
@@ -2017,5 +2045,10 @@ header .hcta.btn.gf:focus-visible,.stick .cap.c0 .cta .btn.gf:focus-visible,.btn
   document.getElementById('ot-consent-y').onclick=function(){close('oui')};
   document.getElementById('ot-consent-n').onclick=function(){close('non')};
 })();
+</script>
+<script>
+/* toucher sur téléphone : la carte zoome et le velours bouge */
+(function(){const SEL='#lettres.pan>div,#apropos .cols .col,#etapes .cols .col,#rouleau .prog';
+document.addEventListener('touchstart',e=>{const c=e.target.closest&&e.target.closest(SEL);if(!c)return;document.querySelectorAll('.vtc').forEach(x=>{if(x!==c)x.classList.remove('vtc')});c.classList.add('vtc');clearTimeout(c._vt);c._vt=setTimeout(()=>c.classList.remove('vtc'),2600)},{passive:true});})();
 </script>
 </body></html>
