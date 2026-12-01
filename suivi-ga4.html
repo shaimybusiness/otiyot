@@ -1,0 +1,89 @@
+<!-- Suivi Google Analytics 4 (Otiyot). Inséré avant </body>. Inactif tant que CONFIG.ga4 est vide. -->
+<style>
+#ot-consent{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));inset-inline-start:16px;z-index:9999;width:min(440px,calc(100vw - 32px));background:rgba(8,26,15,.86);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#cfd4d5;border:1px solid rgba(191,197,199,.22);border-radius:14px;padding:10px 10px 10px 16px;box-shadow:0 12px 32px rgba(0,0,0,.4);font:12.5px/1.45 Inter,Heebo,system-ui,sans-serif;display:none;align-items:center;gap:12px;transition:opacity .6s cubic-bezier(.2,.7,.2,1) .3s,transform .6s cubic-bezier(.2,.7,.2,1) .3s,visibility 0s}
+.ldg #ot-consent{opacity:0;transform:translateY(12px);visibility:hidden;transition:none}
+#ot-consent[dir=rtl]{padding:10px 16px 10px 10px}
+#ot-consent p{margin:0;flex:1;min-width:0}
+#ot-consent div{display:flex;gap:6px;flex:none}
+#ot-consent button{font:500 12px/1 Inter,Heebo,system-ui,sans-serif;letter-spacing:.02em;border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer;border:1px solid rgba(191,197,199,.45);background:transparent;color:#eef1f1;transition:background .25s,border-color .25s}
+#ot-consent button:hover{border-color:#eef1f1}
+#ot-consent button:focus-visible{outline:2px solid #eef1f1;outline-offset:2px}
+#ot-consent button.ok{background:#eef1f1;color:#0e2a19;border-color:#eef1f1}
+#ot-consent button.ok:hover{background:#fff}
+@media (min-width:901px){#ot-consent{inset-inline-start:auto;inset-inline-end:24px;bottom:24px;width:420px}}
+@media (max-width:480px){#ot-consent{inset-inline-start:12px;bottom:max(12px,env(safe-area-inset-bottom));width:calc(100vw - 24px);padding:9px 9px 9px 14px;font-size:12px}#ot-consent button{min-height:40px;padding:0 12px}}
+@media (prefers-reduced-motion:reduce){#ot-consent{transition:none}}
+</style>
+<div id="ot-consent" role="dialog" aria-live="polite" aria-label="Cookies">
+<p id="ot-consent-t"></p>
+<div><button type="button" class="ok" id="ot-consent-y"></button><button type="button" id="ot-consent-n"></button></div>
+</div>
+<script>
+(function(){
+  var ID=(typeof CONFIG!=='undefined'&&CONFIG.ga4)||'';
+  var PX=(typeof CONFIG!=='undefined'&&CONFIG.metaPixel)||'';   // numéro du pixel Meta (vide = pixel inactif)
+  var sent={};
+  // Équivalents Meta des moments clés (publicité Facebook / Instagram).
+  var META={rouleau_ouvert:'ViewContent',lettre_choisie:'AddToCart',paiement_commence:'InitiateCheckout'};
+  // Pixel Meta : chargé UNIQUEMENT après « Accepter » (RGPD).
+  function loadPixel(){
+    if(!PX||window.fbq)return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',PX);fbq('track','PageView');
+  }
+  // Envoie un événement à GA4. once=true : une seule fois par visite.
+  window.otTrack=function(name,params,once){
+    if(once){if(sent[name])return;sent[name]=1}
+    if(window.gtag)window.gtag('event',name,params||{});
+    if(window.fbq&&META[name]){var p=params||{};
+      window.fbq('track',META[name],p.montant?{value:p.montant,currency:p.currency||'ILS'}:{})}
+  };
+  // Les moments clés du parcours, branchés sur les fonctions du site.
+  function wrap(fn,before){
+    var f=window[fn];if(typeof f!=='function')return;
+    window[fn]=function(){try{before.apply(this,arguments)}catch(e){}return f.apply(this,arguments)};
+  }
+  wrap('choose',function(i){otTrack('lettre_choisie',{lettre:i})});
+  wrap('pick',function(line){if(line)otTrack('lettre_choisie',{hasard:'ligne'})});
+  wrap('pay',function(){if(typeof cart!=='undefined'&&cart.length)otTrack('paiement_commence',{montant:typeof tot==='function'?tot():0,currency:'ILS'})});
+  var r=document.getElementById('rouleau');
+  if(r&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)otTrack('rouleau_ouvert',{},true)})},{threshold:.35}).observe(r);
+  }
+  if(!ID)return;
+
+  // Google Analytics, avec consentement (RGPD) : rien n'est stocké avant « Accepter ».
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments)};
+  var KEY='otiyot-consent',choix=null;
+  try{choix=localStorage.getItem(KEY)}catch(e){}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:choix==='oui'?'granted':'denied'});
+  gtag('js',new Date());
+  gtag('config',ID);
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ID);document.head.appendChild(s);
+
+  if(choix==='oui')loadPixel();
+  var T=PX?{
+    fr:['Nous mesurons les visites (Google Analytics) et l’efficacité de nos publicités (Meta) pour améliorer le site. Acceptez-vous ?','Accepter','Refuser'],
+    en:['We measure visits (Google Analytics) and the reach of our ads (Meta) to improve this site. Do you accept?','Accept','Decline'],
+    he:['אנו מודדים ביקורים (Google Analytics) ואת יעילות הפרסומות שלנו (Meta) כדי לשפר את האתר. האם אתם מסכימים?','מסכים','לא מסכים']
+  }:{
+    fr:['Nous mesurons les visites (Google Analytics) pour améliorer le site. Acceptez-vous ?','Accepter','Refuser'],
+    en:['We measure visits (Google Analytics) to improve this site. Do you accept?','Accept','Decline'],
+    he:['אנו מודדים ביקורים (Google Analytics) כדי לשפר את האתר. האם אתם מסכימים?','מסכים','לא מסכים']
+  };
+  var box=document.getElementById('ot-consent');
+  function txt(){var l=(document.documentElement.lang||'fr').slice(0,2),t=T[l]||T.fr;box.dir=l==='he'?'rtl':'ltr';
+    document.getElementById('ot-consent-t').textContent=t[0];document.getElementById('ot-consent-y').textContent=t[1];document.getElementById('ot-consent-n').textContent=t[2]}
+  function close(v){try{localStorage.setItem(KEY,v)}catch(e){}box.style.display='none';
+    if(v==='oui'){gtag('consent','update',{analytics_storage:'granted'});loadPixel()}else gtag('consent','update',{analytics_storage:'denied'})}
+  txt();if(!choix)box.style.display='flex';
+  window.otConsent=function(){txt();box.style.display='flex';document.getElementById('ot-consent-y').focus()};
+  var ckb=document.getElementById('ckb');if(ckb)ckb.hidden=false;
+  new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  document.getElementById('ot-consent-y').onclick=function(){close('oui')};
+  document.getElementById('ot-consent-n').onclick=function(){close('non')};
+})();
+</script>

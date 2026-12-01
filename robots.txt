@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /suivi-ga4.html
+
+Sitemap: https://otiyot613.vercel.app/sitemap.xml
