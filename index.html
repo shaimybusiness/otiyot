@@ -1927,12 +1927,14 @@ html.gxo,html.gxo body{overflow:hidden}
 .btn.gf:hover,header .hcta.btn.gf:hover,.stick .cap.c0 .cta .btn.gf:hover{background:linear-gradient(180deg,#b4bbbd 0%,#d8dcdd 18%,#f3f5f5 36%,#ffffff 50%,#f6f8f8 62%,#d9dddd 82%,#b0b7b9 100%)!important;color:#04120a!important;box-shadow:0 12px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(60,68,70,.3)!important}
 header .hcta.btn.gf:focus-visible,.stick .cap.c0 .cta .btn.gf:focus-visible,.btn.gf:focus-visible{outline:1px solid #e9ecec;outline-offset:3px}
 /* cartes « satin noir » : prix et « Le projet » (comme la photo de référence) */
-#rouleau,#apropos{background:#010302!important}
+#rouleau,#apropos{background:url(img/fond-noir.webp) 50% 0/cover no-repeat,#010302!important}
+#apropos{background-position:50% 30%!important}
 #rouleau:before,#apropos:before{display:none!important}
-#lettres.pan>div,#apropos .cols .col{background:url(img/satin.webp) 100% 100%/cover no-repeat,#020604!important;border:1px solid rgba(232,236,234,.72)!important;border-radius:28px!important;box-shadow:0 18px 44px rgba(0,0,0,.45)!important}
-#lettres.pan>div:nth-child(2n),#apropos .cols .col:nth-child(2n){background:url(img/satin.webp) 0 100%/cover no-repeat,#020604!important}
-#lettres.pan>div:hover,#apropos .cols .col:hover{background:url(img/satin.webp) 100% 100%/cover no-repeat,#020604!important;border-color:rgba(255,255,255,.95)!important}
-#lettres.pan>div:nth-child(2n):hover,#apropos .cols .col:nth-child(2n):hover{background:url(img/satin.webp) 0 100%/cover no-repeat,#020604!important}
+#lettres.pan>div,#apropos .cols .col{background:linear-gradient(180deg,rgba(2,14,7,.64) 0%,rgba(2,14,7,.4) 42%,rgba(2,14,7,.52) 100%),url(img/velours-carte.webp) 50% 50%/cover no-repeat,#020604!important;border:1px solid rgba(232,236,234,.72)!important;border-radius:28px!important;box-shadow:0 18px 44px rgba(0,0,0,.45)!important}
+#lettres.pan>div:nth-child(2n),#apropos .cols .col:nth-child(2n){background-position:0 0,30% 70%,0 0!important}
+#lettres.pan>div:nth-child(3n),#apropos .cols .col:nth-child(3n){background-position:0 0,80% 20%,0 0!important}
+#lettres.pan>div:hover,#apropos .cols .col:hover{background:linear-gradient(180deg,rgba(2,14,7,.52) 0%,rgba(2,14,7,.28) 42%,rgba(2,14,7,.42) 100%),url(img/velours-carte.webp) 50% 50%/cover no-repeat,#020604!important;border-color:rgba(255,255,255,.95)!important}
+
 #lettres.pan>div:before{display:none!important}
 #lettres.pan .eb,#apropos .cols .col h3{color:#f1f3f2!important}
 #lettres.pan .eb{letter-spacing:.24em!important}
