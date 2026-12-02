@@ -2174,4 +2174,7 @@ function sync(){const im=document.querySelector('#sbg img');if(!im)return;const 
 function go(){sync();v.src=m?'img/soldats-m.mp4':'img/soldats.mp4';v.preload='auto';v.addEventListener('playing',()=>v.classList.add('on'),{once:true});const p=v.play();if(p&&p.catch)p.catch(()=>{})}
 addEventListener('resize',sync);
 if(document.readyState==='complete')setTimeout(go,600);else addEventListener('load',()=>setTimeout(go,600));
-document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();else if(v.src)v.play().catch(()=>{})});})();</script></body></html>
+document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();else if(v.src)v.play().catch(()=>{})});})();</script><script>(function(){const v=document.getElementById('vpub');if(!v)return;
+const FR='otiyot-pub.mp4?v=13',HE='otiyot-pub-he.mp4?v=1';
+function pick(){const want=(document.documentElement.lang||'fr').slice(0,2)==='he'?HE:FR;if(v.getAttribute('src')===want)return;const was=!v.paused;v.setAttribute('src',want);v.load();if(was){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
+pick();new MutationObserver(pick).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script></body></html>
