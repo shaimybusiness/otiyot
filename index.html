@@ -1617,7 +1617,7 @@ let cur='';secs.forEach(([id,e])=>{if(e&&e.getBoundingClientRect().top<vh*.4)cur
 
 /* ===== scène : le Sefer Torah tourne, puis s'ouvre ===== */
 const STK=$('stick'),NV=$('nv'),STORY=$('top'),CAPS=[[$('c0'),-1,.12],[$('c1'),.17,.35],[$('c2'),.38,.53],[$('c3'),.58,.75],[$('c4'),.8,1.4]],RAIL=[...$('rail').children];
-const dust=$('dust'),HLX='אבגדהוזחטיכלמנסעפצקרשת';if(!RM)for(let i=0;i<(innerWidth>900?12:8);i++){const e=document.createElement('span');e.className='lt';e.textContent=HLX[Math.random()*22|0];const r=Math.random(),z=r<.7?10+Math.random()*12:r<.93?22+Math.random()*12:34+Math.random()*12,T=26+Math.random()*24;e.style.cssText=`left:${(3+Math.random()*94).toFixed(1)}%;font-size:${z.toFixed(0)}px;--o:${(.08+Math.min(z,46)/46*.14).toFixed(3)};--t:${T.toFixed(1)}s;--dl:-${(Math.random()*T).toFixed(1)}s;--sx:${(Math.random()*60-30).toFixed(0)}px;--dx:${(Math.random()*120-60).toFixed(0)}px;--r0:${(Math.random()*24-12).toFixed(0)}deg;--r1:${(Math.random()*36-18).toFixed(0)}deg`;dust.appendChild(e)}
+const dust=$('dust'),HLX='אבגדהוזחטיכלמנסעפצקרשת';if(!RM)for(let i=0;i<(innerWidth>900?17:11);i++){const e=document.createElement('span');e.className='lt';e.textContent=HLX[Math.random()*22|0];const r=Math.random(),z=r<.7?10+Math.random()*12:r<.93?22+Math.random()*12:34+Math.random()*12,T=26+Math.random()*24;e.style.cssText=`left:${(3+Math.random()*94).toFixed(1)}%;font-size:${z.toFixed(0)}px;--o:${(.13+Math.min(z,46)/46*.17).toFixed(3)};--t:${T.toFixed(1)}s;--dl:-${(Math.random()*T).toFixed(1)}s;--sx:${(Math.random()*60-30).toFixed(0)}px;--dx:${(Math.random()*120-60).toFixed(0)}px;--r0:${(Math.random()*24-12).toFixed(0)}deg;--r1:${(Math.random()*36-18).toFixed(0)}deg`;dust.appendChild(e)}
 if(false)for(let i=0;i<26;i++){const d=document.createElement('i');d.style.cssText=`left:${Math.random()*100}%;--z:${(1+Math.random()*2.4).toFixed(1)}px;--t:${(9+Math.random()*12).toFixed(1)}s;--dl:-${(Math.random()*20).toFixed(1)}s;--dx:${(Math.random()*80-40).toFixed(0)}px`;dust.appendChild(d)}
 let tp=0,cp=0,mx=0,my=0,cx=0,cy=0,lastP=-1,qp=-1;
 
@@ -2047,6 +2047,25 @@ header .hcta.btn.gf,.stick .cap.c0 .cta .btn.gf,section.fin .btn.gf{zoom:.9}
 #etapes{background:#010302!important}
 #chayalim{background:linear-gradient(180deg,#010302 0%,rgba(1,3,2,.6) 6%,rgba(1,3,2,0) 16%),linear-gradient(180deg,#0b2414 0%,#071a0e 55%,#04110a 100%)!important}
 #chayalim{border-top:0!important}
+/* ===== cartes : inclinaison 3D vers le doigt / la souris (comme les photos de Nos Chayalim) ===== */
+main #lettres.pan>div:hover,main #apropos .cols .col:hover,main #etapes .cols .col:hover,main .vtc{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.035)!important}
+main #rouleau .prog:hover{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.012)!important}
+main .ctl{transition:transform .18s linear,border-color .5s,box-shadow .7s!important}
+/* ===== boutons : même couleur, même animation partout (ligne grise au milieu qui s'ouvre en haut et en bas) ===== */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:color .3s ease .28s,-webkit-text-fill-color .3s ease .28s,border-color .4s,box-shadow .5s!important}
+.btn:before,.btn:not(.gf):before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;border-radius:inherit;background:linear-gradient(180deg,#9fa7a9 0%,#c6cccd 18%,#e9eced 36%,#ffffff 50%,#eef1f1 62%,#c9cfd0 82%,#9ca4a6 100%)!important;transform:scaleX(0)!important;-webkit-clip-path:inset(calc(50% - 1px) 0 calc(50% - 1px) 0);clip-path:inset(calc(50% - 1px) 0 calc(50% - 1px) 0);transition:transform .3s cubic-bezier(.6,0,.2,1) .26s,clip-path .3s cubic-bezier(.6,0,.2,1) 0s,-webkit-clip-path .3s cubic-bezier(.6,0,.2,1) 0s!important;pointer-events:none}
+.btn:hover:before,.btn:focus-visible:before,.btn.vtap:before{transform:scaleX(1)!important;-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);transition:transform .3s cubic-bezier(.6,0,.2,1) 0s,clip-path .42s cubic-bezier(.3,0,.1,1) .26s,-webkit-clip-path .42s cubic-bezier(.3,0,.1,1) .26s!important}
+.btn:not(.gf):hover,.btn:not(.gf).vtap{background:transparent!important;color:#0a1f13!important;border-color:#e9eced!important}
+/* boutons pleins : la même lumière argent, un peu plus claire, s'ouvre du milieu */
+.btn.gf:before{background:linear-gradient(180deg,#c3c9cb 0%,#e3e7e8 20%,#fbfcfc 40%,#ffffff 50%,#fbfcfc 60%,#e1e5e6 80%,#bfc6c8 100%)!important}
+.btn.gf:hover,header .hcta.btn.gf:hover,.stick .cap.c0 .cta .btn.gf:hover{background:linear-gradient(180deg,#9fa7a9 0%,#c6cccd 18%,#e9eced 36%,#ffffff 50%,#eef1f1 62%,#c9cfd0 82%,#9ca4a6 100%)!important}
+/* WhatsApp : même bouton, en vert */
+#wa.btn.gf{background:linear-gradient(180deg,#0e3a22 0%,#17532f 18%,#2a7a48 36%,#3f9a60 50%,#2c7c4a 62%,#18552f 82%,#0d3720 100%)!important;color:#f2fbf5!important;border-color:rgba(150,220,175,.55)!important;text-shadow:0 1px 0 rgba(0,0,0,.25)!important}
+#wa.btn.gf:before{background:linear-gradient(180deg,#1a5a35 0%,#2f8452 20%,#4fb173 40%,#63c487 50%,#4fb173 60%,#2f8452 80%,#185532 100%)!important}
+#wa.btn.gf:hover{background:linear-gradient(180deg,#0e3a22 0%,#17532f 18%,#2a7a48 36%,#3f9a60 50%,#2c7c4a 62%,#18552f 82%,#0d3720 100%)!important;color:#fff!important}
+/* « Une question ? » en vert du site */
+#contact h2{background:linear-gradient(180deg,#b5e6c6 0%,#5fb57f 45%,#2f7d4e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#5fb57f}
+#lettres.pan .btn:not(.gf):hover,#lettres.pan .btn:not(.gf).vtap,main .btn:not(.gf):hover,main .btn:not(.gf).vtap,.modal .btn:not(.gf):hover{color:#0a1f13!important;-webkit-text-fill-color:#0a1f13!important;border-color:#e9eced!important}
 </style>
 <div id="ot-consent" role="dialog" aria-live="polite" aria-label="Cookies">
 <p id="ot-consent-t"></p>
@@ -2125,5 +2144,15 @@ header .hcta.btn.gf,.stick .cap.c0 .cta .btn.gf,section.fin .btn.gf{zoom:.9}
 /* toucher sur téléphone : la carte zoome et le velours bouge */
 (function(){const SEL='#lettres.pan>div,#apropos .cols .col,#etapes .cols .col,#rouleau .prog';
 document.addEventListener('touchstart',e=>{const c=e.target.closest&&e.target.closest(SEL);if(!c)return;document.querySelectorAll('.vtc').forEach(x=>{if(x!==c)x.classList.remove('vtc')});c.classList.add('vtc');clearTimeout(c._vt);c._vt=setTimeout(()=>c.classList.remove('vtc'),2600)},{passive:true});})();
+</script>
+<script>
+/* cartes : inclinaison 3D vers le doigt ; boutons : animation aussi au toucher */
+(function(){const SEL='#lettres.pan>div,#apropos .cols .col,#etapes .cols .col,#rouleau .prog';if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function tl(c,e){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,a=c.classList.contains('prog')?2.5:7;c.style.setProperty('--rx',((.5-y)*2*a).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*2*a*1.15).toFixed(2)+'deg');c.classList.add('ctl')}
+function un(c){c.style.removeProperty('--rx');c.style.removeProperty('--ry');c.classList.remove('ctl')}
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest(SEL);document.querySelectorAll('.ctl').forEach(x=>{if(x!==c)un(x)});if(c)tl(c,e)},{passive:true});
+document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest(SEL);if(c)tl(c,e);const b=e.target.closest&&e.target.closest('.btn');if(b){b.classList.add('vtap');clearTimeout(b._vb);b._vb=setTimeout(()=>b.classList.remove('vtap'),900)}},{passive:true});
+document.addEventListener('pointerleave',()=>document.querySelectorAll('.ctl').forEach(un));
+document.addEventListener('touchend',()=>setTimeout(()=>document.querySelectorAll('.ctl').forEach(un),2400),{passive:true});})();
 </script>
 </body></html>
