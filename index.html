@@ -1617,7 +1617,7 @@ let cur='';secs.forEach(([id,e])=>{if(e&&e.getBoundingClientRect().top<vh*.4)cur
 
 /* ===== scène : le Sefer Torah tourne, puis s'ouvre ===== */
 const STK=$('stick'),NV=$('nv'),STORY=$('top'),CAPS=[[$('c0'),-1,.12],[$('c1'),.17,.35],[$('c2'),.38,.53],[$('c3'),.58,.75],[$('c4'),.8,1.4]],RAIL=[...$('rail').children];
-const dust=$('dust'),HLX='אבגדהוזחטיכלמנסעפצקרשת';if(!RM)for(let i=0;i<(innerWidth>900?24:15);i++){const e=document.createElement('span');e.className='lt';e.textContent=HLX[Math.random()*22|0];const r=Math.random(),z=r<.55?12+Math.random()*16:r<.88?28+Math.random()*22:52+Math.random()*30;e.style.cssText=`left:${(2+Math.random()*96).toFixed(1)}%;font-size:${z.toFixed(0)}px;--o:${(.16+Math.min(z,70)/70*.2).toFixed(3)};--t:${(22+Math.random()*18).toFixed(1)}s;--dl:-${(Math.random()*40).toFixed(1)}s;--sx:${(Math.random()*70-35).toFixed(0)}px;--dx:${(Math.random()*140-70).toFixed(0)}px;--r0:${(Math.random()*24-12).toFixed(0)}deg;--r1:${(Math.random()*40-20).toFixed(0)}deg`;dust.appendChild(e)}
+const dust=$('dust'),HLX='אבגדהוזחטיכלמנסעפצקרשת';if(!RM)for(let i=0;i<(innerWidth>900?12:8);i++){const e=document.createElement('span');e.className='lt';e.textContent=HLX[Math.random()*22|0];const r=Math.random(),z=r<.7?10+Math.random()*12:r<.93?22+Math.random()*12:34+Math.random()*12,T=26+Math.random()*24;e.style.cssText=`left:${(3+Math.random()*94).toFixed(1)}%;font-size:${z.toFixed(0)}px;--o:${(.08+Math.min(z,46)/46*.14).toFixed(3)};--t:${T.toFixed(1)}s;--dl:-${(Math.random()*T).toFixed(1)}s;--sx:${(Math.random()*60-30).toFixed(0)}px;--dx:${(Math.random()*120-60).toFixed(0)}px;--r0:${(Math.random()*24-12).toFixed(0)}deg;--r1:${(Math.random()*36-18).toFixed(0)}deg`;dust.appendChild(e)}
 if(false)for(let i=0;i<26;i++){const d=document.createElement('i');d.style.cssText=`left:${Math.random()*100}%;--z:${(1+Math.random()*2.4).toFixed(1)}px;--t:${(9+Math.random()*12).toFixed(1)}s;--dl:-${(Math.random()*20).toFixed(1)}s;--dx:${(Math.random()*80-40).toFixed(0)}px`;dust.appendChild(d)}
 let tp=0,cp=0,mx=0,my=0,cx=0,cy=0,lastP=-1,qp=-1;
 
@@ -2042,6 +2042,11 @@ section.fin:before,section.fin:after,.fzone footer:before{display:none!important
 #mnav{background:rgba(3,12,7,.38)!important;-webkit-backdrop-filter:blur(28px) saturate(1.15);backdrop-filter:blur(28px) saturate(1.15)}
 /* boutons un tout petit peu plus petits */
 header .hcta.btn.gf,.stick .cap.c0 .cta .btn.gf,section.fin .btn.gf{zoom:.9}
+
+/* Trois étapes : fond noir uni (sans reflet), Nos Chayalim : noir en haut qui passe au vert */
+#etapes{background:#010302!important}
+#chayalim{background:linear-gradient(180deg,#010302 0%,rgba(1,3,2,.6) 6%,rgba(1,3,2,0) 16%),linear-gradient(180deg,#0b2414 0%,#071a0e 55%,#04110a 100%)!important}
+#chayalim{border-top:0!important}
 </style>
 <div id="ot-consent" role="dialog" aria-live="polite" aria-label="Cookies">
 <p id="ot-consent-t"></p>
