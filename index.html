@@ -1116,8 +1116,9 @@ header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 <div class="hd rv"><span class="eb g" data-i="ct_eb">Contact</span><h2 data-i="ct_h">Une question ?</h2><p class="body" data-i="ct_na">Une question sur le projet ? Écrivez-nous directement sur WhatsApp.</p></div>
 <div class="cta rv"><a class="btn gf mag" id="wa" target="_blank" rel="noopener noreferrer"><span data-i="wa">Nous écrire sur WhatsApp</span></a></div>
 </section>
-<section class="fin" id="fin"><img class="fe" src="img/05.webp" alt="Otiyot" loading="lazy"><div class="fl"><span class="fo">Otiyot</span><span class="fh">אותיות</span></div><p class="ftag" data-i="tag">Une lettre. Une mitsva. Pour toujours.</p><div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M12 2.6 20.4 17H3.6Z"/><path d="M12 21.4 3.6 7h16.8Z"/></svg><i></i></div><button class="btn gf" onclick="jump('rouleau')" data-i="cta">Faire la mitsva</button></section>
 </main>
+<div class="fzone">
+<section class="fin" id="fin"><img class="fe" src="img/05.webp" alt="Otiyot" loading="lazy"><div class="fl"><span class="fo">Otiyot</span><span class="fh">אותיות</span></div><p class="ftag" data-i="tag">Une lettre. Une mitsva. Pour toujours.</p><div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M12 2.6 20.4 17H3.6Z"/><path d="M12 21.4 3.6 7h16.8Z"/></svg><i></i></div><button class="btn gf" onclick="jump('rouleau')" data-i="cta">Faire la mitsva</button></section>
 
 <footer>
 <div class="fgrid">
@@ -1128,6 +1129,7 @@ header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 <span class="fword" aria-hidden="true">Otiyot</span>
 <div class="fbot"><span>© <span id="yr"></span> Otiyot</span><button onclick="home()" data-i="up">Haut de page</button><button type="button" id="ckb" data-i="ck" onclick="window.otConsent&&otConsent()" hidden>Cookies</button></div>
 </footer>
+</div>
 <div id="cart" role="region" aria-live="polite" data-al="cart_l" aria-label="Votre panier"></div><div id="tip"></div>
 <div class="mask" id="mask"><div class="modal" id="modal"></div></div>
 <script>
@@ -2021,6 +2023,11 @@ section.quote>p{color:#1c1711!important}
 section.quote>p:after{background:linear-gradient(90deg,#1d5a37,transparent)!important}
 [dir=rtl] section.quote>p:after{background:linear-gradient(270deg,#1d5a37,transparent)!important}
 section.quote+section,#etapes{border-top:0!important}
+
+/* fin du site : une seule photo de velours du logo jusqu'en bas */
+.fzone{background:url(img/velours-fin.webp) 50% 30%/cover no-repeat,#020a05}
+section.fin,.fzone footer{background:transparent!important;border-top:0!important}
+section.fin:before,section.fin:after,.fzone footer:before{display:none!important}
 </style>
 <div id="ot-consent" role="dialog" aria-live="polite" aria-label="Cookies">
 <p id="ot-consent-t"></p>
