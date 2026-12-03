@@ -2169,12 +2169,10 @@ document.addEventListener('pointerleave',()=>document.querySelectorAll('.ctl').f
 document.addEventListener('touchend',()=>setTimeout(()=>document.querySelectorAll('.ctl').forEach(un),2400),{passive:true});})();
 </script>
 <script>(function(){const v=document.getElementById('sbgv');if(!v)return;
-/* nouvelle photo (soldat qui prie) : l'animation des 2 soldats est coupée en attendant sa vidéo */
-if(document.querySelector('#sbg img').getAttribute('src').indexOf('scene2')>-1)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=navigator.connection;if(c&&c.saveData)return;
 const mq=matchMedia('(max-aspect-ratio: 4/5)');let started=false;
 function sync(){const im=document.querySelector('#sbg img');if(!im)return;const cs=getComputedStyle(im);v.style.objectPosition=cs.objectPosition;v.style.filter=cs.filter}
-function want(){return mq.matches?'img/soldats-m.mp4?v=1203':'img/soldats.mp4?v=1203'}
+function want(){return mq.matches?'img/accueil-tel.mp4':'img/accueil-pc.mp4'}
 function load(){sync();const w=want();if(v.getAttribute('src')===w)return;v.classList.remove('on');v.setAttribute('src',w);v.preload='auto';v.addEventListener('playing',()=>v.classList.add('on'),{once:true});const p=v.play();if(p&&p.catch)p.catch(()=>{})}
 function go(){started=true;load()}
 (mq.addEventListener?mq.addEventListener('change',()=>{if(started)load()}):mq.addListener(()=>{if(started)load()}));
