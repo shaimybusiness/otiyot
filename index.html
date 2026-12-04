@@ -2172,7 +2172,7 @@ document.addEventListener('touchend',()=>setTimeout(()=>document.querySelectorAl
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=navigator.connection;if(c&&c.saveData)return;
 const mq=matchMedia('(max-aspect-ratio: 4/5)');let started=false;
 function sync(){const im=document.querySelector('#sbg img');if(!im)return;const cs=getComputedStyle(im);v.style.objectPosition=cs.objectPosition;v.style.filter=cs.filter}
-function want(){return mq.matches?'img/accueil2-tel.mp4':'img/accueil2-pc.mp4'}
+function want(){return mq.matches?'img/accueil3-tel.mp4':'img/accueil3-pc.mp4'}
 function load(){sync();const w=want();if(v.getAttribute('src')===w)return;v.classList.remove('on');v.setAttribute('src',w);v.preload='auto';v.addEventListener('playing',()=>v.classList.add('on'),{once:true});const p=v.play();if(p&&p.catch)p.catch(()=>{})}
 function go(){started=true;load()}
 (mq.addEventListener?mq.addEventListener('change',()=>{if(started)load()}):mq.addListener(()=>{if(started)load()}));
