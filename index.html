@@ -1341,67 +1341,37 @@ async function shRender(S){const cv=$('shc');if(!cv)return;SHK=S.k;SHB=SHF=null;
  const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
  /* fond vert forêt + textes du haut et du bas */
  const B=mk(),b=B.getContext('2d');b.textAlign='center';b.direction=he?'rtl':'ltr';
- let gr=b.createRadialGradient(540,820,40,540,820,1250);gr.addColorStop(0,'#174126');gr.addColorStop(.5,'#081a0f');gr.addColorStop(1,'#030c07');b.fillStyle=gr;b.fillRect(0,0,W,H);
- for(let k=0;k<1800;k++){b.fillStyle=`rgba(255,255,255,${(R2()*.025).toFixed(3)})`;b.fillRect(R2()*W,R2()*H,1.5,1.5)}
- const sil=b.createLinearGradient(0,0,W,0);sil.addColorStop(0,'#9aa3a5');sil.addColorStop(.5,'#f4f6f6');sil.addColorStop(1,'#9aa3a5');
- b.fillStyle='#cfd4d5';b.font='500 40px "Cormorant Garamond",serif';shSpaced(b,'OTIYOT',540,140,14);b.font='500 34px "Frank Ruhl Libre",serif';b.fillStyle='#9aa3a5';b.fillText('אותיות',540,190);
- b.fillStyle=sil;b.font=`500 ${he?88:100}px ${SER}`;b.fillText(t('ok_h'),540,320);
- b.fillStyle='#cfd4d5';b.font=`400 36px ${SAN}`;const sub=t(S.k==='name'?'sh_s2':S.k==='letters'?'sh_s3':S.k==='gift'?'sh_s4':S.k==='par'?'sh_s5':S.k==='col'?'sh_s6':'sh_s1',S.n);shWrap(b,sub,820).slice(0,2).forEach((l,k)=>b.fillText(l,540,392+k*50));
- /* le parchemin ancien : marbrures, taches, usures, bords découpés et brunis, écriture effacée */
- const X=100,Y=470,CW2=880,CH=1010,P2=new Path2D();{const pts=[],st=12;let j0=0;const j=()=>{j0=j0*.55+(R2()-.5)*9;return j0+(R2()<.045?R2()*16:0)};
-  for(let x=X;x<=X+CW2;x+=st)pts.push([x,Y+j()]);for(let y=Y;y<=Y+CH;y+=st)pts.push([X+CW2-j(),y]);for(let x=X+CW2;x>=X;x-=st)pts.push([x,Y+CH-j()]);for(let y=Y+CH;y>=Y;y-=st)pts.push([X+j(),y]);pts.forEach(([x,y],k)=>k?P2.lineTo(x,y):P2.moveTo(x,y));P2.closePath()}
- const fbm=(w,h,oc)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d');q.fillStyle='#808080';q.fillRect(0,0,w,h);q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';
-  oc.forEach(([cell,al])=>{const sw=Math.ceil(w/cell)+2,sh2=Math.ceil(h/cell)+2,sc2=document.createElement('canvas');sc2.width=sw;sc2.height=sh2;const sx=sc2.getContext('2d'),d=sx.createImageData(sw,sh2);for(let k=0;k<sw*sh2;k++){const v=R2()*255;d.data[k*4]=d.data[k*4+1]=d.data[k*4+2]=v;d.data[k*4+3]=255}sx.putImageData(d,0,0);q.globalAlpha=al;q.drawImage(sc2,-cell,-cell,sw*cell,sh2*cell)});q.globalAlpha=1;return c};
- b.save();b.shadowColor='rgba(0,0,0,.65)';b.shadowBlur=70;b.shadowOffsetY=34;gr=b.createLinearGradient(X,Y,X+CW2*.3,Y+CH);gr.addColorStop(0,'#dcc08f');gr.addColorStop(.5,'#cfae7b');gr.addColorStop(1,'#bd9662');b.fillStyle=gr;b.fill(P2);b.restore();
- b.save();b.clip(P2);
- b.globalCompositeOperation='overlay';b.globalAlpha=.85;b.drawImage(fbm(CW2,CH,[[260,.55],[110,.4],[46,.3],[18,.2],[7,.14]]),X,Y);b.globalAlpha=1;
- b.globalCompositeOperation='multiply';for(let k=0;k<16;k++){const cx=X+R2()*CW2,cy2=Y+R2()*CH,r=30+R2()*150,g2=b.createRadialGradient(cx,cy2,r*.2,cx,cy2,r);g2.addColorStop(0,`rgba(150,100,48,${(.12+R2()*.22).toFixed(2)})`);g2.addColorStop(1,'rgba(150,100,48,0)');b.fillStyle=g2;b.fillRect(cx-r,cy2-r,r*2,r*2)}
- for(let k=0;k<2;k++){const cx=X+(R2()<.5?R2()*.22:.78+R2()*.22)*CW2,cy2=Y+(R2()<.5?R2()*.2:.8+R2()*.2)*CH,r=40+R2()*70;b.strokeStyle='rgba(120,78,34,.22)';b.lineWidth=3+R2()*4;b.filter='blur(2px)';b.beginPath();b.ellipse(cx,cy2,r,r*(.7+R2()*.3),R2()*3,0,7);b.stroke();b.filter='none'}
- b.globalCompositeOperation='screen';for(let k=0;k<7;k++){const cx=X+R2()*CW2,cy2=Y+(R2()<.5?R2()*CH*.3:CH*.7+R2()*CH*.3),r=40+R2()*120,g2=b.createRadialGradient(cx,cy2,0,cx,cy2,r);g2.addColorStop(0,`rgba(245,232,205,${(.18+R2()*.22).toFixed(2)})`);g2.addColorStop(1,'rgba(245,232,205,0)');b.fillStyle=g2;b.fillRect(cx-r,cy2-r,r*2,r*2)}
- b.globalCompositeOperation='multiply';for(let k=0;k<4200;k++){b.fillStyle=`rgba(${R2()<.85?'110,72,32':'60,40,20'},${(R2()*.09).toFixed(3)})`;b.save();b.translate(X+R2()*CW2,Y+R2()*CH);b.rotate((R2()-.5)*.4);b.fillRect(0,0,3+R2()*46,.7+R2()*1.3);b.restore()}
- for(let k=0;k<3;k++){const y=Y+CH*(.2+R2()*.6);b.strokeStyle='rgba(100,65,28,.18)';b.lineWidth=2;b.filter='blur(1.5px)';b.beginPath();b.moveTo(X,y);for(let x=X;x<X+CW2;x+=40)b.lineTo(x,y+(R2()-.5)*10);b.stroke();b.filter='none'}
- /* écriture effacée en arrière-plan (lettres au hasard, pas de texte réel) */
- {const TT=mk(),tq=TT.getContext('2d');tq.font='400 30px "Stam Otiyot","Frank Ruhl Libre",serif';tq.fillStyle='rgba(35,20,8,1)';tq.direction='rtl';tq.textAlign='right';const HLx='אבגדהוזחטיכלמנסעפצקרשת';
-  for(let y=Y+80;y<Y+CH-30;y+=44){let l='';for(let k=0;k<46;k++)l+=(R2()<.14?' ':HLx[R2()*22|0]);tq.fillText(l,X+CW2-50,y)}
-  tq.globalCompositeOperation='destination-in';const gm=tq.createRadialGradient(540,Y+CH*.45,CH*.2,540,Y+CH*.45,CH*.75);gm.addColorStop(0,'rgba(0,0,0,0)');gm.addColorStop(1,'rgba(0,0,0,.09)');tq.fillStyle=gm;tq.fillRect(0,0,W,H);b.drawImage(TT,0,0)}
- b.globalCompositeOperation='source-over';
- const id=b.getImageData(X,Y,CW2,CH),dd=id.data;for(let k=0;k<dd.length;k+=4){const n=(R2()-.5)*20;dd[k]+=n;dd[k+1]+=n*.92;dd[k+2]+=n*.8}b.putImageData(id,X,Y);
- b.clip(P2);b.lineWidth=90;b.strokeStyle='rgba(95,58,22,.6)';b.filter='blur(26px)';b.stroke(P2);b.lineWidth=10;b.strokeStyle='rgba(70,40,14,.55)';b.filter='blur(4px)';b.stroke(P2);b.filter='none';
- b.restore();
+ let gr;const sil=b.createLinearGradient(0,0,W,0);sil.addColorStop(0,'#8a6a2e');sil.addColorStop(.5,'#e6c47a');sil.addColorStop(1,'#8a6a2e');
+ /* fond : photo du certificat (velours, parchemin vide, sceau) */
+ const BGI=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='img/certif-fond.webp'});
+ if(BGI)b.drawImage(BGI,0,0,W,H);else{b.fillStyle='#06140c';b.fillRect(0,0,W,H)}
+ b.fillStyle='#efe5cf';b.font=`500 ${he?40:46}px ${he?SER:'"Cormorant Garamond",serif'}`;const sub=t(S.k==='name'?'sh_s2':S.k==='letters'?'sh_s3':S.k==='gift'?'sh_s4':S.k==='par'?'sh_s5':S.k==='col'?'sh_s6':'sh_s1',S.n);{const SL=shWrap(b,sub,880).slice(0,2);SL.forEach((l,k)=>b.fillText(l,540,(SL.length>1?346:372)+k*50))}
+ const X=78,Y=465,CW2=923,CH=970;
  /* en-tête du certificat */
  const sf=(o,y,txt,col,font,dir)=>{b.fillStyle=col;b.font=font;b.direction=dir||(he?'rtl':'ltr');b.fillText(txt,540,y)};
- b.fillStyle='rgba(75,46,18,.85)';if(he){b.font='500 26px Heebo,sans-serif';b.direction='rtl';b.fillText(t('sh_cert'),540,Y+80)}else{b.font='500 21px Inter,sans-serif';b.direction='ltr';shSpaced(b,t('sh_cert'),540,Y+78,7)}
- sf(0,Y+150,'ספר תורה לחיילינו','rgba(55,32,12,.88)','400 34px "Stam Otiyot","Frank Ruhl Libre",serif','rtl');
- b.fillStyle='rgba(80,50,20,.45)';b.fillRect(440,Y+174,200,1.2);b.direction=he?'rtl':'ltr';
+ b.fillStyle='rgba(58,36,14,.9)';if(he){b.font='600 30px "Frank Ruhl Libre",serif';b.direction='rtl';b.fillText(t('sh_cert'),540,Y+96)}else{b.font='600 25px "Cormorant Garamond",serif';b.direction='ltr';shSpaced(b,t('sh_cert'),540,Y+94,6)}
+ sf(0,Y+170,'ספר תורה לחיילינו','rgba(40,24,8,.9)','600 38px "Frank Ruhl Libre",serif','rtl');
+ b.fillStyle='rgba(80,50,20,.45)';b.fillRect(400,Y+198,280,1.2);b.direction=he?'rtl':'ltr';
  /* date : calendrier civil + date hébraïque en lettres (כ״א בכסלו תשפ״ז) */
  {const gem=n=>{let o='';const V=[[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];n%=1000;while(n>=400){o+='ת';n-=400}if(n===15||n===16){o+=n===15?'טו':'טז';n=0}for(const[v,c]of V){if(n%100===15&&n<100){o+='טו';n=0;break}if(n%100===16&&n<100){o+='טז';n=0;break}while(n>=v){o+=c;n-=v}}return o.length>1?o.slice(0,-1)+'״'+o.slice(-1):o+'׳'};
   let hd='';try{const pp=new Intl.DateTimeFormat('he-IL-u-ca-hebrew-nu-latn',{day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());hd=pp.map(p=>p.type==='day'||p.type==='year'?gem(+p.value):p.value).join('')}catch(e){}
-  const cd=new Date().toLocaleDateString(LOC[lang],{day:'numeric',month:'long',year:'numeric'}),yy=Y+CH-62;
-  b.font='500 25px Inter,Heebo,sans-serif';const wc=b.measureText(cd).width;b.font='500 28px "Frank Ruhl Libre",serif';const wh=hd?b.measureText(hd).width:0,gap=hd?44:0,x0=540-(wc+gap+wh)/2;
-  b.textAlign='left';b.direction=he?'rtl':'ltr';b.fillStyle='#3d260e';b.font='500 25px Inter,Heebo,sans-serif';b.fillText(cd,x0,yy);b.direction='ltr';
+  const cd=new Date().toLocaleDateString(LOC[lang],{day:'numeric',month:'long',year:'numeric'}),yy=Y+Math.round(CH*.905);
+  b.font='500 27px "Frank Ruhl Libre",serif';const wc=b.measureText(cd).width;b.font='500 28px "Frank Ruhl Libre",serif';const wh=hd?b.measureText(hd).width:0,gap=hd?44:0,x0=505-(wc+gap+wh)/2;
+  b.textAlign='left';b.direction=he?'rtl':'ltr';b.fillStyle='#3d260e';b.font='500 27px "Frank Ruhl Libre",serif';b.fillText(cd,x0,yy);b.direction='ltr';
   if(hd){b.fillText('·',x0+wc+gap/2-4,yy);b.direction='rtl';b.textAlign='right';b.font='500 28px "Frank Ruhl Libre",serif';b.fillText(hd,x0+wc+gap+wh,yy)}
   b.textAlign='center';b.direction=he?'rtl':'ltr'}
- /* sceau Otiyot */
- {const sx=X+CW2-118,sy=Y+CH-128,sr=62;b.save();b.shadowColor='rgba(30,15,5,.55)';b.shadowBlur=14;b.shadowOffsetY=6;b.beginPath();for(let k=0;k<=40;k++){const a2=k/40*Math.PI*2,rr=sr*(1+(R2()-.5)*.08);b[k?'lineTo':'moveTo'](sx+Math.cos(a2)*rr,sy+Math.sin(a2)*rr)}b.closePath();const sg=b.createRadialGradient(sx-18,sy-20,6,sx,sy,sr);sg.addColorStop(0,'#2f6b40');sg.addColorStop(.6,'#15391f');sg.addColorStop(1,'#0a2112');b.fillStyle=sg;b.fill();b.restore();
-  b.strokeStyle='rgba(220,226,227,.75)';b.lineWidth=2;b.beginPath();b.arc(sx,sy,sr*.74,0,7);b.stroke();b.lineWidth=1;b.beginPath();b.arc(sx,sy,sr*.66,0,7);b.stroke();
-  b.font='400 72px "Stam Otiyot","Frank Ruhl Libre",serif';b.direction='ltr';b.textAlign='left';b.textBaseline='alphabetic';{const mm=b.measureText('א'),l=mm.actualBoundingBoxLeft,r=mm.actualBoundingBoxRight,u=mm.actualBoundingBoxAscent,dn=mm.actualBoundingBoxDescent,ax=sx-(r-l)/2,ay=sy+(u-dn)/2,gg=b.createLinearGradient(sx-22,sy-26,sx+22,sy+26);gg.addColorStop(0,'#fbe7a6');gg.addColorStop(.45,'#d9a840');gg.addColorStop(.7,'#b07d22');gg.addColorStop(1,'#f3d88a');b.save();b.shadowColor='rgba(0,0,0,.45)';b.shadowBlur=4;b.shadowOffsetY=1.5;b.fillStyle=gg;b.fillText('א',ax,ay);b.restore()}b.textAlign='center';
-  b.fillStyle='rgba(232,236,236,.9)';b.textBaseline='middle';b.textAlign='center';b.save();b.translate(sx,sy);const rr2=sr*.83;
-  const arc=(txt,mid,step,top)=>{const ch=[...txt],n=ch.length;ch.forEach((c,k)=>{const th=mid-(n-1)*step/2+k*step;b.save();b.translate(Math.cos(th)*rr2,Math.sin(th)*rr2);b.rotate(top?th+Math.PI/2:th-Math.PI/2);b.fillText(c,0,0);b.restore()})};
-  b.font='600 12px Inter,sans-serif';b.direction='ltr';arc('OTIYOT',-Math.PI/2,.27,1);
-  b.font='600 14px Heebo,"Frank Ruhl Libre",sans-serif';b.direction='ltr';arc('אותיות',Math.PI/2,.27,0);
-  b.font='600 12px Inter,sans-serif';[0,Math.PI].forEach(th=>b.fillText('·',Math.cos(th)*rr2,Math.sin(th)*rr2));
-  b.restore();b.textBaseline='alphabetic';b.direction=he?'rtl':'ltr'}
  /* sous les lettres : « משפחת … » / le nom en hébreu, puis le nom tel qu'il a été tapé */
- if(S.who){const lat=!/[֐-׿]/.test(S.who),fam=/\b(famille|family)\b|משפחת/i.test(S.who),hh=heb(S.who).join('');let y=Y+CH-(S.loc?250:205);
-  if(hh&&!(S.k==='name'&&!fam)){b.fillStyle='rgba(52,30,10,.88)';let fs=58;const hl=(fam?'משפחת ':'')+hh;b.font=`500 ${fs}px "Frank Ruhl Libre",serif`;while(b.measureText(hl).width>760&&fs>30){fs-=2;b.font=`500 ${fs}px "Frank Ruhl Libre",serif`}b.direction='rtl';b.fillText(hl,540,y);y+=56}
+ if(S.who){const lat=!/[֐-׿]/.test(S.who),fam=/\b(famille|family)\b|משפחת/i.test(S.who),hh=heb(S.who).join(''),two=hh&&!(S.k==='name'&&!fam);let y=Y+Math.round(CH*(two&&lat?.725:.745))-(S.loc?30:0);
+  {const sy=Y+Math.round(CH*.636);b.fillStyle='rgba(122,88,38,.75)';b.fillRect(400,sy-1,110,1.4);b.fillRect(570,sy-1,110,1.4);b.save();b.strokeStyle='rgba(122,88,38,.9)';b.lineWidth=1.6;const st=(r,rot)=>{b.beginPath();for(let k=0;k<3;k++){const a2=rot+k*2*Math.PI/3;b[k?'lineTo':'moveTo'](540+Math.cos(a2)*r,sy+Math.sin(a2)*r)}b.closePath();b.stroke()};st(12,-Math.PI/2);st(12,Math.PI/2);b.restore()}
+  if(two){b.fillStyle='rgba(52,30,10,.88)';let fs=58;const hl=(fam?'משפחת ':'')+hh;b.font=`500 ${fs}px "Frank Ruhl Libre",serif`;while(b.measureText(hl).width>760&&fs>30){fs-=2;b.font=`500 ${fs}px "Frank Ruhl Libre",serif`}b.direction='rtl';b.fillText(hl,540,y);y+=56}
   if(lat){b.fillStyle='#3a240c';let fs=44;b.font=`italic 500 ${fs}px "Cormorant Garamond",serif`;while(b.measureText(S.who).width>760&&fs>26){fs-=2;b.font=`italic 500 ${fs}px "Cormorant Garamond",serif`}b.direction='ltr';b.fillText(S.who,540,y)}
   b.direction=he?'rtl':'ltr'}
- if(S.loc){b.fillStyle='#3d260e';b.font='500 26px Inter,Heebo,sans-serif';b.fillText(S.loc,540,Y+CH-112)}
- b.fillStyle=sil;b.fillRect(440,1528,200,1.5);
- b.fillStyle='#eef1f1';b.font=`500 ${he?52:62}px ${SER}`;b.fillText(t('sh_cta'),540,1610);
- b.fillStyle='#cfd4d5';b.font='500 30px "Frank Ruhl Libre",serif';b.fillText(t('sh_mz'),540,1664);
- b.fillStyle='#cfd4d5';b.font='500 34px Inter,sans-serif';b.direction='ltr';b.fillText(shHost(),540,1740);b.fillStyle='#8d9799';b.font='400 28px Inter,sans-serif';b.fillText('@otiyot613',540,1788);
- if(CONFIG.demo){b.fillStyle='rgba(238,241,241,.42)';b.font='500 22px Inter,Heebo,sans-serif';if(he){b.direction='rtl';b.fillText(t('sh_demo'),540,1872)}else{b.direction='ltr';shSpaced(b,t('sh_demo'),540,1872,8)}}
+ if(S.loc){b.fillStyle='#3d260e';b.font='500 26px Inter,Heebo,sans-serif';b.fillText(S.loc,540,Y+Math.round(CH*.80))}
+ b.fillStyle='#efe5cf';b.font=`500 ${he?62:76}px ${he?SER:'"Cormorant Garamond",serif'}`;{let fs2=he?62:76;while(b.measureText(t('sh_cta')).width>900&&fs2>40){fs2-=2;b.font=`500 ${fs2}px ${he?SER:'"Cormorant Garamond",serif'}`}}b.fillText(t('sh_cta'),540,1589);
+ b.fillStyle='#e6dcc6';b.font='500 40px "Cormorant Garamond","Frank Ruhl Libre",serif';b.fillText(t('sh_mz'),540,1641);
+ b.fillStyle='#efe5cf';b.font='400 38px "Frank Ruhl Libre",serif';b.direction='ltr';b.fillText('@otiyot613',540,1712);
+ if(CONFIG.demo){b.fillStyle='#c9a45a';if(he){b.font='500 28px "Frank Ruhl Libre",serif';b.direction='rtl';b.fillText(t('sh_demo'),540,1794)}else{b.font='500 26px "Cormorant Garamond",serif';b.direction='ltr';shSpaced(b,t('sh_demo'),540,1794,10)}}
+ b.direction=he?'rtl':'ltr';
  /* l'encre : tracé un peu irrégulier, auréole qui imprègne le parchemin, reflet d'encre fraîche */
  const I=mk(),x=I.getContext('2d');x.textAlign='center';x.direction='rtl';
  let fs=S.k==='letter'?470:360;const FT=n=>`400 ${n}px ${SHFONT}`;x.font=FT(fs);let m=x.measureText(S.g);while(m.width>720&&fs>90){fs-=10;x.font=FT(fs);m=x.measureText(S.g)}
