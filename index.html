@@ -1343,9 +1343,9 @@ async function shRender(S){const cv=$('shc');if(!cv)return;SHK=S.k;SHN=+S.n||0;S
  const B=mk(),b=B.getContext('2d');b.textAlign='center';b.direction=he?'rtl':'ltr';
  let gr;const sil=b.createLinearGradient(0,0,W,0);sil.addColorStop(0,'#8a6a2e');sil.addColorStop(.5,'#e6c47a');sil.addColorStop(1,'#8a6a2e');
  /* fond : photo du certificat (velours, parchemin vide, sceau) */
- const BGI=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=he?'img/certif-fond-he.webp':'img/certif-fond.webp'});
+ const BGI=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=he?'img/certif-fond-he2.webp':'img/certif-fond.webp'});
  if(BGI)b.drawImage(BGI,0,0,W,H);else{b.fillStyle='#06140c';b.fillRect(0,0,W,H)}
- b.fillStyle='#efe5cf';b.font=`500 ${he?40:46}px ${he?SER:'"Cormorant Garamond",serif'}`;const sub=t(S.k==='name'?'sh_s2':S.k==='letters'?'sh_s3':S.k==='gift'?'sh_s4':S.k==='par'?'sh_s5':S.k==='col'?'sh_s6':'sh_s1',S.n);{const SL=shWrap(b,sub,880).slice(0,2);SL.forEach((l,k)=>b.fillText(l,540,(SL.length>1?346:372)+k*50))}
+ b.fillStyle='#efe5cf';b.font=`500 ${he?46:46}px ${he?SER:'"Cormorant Garamond",serif'}`;const sub=t(S.k==='name'?'sh_s2':S.k==='letters'?'sh_s3':S.k==='gift'?'sh_s4':S.k==='par'?'sh_s5':S.k==='col'?'sh_s6':'sh_s1',S.n);{const SL=shWrap(b,sub,880).slice(0,2);SL.forEach((l,k)=>b.fillText(l,540,(SL.length>1?346:372)+k*50))}
  const X=78,Y=465,CW2=923,CH=970;
  /* en-tête du certificat */
  const sf=(o,y,txt,col,font,dir)=>{b.fillStyle=col;b.font=font;b.direction=dir||(he?'rtl':'ltr');b.fillText(txt,540,y)};
@@ -1369,7 +1369,7 @@ async function shRender(S){const cv=$('shc');if(!cv)return;SHK=S.k;SHN=+S.n||0;S
  if(S.loc){b.fillStyle='#3d260e';b.font='500 26px Inter,Heebo,sans-serif';b.fillText(S.loc,540,Y+Math.round(CH*.80))}
  b.fillStyle='#efe5cf';b.font=`500 ${he?62:76}px ${he?SER:'"Cormorant Garamond",serif'}`;{let fs2=he?62:76;while(b.measureText(t('sh_cta')).width>900&&fs2>40){fs2-=2;b.font=`500 ${fs2}px ${he?SER:'"Cormorant Garamond",serif'}`}}b.fillText(t('sh_cta'),540,1589);
  b.fillStyle='#e6dcc6';b.font='500 40px "Cormorant Garamond","Frank Ruhl Libre",serif';b.fillText(t('sh_mz'),540,1641);
- b.fillStyle='#efe5cf';b.font='400 38px "Frank Ruhl Libre",serif';b.direction='ltr';b.fillText('@otiyot613',540,1712);
+ if(!he){b.fillStyle='#efe5cf';b.font='400 38px "Frank Ruhl Libre",serif';b.direction='ltr';b.fillText('@otiyot613',540,1712);} /* @otiyot613 doré : déjà sur le fond hébreu */
 
  b.direction=he?'rtl':'ltr';
  /* l'encre : tracé un peu irrégulier, auréole qui imprègne le parchemin, reflet d'encre fraîche */
