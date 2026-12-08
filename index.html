@@ -1103,9 +1103,9 @@ header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 <section id="etapes">
 <div class="hd rv"><span class="eb g" data-i="st_eb">Participer</span><h2 data-i="st_h">Trois étapes</h2></div>
 <div class="cols">
-<div class="col rv"><span class="no">01</span><h3 data-i="s1h">Choisissez</h3><p data-i="s1p">Touchez une ou plusieurs lettres disponibles sur le rouleau. Elles s’ajoutent à votre panier.</p></div>
-<div class="col rv"><span class="no">02</span><h3 data-i="s2h">Dédiez</h3><p data-i="s2p">Indiquez le nom de la personne pour qui la lettre est écrite : vous-même, un proche, un soldat.</p></div>
-<div class="col rv"><span class="no">03</span><h3 data-i="s3h">Réglez</h3><p data-i="s3p">26 ₪ la lettre, 613 ₪ la ligne, ou le montant de votre choix. Votre nom apparaît ensuite sur le rouleau, avec la date et l’heure.</p></div>
+<div class="col rv"><span class="no nl" aria-hidden="true">א</span><h3 data-i="s1h">Choisissez</h3><p data-i="s1p">Touchez une ou plusieurs lettres disponibles sur le rouleau. Elles s’ajoutent à votre panier.</p></div>
+<div class="col rv"><span class="no nl" aria-hidden="true">ב</span><h3 data-i="s2h">Dédiez</h3><p data-i="s2p">Indiquez le nom de la personne pour qui la lettre est écrite : vous-même, un proche, un soldat.</p></div>
+<div class="col rv"><span class="no nl" aria-hidden="true">ג</span><h3 data-i="s3h">Réglez</h3><p data-i="s3p">26 ₪ la lettre, 613 ₪ la ligne, ou le montant de votre choix. Votre nom apparaît ensuite sur le rouleau, avec la date et l’heure.</p></div>
 </div></section>
 
 <section id="sefer">
@@ -2167,5 +2167,12 @@ pick();new MutationObserver(pick).observe(document.documentElement,{attributes:t
 .btn:hover,.btn.vtap{box-shadow:0 12px 30px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.06),0 0 20px rgba(230,236,234,.12)!important}
 .btn:not(.gf):hover,.btn:not(.gf).vtap{border-color:rgba(233,236,237,.75)!important}
 @media (prefers-reduced-motion:reduce){.btn:before,.btn:hover:before,.btn.vtap:before{transition:none!important;animation:none!important}}
+</style>
+<style id="v18let">
+/* étapes : Aleph, Bet, Guimel en écriture Stam, dans le coin de chaque carte */
+#etapes .cols .col .no.nl{position:absolute!important;top:clamp(-22px,-1.4vw,-14px);inset-inline-end:clamp(20px,2.2vw,30px);margin:0!important;font-family:"Stam Otiyot",serif!important;font-size:clamp(88px,7.6vw,118px)!important;line-height:1.1!important;font-weight:400!important;font-variant-numeric:normal;letter-spacing:0!important;-webkit-text-stroke:0!important;width:auto!important;height:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;padding:0 .06em .12em!important;background-size:100% 100%!important;background-position:0 0!important;box-shadow:none!important;border:0!important;filter:none!important}
+#etapes .cols .col{padding-top:clamp(30px,3vw,44px)!important}
+#etapes .cols .col h3{padding-inline-end:clamp(70px,7vw,110px)}
+@media (max-width:700px){#etapes .cols .col .no.nl{font-size:70px!important;top:-8px}}
 </style>
 </body></html>
