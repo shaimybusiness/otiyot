@@ -1343,9 +1343,9 @@ async function shRender(S){const cv=$('shc');if(!cv)return;SHK=S.k;SHN=+S.n||0;S
  const B=mk(),b=B.getContext('2d');b.textAlign='center';b.direction=he?'rtl':'ltr';
  let gr;const sil=b.createLinearGradient(0,0,W,0);sil.addColorStop(0,'#8a6a2e');sil.addColorStop(.5,'#e6c47a');sil.addColorStop(1,'#8a6a2e');
  /* fond : photo du certificat (velours, parchemin vide, sceau) */
- const BGI=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='img/certif-'+(he?'he':lang==='en'?'en':'fr')+'.webp'});
+ const BGI=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='img/certif-'+(he?'he':lang==='en'?'en2':'fr')+'.webp'});
  if(BGI)b.drawImage(BGI,0,0,W,H);else{b.fillStyle='#06140c';b.fillRect(0,0,W,H)}
- b.fillStyle='#efe5cf';b.font=`500 ${he?52:46}px ${he?SER:'"Cormorant Garamond",serif'}`;const sub=t(S.k==='name'?'sh_s2':S.k==='letters'?'sh_s3':S.k==='gift'?'sh_s4':S.k==='par'?'sh_s5':S.k==='col'?'sh_s6':'sh_s1',S.n);if(he){let f3=52;while(b.measureText(sub).width>900&&f3>34){f3-=2;b.font=`500 ${f3}px ${SER}`}b.fillText(sub,540,350)}else{const SL=shWrap(b,sub,880).slice(0,2);SL.forEach((l,k)=>b.fillText(l,540,(SL.length>1?345:370)+k*48))}
+ b.fillStyle='#efe5cf';b.font=`500 ${he?52:46}px ${he?SER:'"Cormorant Garamond",serif'}`;const sub=t(S.k==='name'?'sh_s2':S.k==='letters'?'sh_s3':S.k==='gift'?'sh_s4':S.k==='par'?'sh_s5':S.k==='col'?'sh_s6':'sh_s1',S.n);if(he){let f3=52;while(b.measureText(sub).width>900&&f3>34){f3-=2;b.font=`500 ${f3}px ${SER}`}b.fillText(sub,540,350)}else{const SL=shWrap(b,sub,880).slice(0,2);const en=lang==='en';SL.forEach((l,k)=>b.fillText(l,540,(SL.length>1?(en?328:345):(en?352:370))+k*(en?48:48)))}
  const X=78,Y=465,CW2=923,CH=970;
  /* en-tête du certificat */
  const sf=(o,y,txt,col,font,dir)=>{b.fillStyle=col;b.font=font;b.direction=dir||(he?'rtl':'ltr');b.fillText(txt,540,y)};
@@ -1367,8 +1367,6 @@ async function shRender(S){const cv=$('shc');if(!cv)return;SHK=S.k;SHN=+S.n||0;S
   if(lat){b.fillStyle='#3a240c';let fs=44;b.font=`italic 500 ${fs}px "Cormorant Garamond",serif`;while(b.measureText(S.who).width>760&&fs>26){fs-=2;b.font=`italic 500 ${fs}px "Cormorant Garamond",serif`}b.direction='ltr';b.fillText(S.who,540,y)}
   b.direction=he?'rtl':'ltr'}
  if(S.loc){b.fillStyle='#3d260e';b.font='500 26px Inter,Heebo,sans-serif';b.fillText(S.loc,540,Y+Math.round(CH*.80))}
- if(lang==='en'){b.fillStyle='#efe5cf';b.font='500 76px "Cormorant Garamond",serif';{let fs2=76;while(b.measureText(t('sh_cta')).width>900&&fs2>40){fs2-=2;b.font=`500 ${fs2}px "Cormorant Garamond",serif`}}b.fillText(t('sh_cta'),540,1589);
-  b.fillStyle='#e6dcc6';b.font='500 40px "Cormorant Garamond","Frank Ruhl Libre",serif';b.fillText(t('sh_mz'),540,1641)}
  b.direction=he?'rtl':'ltr';
  /* l'encre : tracé un peu irrégulier, auréole qui imprègne le parchemin, reflet d'encre fraîche */
  const I=mk(),x=I.getContext('2d');x.textAlign='center';x.direction='rtl';
