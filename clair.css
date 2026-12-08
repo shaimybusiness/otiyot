@@ -55,12 +55,10 @@ html.clair #mnav a{color:var(--cl-foret)!important;border-color:var(--cl-ligne)!
 
 /* ---------- scène d'accueil (Sefer Torah) ---------- */
 html.clair .stick{background:var(--cl-ivoire)!important}
-html.clair .stick:after{background:linear-gradient(180deg,rgba(248,245,237,.55) 0,rgba(248,245,237,0) 16%)!important;opacity:1!important}
 html.clair #sbgv{display:none!important}
 html.clair .stick .cap .eb,html.clair .stick .cap .eb.g{color:var(--cl-or-txt)!important}
 html.clair .stick .cap h1,html.clair .stick .cap h2{background:none!important;-webkit-text-fill-color:var(--cl-foret)!important;color:var(--cl-foret)!important}
 html.clair .stick .cap .body{color:rgba(34,34,34,.8)!important;-webkit-text-fill-color:rgba(34,34,34,.8)!important}
-html.clair .stick .cap:before,html.clair .stick .cap.c0:before{background:linear-gradient(180deg,transparent,rgba(248,245,237,.78) 60px,rgba(248,245,237,.9))!important}
 html.clair .rail span{color:rgba(13,48,40,.42)!important}
 html.clair .rail span.on{color:var(--cl-foret)!important}
 html.clair .hintc{color:rgba(13,48,40,.6)!important}
@@ -160,21 +158,10 @@ html.clair .ld-b i{background:var(--cl-orgrad)!important}
 /* ---------- corrections passe 2 ---------- */
 /* photo d'accueil : pleine largeur, sans bande sur le côté, soldat visible */
 html.clair .stick .sbg,html.clair .ls .stick .sbg{left:0!important;width:100%!important;transform:none!important}
-/* voile crème doux derrière les textes de l'accueil (lisibles sur le casque et le velours) */
-@media (min-width:901px){
-html.clair .stick .cap{isolation:isolate}
-html.clair .stick .cap:before,html.clair .stick .cap.c0:before{content:""!important;display:block!important;position:absolute!important;inset:-90px -160px -90px -220px!important;z-index:-1!important;
-  background:radial-gradient(closest-side,rgba(248,245,237,.86) 0%,rgba(248,245,237,.7) 45%,rgba(248,245,237,0) 100%)!important}
-html.clair .stick .cap.c2:before{inset:-90px -220px -90px -160px!important}
-}
 /* boutons des cartes : contour vert, texte vert */
 html.clair #lettres.pan .btn:not(.gf),html.clair main .btn:not(.gf){border-color:rgba(13,48,40,.55)!important;color:var(--cl-foret)!important;-webkit-text-fill-color:var(--cl-foret)!important}
 html.clair #lettres.pan .btn:not(.gf):hover,html.clair #lettres.pan .btn:not(.gf).vtap,html.clair main .btn:not(.gf):hover,html.clair main .btn:not(.gf).vtap{color:var(--cl-ivoire)!important;-webkit-text-fill-color:var(--cl-ivoire)!important;border-color:var(--cl-foret)!important}
 html.clair main .btn.q:not(.gf){border-color:rgba(13,48,40,.45)!important}
-/* voile clair fixe à gauche de la scène (textes lisibles sur casque/velours, ordinateur) */
-@media (min-width:901px){
-html.clair .stick:after{background:radial-gradient(40% 58% at 17% 56%,rgba(248,245,237,.72) 0%,rgba(248,245,237,.45) 55%,rgba(248,245,237,0) 100%),linear-gradient(180deg,rgba(248,245,237,.55) 0,rgba(248,245,237,0) 16%)!important}
-}
 /* rail de navigation à droite : halo crème pour rester lisible sur le soldat */
 html.clair .rail span{text-shadow:0 0 10px rgba(248,245,237,.95),0 0 4px rgba(248,245,237,.95),0 0 1px rgba(248,245,237,1)}
 /* bouton contour sur le velours : verre crème */
@@ -182,11 +169,79 @@ html.clair .stick .cap .btn.q{background:rgba(248,245,237,.72)!important;-webkit
 /* « Défiler » posé sur le velours : en ivoire */
 html.clair .hintc{color:rgba(248,245,237,.85)!important}
 html.clair .hintc i{background:linear-gradient(rgba(248,245,237,.85),transparent)!important}
-/* hébreu : le voile suit les textes, à droite */
-@media (min-width:901px){
-html.clair[dir=rtl] .stick:after{background:radial-gradient(36% 50% at 80% 58%,rgba(248,245,237,.6) 0%,rgba(248,245,237,.35) 55%,rgba(248,245,237,0) 100%),linear-gradient(180deg,rgba(248,245,237,.55) 0,rgba(248,245,237,0) 16%)!important}
-}
 /* consigne du rouleau, posée sur le velours : en ivoire */
 html.clair .stick .nhs{color:rgba(248,245,237,.9)!important;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 /* passage crème → vert plus court pour Nos Chayalim */
 html.clair #chayalim{background:linear-gradient(180deg,var(--cl-ivoire) 0,#0D3028 90px,#0D3028 calc(100% - 90px),var(--cl-ivoire) 100%)!important}
+
+/* =================== passe 3 (retours de Shai) =================== */
+/* logo en or, latin et hébreu */
+html.clair header .la,html.clair header .lh,html.clair #mnav .la,html.clair #mnav .lh{
+  background:linear-gradient(180deg,#DDB878 0%,#C89B52 55%,#A87C3A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:#C89B52!important}
+
+/* scène d'accueil : plus de voile blanc ; un dégradé vert foncé, bas et discret */
+html.clair .stick .cap:before,html.clair .stick .cap.c0:before{display:none!important}
+html.clair .stick:after{opacity:1!important;background:linear-gradient(0deg,rgba(9,36,30,.5) 0%,rgba(9,36,30,.2) 10%,rgba(9,36,30,0) 22%)!important}
+@media (min-width:901px){
+  html.clair .stick .cap .body{text-shadow:0 0 16px rgba(248,245,237,.95),0 0 4px rgba(248,245,237,.85)}
+}
+
+/* téléphone */
+@media (max-width:900px){
+  html.clair .stick:after{background:linear-gradient(0deg,rgba(9,36,30,.62) 0%,rgba(9,36,30,.34) 18%,rgba(9,36,30,0) 34%)!important}
+  /* écran d'accueil : textes posés sur le velours, donc en ivoire */
+  html.clair .stick .cap.c0 h1,html.clair .stick .cap.c0 h2{-webkit-text-fill-color:#F8F5ED!important;color:#F8F5ED!important;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+  html.clair .stick .cap.c0 .body{color:rgba(248,245,237,.88)!important;-webkit-text-fill-color:rgba(248,245,237,.88)!important}
+  html.clair .stick .cap.c0 .eb,html.clair .stick .cap.c0 .eb.g{color:#DDB878!important;-webkit-text-fill-color:#DDB878!important}
+  html.clair .stick .cap.c0 .btn.gf{border-color:rgba(248,245,237,.4)!important}
+  /* pendant que le Sefer Torah se déroule : la petite couche blanche reste, mais sous le texte seulement,
+     elle commence juste au-dessus du texte pour ne jamais recouvrir le rouleau */
+  html.clair .stick .cap.c1,html.clair .stick .cap.c2{isolation:isolate}
+  html.clair .stick .cap.c1:before,html.clair .stick .cap.c2:before{content:""!important;display:block!important;position:absolute!important;
+    left:-40px!important;right:-40px!important;top:-26px!important;bottom:-60vh!important;z-index:-1!important;
+    background:linear-gradient(180deg,rgba(248,245,237,0) 0,rgba(248,245,237,.86) 34px,rgba(248,245,237,.93) 100%)!important}
+  /* barre de navigation du rouleau : même couche, sous les boutons, sous le rouleau */
+  html.clair .stick .nv{isolation:isolate}
+  html.clair .stick .nv:before{content:"";position:absolute;left:-30px;right:-30px;top:-18px;bottom:-60px;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(248,245,237,0) 0,rgba(248,245,237,.86) 26px,rgba(248,245,237,.93) 100%)}
+  html.clair .stick .nhs{color:rgba(13,48,40,.72)!important;text-shadow:none!important}
+  html.clair .stick .nhs:before,html.clair .stick .nhs:after{filter:brightness(.25) sepia(1) hue-rotate(110deg)}
+}
+
+/* boutons pleins (Donner, Faire la mitsva…) : vert un peu plus clair au repos, plus foncé au toucher, sans or */
+html.clair .btn.gf,html.clair header .hcta.btn.gf,html.clair .stick .cap.c0 .cta .btn.gf,
+html.clair .btn.gf:hover,html.clair header .hcta.btn.gf:hover,html.clair .stick .cap.c0 .cta .btn.gf:hover,html.clair #wa.btn.gf,html.clair #wa.btn.gf:hover{
+  background:linear-gradient(180deg,#285E4F 0%,#1D5143 100%)!important;border-color:#1D5143!important;box-shadow:0 8px 20px rgba(13,48,40,.18)!important}
+html.clair .btn.gf:before{background-image:linear-gradient(180deg,#0F3A30 0%,#0B2C24 100%)!important;opacity:1!important}
+html.clair .btn.gf:hover,html.clair .btn.gf.vtap{box-shadow:0 10px 24px rgba(13,48,40,.26)!important}
+/* boutons contour : remplissage vert uni, sans reflet doré */
+html.clair .btn:before,html.clair .btn:not(.gf):before{background-image:linear-gradient(180deg,#1A4D40 0%,#0D3028 100%)!important}
+
+/* zones beiges : matière parchemin */
+html.clair #apropos,html.clair #sefer{background:url(img/parchemin-fond.webp) 50% 50%/cover no-repeat,#EADBC3!important}
+html.clair #sefer .hallw:before{background:linear-gradient(90deg,#EADBC3,rgba(234,219,195,0))!important}
+html.clair #sefer .hallw:after{background:linear-gradient(270deg,#EADBC3,rgba(234,219,195,0))!important}
+/* or du logo un peu plus profond pour rester lisible sur le ciel clair */
+html.clair header .la,html.clair header .lh,html.clair #mnav .la,html.clair #mnav .lh{background:linear-gradient(180deg,#CFA35A 0%,#B08240 55%,#8E6528 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html.clair .stick .tr span{color:rgba(13,48,40,.55)!important}
+@media (min-width:901px){
+  /* textes d'accueil sur ordinateur : halo crème autour des lettres (pas de couche) */
+  html.clair .stick .cap .body{color:var(--cl-foret)!important;-webkit-text-fill-color:var(--cl-foret)!important;font-weight:500!important;
+    text-shadow:0 0 2px #F8F5ED,0 0 6px #F8F5ED,0 0 14px rgba(248,245,237,.95),0 0 26px rgba(248,245,237,.8)!important}
+  html.clair .stick .cap .eb,html.clair .stick .cap .eb.g{color:#8E6528!important;-webkit-text-fill-color:#8E6528!important;text-shadow:0 0 2px #F8F5ED,0 0 8px #F8F5ED,0 0 16px rgba(248,245,237,.9)!important}
+  html.clair .stick .cap h1,html.clair .stick .cap h2{text-shadow:0 0 30px rgba(248,245,237,.7)!important}
+  /* réglette du rouleau posée sur le velours : en ivoire */
+  html.clair .stick .tr span{color:rgba(248,245,237,.6)!important}
+  html.clair .stick .nhs{color:rgba(248,245,237,.85)!important}
+}
+html.clair header .la,html.clair header .lh{filter:drop-shadow(0 1px 1px rgba(70,45,10,.28))}
+/* noms des familles : texte vert, contour or, sur fond ivoire */
+html.clair #sefer .hall span{background:rgba(255,253,248,.75)!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:var(--cl-foret)!important;color:var(--cl-foret)!important;border-color:rgba(200,155,82,.6)!important}
+@media (min-width:901px){
+  html.clair .stick .nv p,html.clair .stick .nv .nhs,html.clair .stick .nv b,html.clair .stick .nv .ni,html.clair .stick .nv .th,html.clair .stick .nv small,html.clair .stick .nv em{
+    color:rgba(248,245,237,.88)!important;-webkit-text-fill-color:rgba(248,245,237,.88)!important}
+  html.clair .stick .nv .ni b,html.clair .stick .nv p b{color:#DDB878!important;-webkit-text-fill-color:#DDB878!important}
+}
+html.clair header .la,html.clair header .lh{filter:drop-shadow(0 1px 2px rgba(40,25,5,.4))}
