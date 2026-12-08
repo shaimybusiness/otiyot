@@ -47,5 +47,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/partage",
+      "destination": "/?utm_source=partage&utm_medium=certificat",
+      "permanent": false
+    }
   ]
 }

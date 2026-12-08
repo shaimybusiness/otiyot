@@ -1321,7 +1321,7 @@ show(`<h3>${t('ok_h')}</h3>${shBlock()}<p class="demo" role="note">${t('demo_ok'
 /* ===== image de confirmation à partager (story 1080 × 1920) ===== */
 let SHB=null,SHF=null,SHK='letter',SHA=0,SHN=0;
 const SHFONT='"Stam Otiyot","David Libre",serif';
-const shUrl=()=>(CONFIG.site||location.origin)+'/?utm_source=partage&utm_medium=social';
+const shUrl=()=>(CONFIG.site||location.origin)+'/partage'; /* redirige vers /?utm_source=partage&utm_medium=certificat (vercel.json) */
 const shHost=()=>(CONFIG.site||location.origin).replace(/^https?:\/\//,'');
 function shInfo(c){const pr=c.find(x=>x.par!=null),co=c.find(x=>x.col!=null);if(pr)return{k:'par',g:PS[pr.par][2],who:pr.who||'',n:pr.ids.length,loc:t('ppar',PS[pr.par][1])+' · '+fP(parLen(pr.par))+' '+t('cls')};if(co)return{k:'col',g:'עמוד '+GEM(co.col+1),who:co.who||'',n:co.ids.length,loc:t('pc_n',(co.col+1)+' / '+NAM)+' · '+pname(parOf(colOf(amR(co.col)[0])))};const nm=c.find(x=>x.name),ls=c.filter(x=>x.ids.length),all=ls.flatMap(x=>x.ids),who=((nm||ls[0]||c[0]||{}).who)||'';
  if(nm)return{k:'name',g:nm.word||nm.ids.map(LT).join(''),who,n:nm.ids.length};
