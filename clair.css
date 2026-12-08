@@ -1,0 +1,192 @@
+/* =====================================================================
+   OTIYOT · version CLAIRE (test)
+   Même site, mêmes sections, même ordre : seules les couleurs s'inversent.
+   Base crème/ivoire, textes vert forêt et graphite, accents or antique.
+   Palette : forêt #0D3028 · or #C89B52 · parchemin #EADBC3 · graphite #222222 · ivoire #F8F5ED
+   ===================================================================== */
+html.clair{
+  --cl-ivoire:#F8F5ED; --cl-creme:#F2EADC; --cl-parch:#EADBC3;
+  --cl-foret:#0D3028; --cl-foret2:#164638; --cl-or:#C89B52; --cl-or-txt:#9A7232; --cl-graph:#222222;
+  --cl-txt:rgba(34,34,34,.78); --cl-mut:rgba(34,34,34,.58); --cl-ligne:rgba(13,48,40,.16);
+  --cl-orgrad:linear-gradient(180deg,#D7AE66 0%,#C89B52 45%,#A87C3A 100%);
+  --cl-foretgrad:linear-gradient(180deg,#1A4D40 0%,#0D3028 100%);
+  background:var(--cl-ivoire)!important;color-scheme:light;
+}
+html.clair body{background:var(--cl-ivoire)!important;color:var(--cl-graph)!important}
+html.clair ::selection{background:rgba(200,155,82,.3);color:var(--cl-foret)}
+
+/* ---------- titres : vert forêt (au lieu de l'argent) ---------- */
+html.clair main h1,html.clair main h2,html.clair main h3,html.clair .modal h3,html.clair .modal h2{
+  background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:var(--cl-foret)!important;color:var(--cl-foret)!important;text-shadow:none!important}
+html.clair main p,html.clair main p.body{color:var(--cl-txt)!important;-webkit-text-fill-color:var(--cl-txt)!important}
+html.clair main .mut,html.clair main p.mut,html.clair main .body.mut,html.clair #hx{color:var(--cl-mut)!important;-webkit-text-fill-color:var(--cl-mut)!important}
+/* petits surtitres */
+html.clair .eb,html.clair .eb.g{color:var(--cl-or-txt)!important;-webkit-text-fill-color:var(--cl-or-txt)!important}
+html.clair .hd .eb.g:before{background:linear-gradient(90deg,transparent,var(--cl-or))!important}
+html.clair .hd .eb.g:after{background:linear-gradient(90deg,var(--cl-or),transparent)!important}
+
+/* ---------- boutons ---------- */
+html.clair .btn{color:var(--cl-foret)!important;-webkit-text-fill-color:var(--cl-foret)!important;border-color:rgba(13,48,40,.55)!important;box-shadow:none!important}
+html.clair .btn.q{border-color:rgba(13,48,40,.4)!important}
+html.clair .btn:before,html.clair .btn:not(.gf):before{background-image:var(--cl-foretgrad),linear-gradient(100deg,transparent 40%,rgba(215,174,102,.45) 50%,transparent 60%)!important;opacity:.92!important}
+html.clair .btn:hover,html.clair .btn.vtap,html.clair .btn:focus-visible,
+html.clair main .btn:not(.gf):hover,html.clair main .btn:not(.gf).vtap,html.clair .modal .btn:not(.gf):hover{color:var(--cl-ivoire)!important;-webkit-text-fill-color:var(--cl-ivoire)!important;border-color:var(--cl-foret)!important;box-shadow:0 12px 28px rgba(13,48,40,.22)!important}
+html.clair .btn.gf,html.clair header .hcta.btn.gf,html.clair .stick .cap.c0 .cta .btn.gf,
+html.clair .btn.gf:hover,html.clair header .hcta.btn.gf:hover,html.clair .stick .cap.c0 .cta .btn.gf:hover{
+  background:linear-gradient(180deg,rgba(26,77,64,.92),rgba(13,48,40,.92))!important;color:var(--cl-ivoire)!important;-webkit-text-fill-color:var(--cl-ivoire)!important;
+  border-color:var(--cl-foret)!important;box-shadow:0 10px 24px rgba(13,48,40,.22),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html.clair .btn.gf:before{background-image:linear-gradient(180deg,#D7AE66,#B98A45)!important;opacity:.35!important}
+html.clair #wa.btn.gf,html.clair #wa.btn.gf:hover{background:linear-gradient(180deg,rgba(26,77,64,.92),rgba(13,48,40,.92))!important;border-color:var(--cl-foret)!important}
+html.clair #wa.btn span{color:inherit!important;-webkit-text-fill-color:inherit!important}
+html.clair .btn svg{color:currentColor}
+html.clair :focus-visible{outline-color:var(--cl-or)!important}
+
+/* ---------- en-tête ---------- */
+html.clair header .la{background:none!important;-webkit-text-fill-color:var(--cl-foret)!important;color:var(--cl-foret)!important}
+html.clair header .lh{color:var(--cl-or-txt)!important;-webkit-text-fill-color:var(--cl-or-txt)!important}
+html.clair header nav a,html.clair header a{color:var(--cl-foret)!important;-webkit-text-fill-color:var(--cl-foret)!important}
+html.clair header .lg button{color:rgba(13,48,40,.55)!important}
+html.clair header .lg button.on{color:var(--cl-foret)!important}
+html.clair header.sc{background:rgba(248,245,237,.9)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;border-bottom:1px solid var(--cl-ligne)!important}
+html.clair header .bgr span,html.clair header .bgr i,html.clair header .bgr:before,html.clair header .bgr:after{background:var(--cl-foret)!important}
+html.clair #mnav{background:rgba(248,245,237,.82)!important}
+html.clair #mnav a{color:var(--cl-foret)!important;border-color:var(--cl-ligne)!important}
+
+/* ---------- scène d'accueil (Sefer Torah) ---------- */
+html.clair .stick{background:var(--cl-ivoire)!important}
+html.clair .stick:after{background:linear-gradient(180deg,rgba(248,245,237,.55) 0,rgba(248,245,237,0) 16%)!important;opacity:1!important}
+html.clair #sbgv{display:none!important}
+html.clair .stick .cap .eb,html.clair .stick .cap .eb.g{color:var(--cl-or-txt)!important}
+html.clair .stick .cap h1,html.clair .stick .cap h2{background:none!important;-webkit-text-fill-color:var(--cl-foret)!important;color:var(--cl-foret)!important}
+html.clair .stick .cap .body{color:rgba(34,34,34,.8)!important;-webkit-text-fill-color:rgba(34,34,34,.8)!important}
+html.clair .stick .cap:before,html.clair .stick .cap.c0:before{background:linear-gradient(180deg,transparent,rgba(248,245,237,.78) 60px,rgba(248,245,237,.9))!important}
+html.clair .rail span{color:rgba(13,48,40,.42)!important}
+html.clair .rail span.on{color:var(--cl-foret)!important}
+html.clair .hintc{color:rgba(13,48,40,.6)!important}
+html.clair .hintc i{background:linear-gradient(var(--cl-or),transparent)!important}
+html.clair .sbar,html.clair .sbar i{background:var(--cl-orgrad)!important}
+html.clair .stick .nb,html.clair .stick select,html.clair .stick input{border-color:rgba(13,48,40,.25)!important;color:var(--cl-foret)!important;background:rgba(248,245,237,.7)!important}
+html.clair .stick option,html.clair .stick optgroup,html.clair .sel option,html.clair .sel optgroup{background:var(--cl-ivoire)!important;color:var(--cl-foret)!important}
+html.clair .stick .nv b,html.clair .stick .tr span,html.clair .stick .th{color:var(--cl-foret)!important}
+html.clair .stick .tr span{color:rgba(13,48,40,.4)!important}
+html.clair .stick .nhs{color:rgba(13,48,40,.7)!important}
+html.clair .stick .ni{color:rgba(13,48,40,.6)!important}
+
+/* ---------- sections : fond crème ---------- */
+html.clair #rouleau,html.clair #apropos,html.clair #etapes,html.clair #sefer,html.clair #contact{
+  background:var(--cl-ivoire)!important;border-color:var(--cl-ligne)!important}
+html.clair #apropos,html.clair #sefer{background:var(--cl-creme)!important}
+html.clair section,html.clair .band{border-color:var(--cl-ligne)!important}
+
+/* ---------- cartes (offres, projet, étapes, avancement) ---------- */
+html.clair main #lettres.pan>div,html.clair main #apropos .cols .col,html.clair main #etapes .cols .col,html.clair main #rouleau .prog,
+html.clair main #lettres.pan>div:hover,html.clair main #apropos .cols .col:hover,html.clair main #etapes .cols .col:hover,html.clair main #rouleau .prog:hover{
+  background:linear-gradient(180deg,#FFFDF8,#F6EFE2)!important;border:1px solid rgba(200,155,82,.45)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -18px rgba(13,48,40,.22)!important}
+html.clair main #lettres.pan>div:hover,html.clair main #apropos .cols .col:hover,html.clair main #etapes .cols .col:hover{border-color:rgba(200,155,82,.8)!important;box-shadow:0 26px 50px -20px rgba(13,48,40,.3)!important}
+html.clair main #lettres.pan>div:before,html.clair main #apropos .cols .col:before,html.clair main #etapes .cols .col:before,html.clair main #rouleau .prog:before{display:none!important}
+html.clair #lettres.pan .eb,html.clair #apropos .cols .col h3,html.clair #etapes .cols .col h3{color:var(--cl-foret)!important;-webkit-text-fill-color:var(--cl-foret)!important}
+html.clair #lettres.pan .pdesc,html.clair #lettres.pan small.pfrom,html.clair #lettres.pan span{color:var(--cl-mut)!important}
+html.clair #lettres.pan .disc{color:var(--cl-or-txt)!important;border-color:rgba(200,155,82,.5)!important}
+html.clair #lettres.pan .pdesc.pgold{background:none!important;-webkit-text-fill-color:var(--cl-or-txt)!important;color:var(--cl-or-txt)!important}
+/* chiffres dorés : or plus profond pour rester lisible sur le crème */
+html.clair #lettres.pan .n,html.clair #apropos .cols .col .no,html.clair #etapes .cols .col .no,html.clair #sefer .hall span,html.clair #pmin{
+  background:var(--cl-orgrad)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:var(--cl-or)!important;-webkit-text-stroke:0!important}
+html.clair #etapes .cols .col .no.nl{filter:none!important}
+/* don libre */
+html.clair #lettres.pan .pfree input{color:var(--cl-foret)!important;border-color:rgba(13,48,40,.3)!important;background:transparent!important}
+html.clair #lettres.pan .pfree input::placeholder{color:rgba(13,48,40,.4)!important}
+html.clair #lettres.pan .pfree b,html.clair #lettres.pan .pfree i{color:var(--cl-or-txt)!important}
+html.clair #lettres.pan button:not(.btn){background:rgba(13,48,40,.06)!important;border-color:rgba(13,48,40,.25)!important;color:var(--cl-foret)!important}
+/* avancement */
+html.clair .prog .pgo span,html.clair .prog .pgo em{color:var(--cl-foret)!important}
+html.clair .pgl{background:rgba(13,48,40,.12)!important}
+html.clair .pgl b{background:var(--cl-orgrad)!important;box-shadow:none!important}
+html.clair .ring .rn,html.clair .ring .rn bdi,html.clair #pc{background:none!important;-webkit-text-fill-color:var(--cl-foret)!important;color:var(--cl-foret)!important}
+html.clair .ring small,html.clair .ring .rl{color:var(--cl-mut)!important;-webkit-text-fill-color:var(--cl-mut)!important}
+html.clair .rbg{stroke:rgba(13,48,40,.1)!important}
+html.clair .rfl,html.clair .rlap{stroke:var(--cl-or)!important;filter:none!important}
+html.clair .rlet text{fill:rgba(154,114,50,.8)!important}
+html.clair .rtk{stroke:rgba(200,155,82,.5)!important}
+
+/* ---------- Nos Chayalim : on garde le vert ---------- */
+html.clair #chayalim{background:linear-gradient(180deg,var(--cl-ivoire) 0,#0D3028 150px,#0D3028 calc(100% - 150px),var(--cl-ivoire) 100%)!important}
+html.clair #chayalim h2{-webkit-text-fill-color:var(--cl-ivoire)!important;color:var(--cl-ivoire)!important}
+html.clair #chayalim .eb,html.clair #chayalim .eb.g{color:var(--cl-or)!important;-webkit-text-fill-color:var(--cl-or)!important}
+html.clair #chayalim p,html.clair #chayalim .vcap,html.clair #chayalim .galh{color:rgba(234,219,195,.75)!important;-webkit-text-fill-color:rgba(234,219,195,.75)!important}
+html.clair #chayalim .hd .eb.g:before{background:linear-gradient(90deg,transparent,var(--cl-or))!important}
+html.clair #chayalim .hd .eb.g:after{background:linear-gradient(90deg,var(--cl-or),transparent)!important}
+
+/* ---------- parchemin « En leur honneur » : déchirures sur le crème ---------- */
+html.clair section.quote{background:url(img/parch-haut-clair.webp) 50% 0/100% auto no-repeat,url(img/parchemin-mur-clair.webp) 50% 100%/cover no-repeat,var(--cl-ivoire)!important}
+
+/* ---------- noms des familles ---------- */
+html.clair #sefer .hall span{border-color:rgba(200,155,82,.55)!important;background-color:rgba(255,253,248,.7)!important}
+html.clair #sefer .hall button,html.clair #sefer .hallw button{color:var(--cl-foret)!important;border-color:var(--cl-ligne)!important;background:transparent!important}
+html.clair #sefer .hallw:before{background:linear-gradient(90deg,var(--cl-creme),transparent)!important}
+html.clair #sefer .hallw:after{background:linear-gradient(270deg,var(--cl-creme),transparent)!important}
+
+/* ---------- contact ---------- */
+html.clair #contact h2{background:none!important;-webkit-text-fill-color:var(--cl-foret)!important;color:var(--cl-foret)!important}
+
+/* ---------- fin du site : velours vert, raccord doux depuis le crème ---------- */
+html.clair .fzone{background:linear-gradient(180deg,var(--cl-ivoire) 0,rgba(248,245,237,0) 160px),url(img/velours-fin.webp?v=1203) 50% 30%/cover no-repeat,#0D3028!important}
+
+/* ---------- fenêtres, panier, bulles, cookies, chargement ---------- */
+html.clair .modal{background:linear-gradient(180deg,#FFFDF8,#F4ECDD)!important;border:1px solid rgba(200,155,82,.5)!important;box-shadow:0 40px 90px rgba(13,48,40,.28)!important;color:var(--cl-graph)!important}
+html.clair .modal:before{background:linear-gradient(90deg,transparent,var(--cl-or),transparent)!important}
+html.clair .modal p,html.clair .modal label,html.clair .modal small,html.clair .modal span{color:var(--cl-txt)!important;-webkit-text-fill-color:var(--cl-txt)!important}
+html.clair .modal b,html.clair .modal strong{color:var(--cl-foret)!important;-webkit-text-fill-color:var(--cl-foret)!important}
+html.clair .modal input,html.clair form input{color:var(--cl-foret)!important;border-bottom-color:rgba(13,48,40,.3)!important}
+html.clair .modal input::placeholder{color:rgba(13,48,40,.38)!important}
+html.clair .modal p.demo{border-color:rgba(200,155,82,.45)!important}
+html.clair .mask{background:rgba(13,48,40,.45)!important}
+html.clair .modal .x,html.clair .modal button.cl,html.clair .modal [aria-label]{color:var(--cl-foret)!important}
+html.clair #cart{background:transparent!important;border:0!important}
+html.clair #cart>div{background:rgba(255,253,248,.96)!important;border:1px solid rgba(200,155,82,.5)!important;color:var(--cl-foret)!important;box-shadow:0 20px 50px rgba(13,48,40,.25)!important}
+html.clair #cart>div *{color:var(--cl-foret)}
+html.clair #cart .btn:last-child{background:var(--cl-foretgrad)!important;color:var(--cl-ivoire)!important;-webkit-text-fill-color:var(--cl-ivoire)!important}
+html.clair #tip{background:var(--cl-ivoire)!important;border-color:rgba(200,155,82,.5)!important;color:var(--cl-foret)!important}
+html.clair #ot-consent{background:rgba(248,245,237,.96)!important;border-color:rgba(200,155,82,.45)!important;box-shadow:0 18px 40px rgba(13,48,40,.2)!important}
+html.clair #ot-consent p,html.clair #ot-consent-t{color:var(--cl-txt)!important}
+html.clair #ot-consent button{color:var(--cl-foret)!important;border-color:rgba(13,48,40,.35)!important;background:transparent!important}
+html.clair #ot-consent button.ok{background:var(--cl-foret)!important;color:var(--cl-ivoire)!important;border-color:var(--cl-foret)!important}
+html.clair #ld{background:var(--cl-ivoire)!important}
+html.clair #ld .ld-t,html.clair #ld .ld-t span{color:var(--cl-mut)!important}
+html.clair .ld-b{background:var(--cl-ligne)!important}
+html.clair .ld-b i{background:var(--cl-orgrad)!important}
+
+/* ---------- corrections passe 2 ---------- */
+/* photo d'accueil : pleine largeur, sans bande sur le côté, soldat visible */
+html.clair .stick .sbg,html.clair .ls .stick .sbg{left:0!important;width:100%!important;transform:none!important}
+/* voile crème doux derrière les textes de l'accueil (lisibles sur le casque et le velours) */
+@media (min-width:901px){
+html.clair .stick .cap{isolation:isolate}
+html.clair .stick .cap:before,html.clair .stick .cap.c0:before{content:""!important;display:block!important;position:absolute!important;inset:-90px -160px -90px -220px!important;z-index:-1!important;
+  background:radial-gradient(closest-side,rgba(248,245,237,.86) 0%,rgba(248,245,237,.7) 45%,rgba(248,245,237,0) 100%)!important}
+html.clair .stick .cap.c2:before{inset:-90px -220px -90px -160px!important}
+}
+/* boutons des cartes : contour vert, texte vert */
+html.clair #lettres.pan .btn:not(.gf),html.clair main .btn:not(.gf){border-color:rgba(13,48,40,.55)!important;color:var(--cl-foret)!important;-webkit-text-fill-color:var(--cl-foret)!important}
+html.clair #lettres.pan .btn:not(.gf):hover,html.clair #lettres.pan .btn:not(.gf).vtap,html.clair main .btn:not(.gf):hover,html.clair main .btn:not(.gf).vtap{color:var(--cl-ivoire)!important;-webkit-text-fill-color:var(--cl-ivoire)!important;border-color:var(--cl-foret)!important}
+html.clair main .btn.q:not(.gf){border-color:rgba(13,48,40,.45)!important}
+/* voile clair fixe à gauche de la scène (textes lisibles sur casque/velours, ordinateur) */
+@media (min-width:901px){
+html.clair .stick:after{background:radial-gradient(40% 58% at 17% 56%,rgba(248,245,237,.72) 0%,rgba(248,245,237,.45) 55%,rgba(248,245,237,0) 100%),linear-gradient(180deg,rgba(248,245,237,.55) 0,rgba(248,245,237,0) 16%)!important}
+}
+/* rail de navigation à droite : halo crème pour rester lisible sur le soldat */
+html.clair .rail span{text-shadow:0 0 10px rgba(248,245,237,.95),0 0 4px rgba(248,245,237,.95),0 0 1px rgba(248,245,237,1)}
+/* bouton contour sur le velours : verre crème */
+html.clair .stick .cap .btn.q{background:rgba(248,245,237,.72)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* « Défiler » posé sur le velours : en ivoire */
+html.clair .hintc{color:rgba(248,245,237,.85)!important}
+html.clair .hintc i{background:linear-gradient(rgba(248,245,237,.85),transparent)!important}
+/* hébreu : le voile suit les textes, à droite */
+@media (min-width:901px){
+html.clair[dir=rtl] .stick:after{background:radial-gradient(36% 50% at 80% 58%,rgba(248,245,237,.6) 0%,rgba(248,245,237,.35) 55%,rgba(248,245,237,0) 100%),linear-gradient(180deg,rgba(248,245,237,.55) 0,rgba(248,245,237,0) 16%)!important}
+}
+/* consigne du rouleau, posée sur le velours : en ivoire */
+html.clair .stick .nhs{color:rgba(248,245,237,.9)!important;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+/* passage crème → vert plus court pour Nos Chayalim */
+html.clair #chayalim{background:linear-gradient(180deg,var(--cl-ivoire) 0,#0D3028 90px,#0D3028 calc(100% - 90px),var(--cl-ivoire) 100%)!important}
