@@ -150,7 +150,7 @@ function initSab(){SB.c=$('sabc');if(SB.c)SB.c.hidden=false;if(!SB.c)return;SB.x
 /* ---------------- Nos Chayalim : galerie flottante (on est au centre d'une sphère de photos) ---------------- */
 const CH={cards:[],yaw:0,pitch:0,vy:0,vp:0,drag:null,moved:0,on:false,last:0};
 function buildCh(){const w=$('chc');if(!w)return;const mob=innerWidth<760;
-  const rows=mob?[-60,-45,-30,-15,0,15,30,45,60]:[-54,-36,-18,0,18,36,54],step=mob?26:17,cols=Math.round(360/step);let h='',k=0;
+  const rows=mob?[-60,-45,-30,-15,0,15,30,45]:[-54,-36,-18,0,18,36],step=mob?26:17,cols=Math.round(360/step);let h='',k=0;
   rows.forEach((ph,r)=>{for(let c=0;c<cols;c++){const n=((c*3+r*7+(c*r)%5)%10)+1,nn=String(n).padStart(2,'0');
     const th=c*step+(r%2?step/2:0);
     h+='<button class="chk" type="button" data-n="'+(n-1)+'" data-th="'+th+'" data-ph="'+ph+'" aria-label="Photo '+n+'/10" tabindex="'+(k<10?0:-1)+'"><img src="img/g'+nn+'-s.webp" alt="" loading="lazy" decoding="async" draggable="false"></button>';k++}});
@@ -178,7 +178,7 @@ function chLoop(now,once){if(!CH.on&&!once)return;const dt=CH.last?Math.min(.05,
     if(Math.abs(a)>98){if(c.vis!==0){c.el.style.visibility='hidden';c.vis=0}continue}
     if(c.vis!==1){c.el.style.visibility='visible';c.vis=1}
     const d=Math.hypot(a*.9,ph),o=d<9?.12:(d<22?.12+.88*(d-9)/13:1);
-    c.el.style.opacity=o.toFixed(3);const bl=ph>0?cl((ph-24)/9,0,3.4):cl((-ph-30)/12,0,1.6);if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
+    c.el.style.opacity=o.toFixed(3);const bl=ph>0?cl((ph-22)/12,0,1.6):cl((-ph-14)/26,0,1.5);if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
     c.el.style.transform='rotateY('+a.toFixed(2)+'deg) rotateX('+(-ph).toFixed(2)+'deg) translateZ('+(-R).toFixed(0)+'px)';
     c.el.style.pointerEvents=o<.5?'none':'auto'}
   if(!once)requestAnimationFrame(chLoop)}
@@ -192,15 +192,29 @@ function initPhone(){const v=$('vpub'),f=$('vfr'),pp=$('vpp'),st=$('vstrip'),ph=
   const paint=()=>{const k=cl(v.currentTime/D(),0,1);ph.style.left=(k*100).toFixed(2)+'%';cur.textContent=fmt(v.currentTime);dur.textContent=fmt(D());st.setAttribute('aria-valuenow',Math.round(v.currentTime));st.setAttribute('aria-valuemax',Math.round(D()))};
   ['timeupdate','loadedmetadata','seeked'].forEach(e=>v.addEventListener(e,paint));
   const sync=()=>f.classList.toggle('pl',!v.paused);v.addEventListener('play',sync);v.addEventListener('pause',sync);
-  pp.addEventListener('click',e=>{e.stopPropagation();if(v.paused){const q=v.play();if(q&&q.catch)q.catch(()=>{})}else v.pause()});
+  
   let drag=false,was=false;const seek=e=>{const r=st.getBoundingClientRect();let k=cl((e.clientX-r.left)/r.width,0,1);v.currentTime=k*D();paint()};
   st.addEventListener('pointerdown',e=>{e.stopPropagation();drag=true;was=!v.paused;v.pause();st.setPointerCapture(e.pointerId);seek(e)});
   st.addEventListener('pointermove',e=>{if(drag)seek(e)});
   const up=e=>{if(!drag)return;drag=false;if(was){const q=v.play();if(q&&q.catch)q.catch(()=>{})}};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
   st.addEventListener('click',e=>e.stopPropagation());
   st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){v.currentTime=Math.min(D(),v.currentTime+5);e.preventDefault()}if(e.key==='ArrowLeft'){v.currentTime=Math.max(0,v.currentTime-5);e.preventDefault()}});
-  $('vsnd')&&$('vsnd').addEventListener('click',()=>f.classList.toggle('so',!v.muted));
-  paint();sync()}
+  /* lecture automatique avec le son dès que le téléphone est à l'écran ; si le navigateur refuse le son avant un premier geste, on lance sans le son et on l'active au premier toucher / clic / touche */
+  const b=$('vsnd');let userMuted=false,inView=false;
+  const lab=()=>{f.classList.toggle('snd',!v.muted);if(b){const s=b.querySelector('span');if(s){s.dataset.i=v.muted?'v_on':'v_off';try{s.innerHTML=t(s.dataset.i)}catch(_){}}}};
+  const start=()=>{if(!inView||userPaused)return;v.muted=userMuted;const q=v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;lab();const q2=v.play();if(q2&&q2.catch)q2.catch(()=>{})});lab()};
+  let userPaused=false;
+  const wake=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#vsnd'))return;if(inView&&!userMuted&&v.muted){v.muted=false;lab();if(v.paused&&!userPaused){const q=v.play();if(q&&q.catch)q.catch(()=>{})}}};
+  ['pointerup','keydown','touchend'].forEach(ev=>addEventListener(ev,wake,{passive:true,capture:true}));
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView)start();else{v.pause()}},{threshold:.5}).observe(f);
+  if(b){b.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();userMuted=!v.muted;v.muted=userMuted;if(!userMuted&&v.paused){const q=v.play();if(q&&q.catch)q.catch(()=>{})}lab()},true)}
+  const tog=e=>{e.stopImmediatePropagation();e.preventDefault();if(v.paused){userPaused=false;v.muted=userMuted;const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{userPaused=true;v.pause()}flash();lab()};
+  pp.removeEventListener&&0;
+  const g=$('vbig');if(g&&!g.querySelector('.i-pa'))g.insertAdjacentHTML('beforeend','<svg class="i-pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.1" fill="currentColor"/></svg>');
+  const flash=()=>{if(!g)return;g.classList.remove('fl');void g.offsetWidth;g.classList.add('fl')};
+  [pp,g].forEach(x=>x&&x.addEventListener('click',tog,true));
+  f.addEventListener('click',e=>{if(e.target.closest('.iph-ctl,.iph-top'))return;tog(e)},true);
+  paint();sync();lab()}
 
 
 /* ---------------- « En leur honneur » : les lettres s'éparpillent sous la souris / le doigt ---------------- */
@@ -262,12 +276,12 @@ function upd(){ticking=false;const H=vh();
         let dn=0;for(let j=i+1;j<cs.length;j++){const b=cl((k-(.08+(j-1)*.34))/.26,0,1);dn+=b*b*(3-2*b)}
         el.style.setProperty('--in',e.toFixed(4));el.style.setProperty('--dn',dn.toFixed(4))})}}
   // frise des étapes
-  const e=$('etapes');if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl((H*.85-r.top)/(H*.7),0,1);e.style.setProperty('--k',k.toFixed(3));e.style.setProperty('--k1',cl(k*3,0,1).toFixed(3));e.style.setProperty('--k2',cl(k*3-1,0,1).toFixed(3))}}
+  const e=$('etapes');if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl((H*.85-r.top)/(H*.7),0,1);e.style.setProperty('--k',k.toFixed(3));e.style.setProperty('--k1',cl(k*4,0,1).toFixed(3));e.style.setProperty('--k2',cl(k*4-1,0,1).toFixed(3));e.style.setProperty('--k3',cl(k*4-2,0,1).toFixed(3))}}
 }
 function init(){
   document.documentElement.classList.add('prestige','zones');
   splitManif();buildCols();initSab3d();
-  buildCh();initPhone();initTilt();initHall2();/* initScatter() : en pause à la demande de Shai */
+  buildCh();initPhone();initTilt();/* initScatter() : en pause à la demande de Shai */
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);upd();
   // après un changement de langue, on redécoupe le manifeste
   if(typeof window.setLang==='function'){const _s=window.setLang;window.setLang=function(l){_s.apply(this,arguments);splitManif();upd()}}
