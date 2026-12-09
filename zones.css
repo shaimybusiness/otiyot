@@ -205,3 +205,81 @@ html.zones #wa.btn.gf,html.zones #wa.btn.gf:hover,html.zones #contact #wa.btn{ba
 html.zones #wa.btn:before{background-image:linear-gradient(var(--z-foret2),var(--z-foret2))!important}
 html.zones #wa.btn:hover,html.zones #wa.btn.vtap{color:var(--z-clair)!important;-webkit-text-fill-color:var(--z-clair)!important}
 html.zones #wa.btn span,html.zones #wa.btn svg{color:inherit!important;-webkit-text-fill-color:inherit!important}
+
+/* =====================================================================
+   « Choisissez votre lettre » centré sur une ligne + consigne blanche qui clignote
+   ===================================================================== */
+html.zones .stick .cap.c4{left:0!important;right:0!important;max-width:none!important;width:100%!important;text-align:center!important;top:max(84px,12vh)!important;padding:0 16px!important}
+html.zones .stick .cap.c4 h2{white-space:nowrap;font-size:clamp(26px,4.2vw,58px)!important;line-height:1.1!important;margin:0 auto!important}
+html.zones .stick .cap.c4 h2 br{display:none}
+@media (max-width:900px){html.zones .stick .cap.c4{bottom:auto!important}html.zones .stick .cap.c4 h2{font-size:clamp(24px,7.4vw,34px)!important;-webkit-text-fill-color:#1E1E1C!important;color:#1E1E1C!important}}
+html.zones .stick .nhs{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;text-shadow:none!important;animation:znhs 2.4s ease-in-out infinite!important}
+@keyframes znhs{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* =====================================================================
+   Le film dans un iPhone (titane, Dynamic Island, galerie Photos)
+   ===================================================================== */
+html.zones .chv{position:relative;z-index:40;margin-top:calc(var(--pw) / .4884 * -.25);padding-top:0!important;--pw:min(320px,74vw)}
+html.zones .chv>.eb{display:none!important}
+html.zones .iphw{display:flex;flex-direction:column;align-items:center;gap:18px;margin:0!important;max-width:none!important;width:auto!important}
+html.zones .iph{position:relative;width:var(--pw);aspect-ratio:71.6/146.6;border-radius:calc(var(--pw)*.17);padding:calc(var(--pw)*.034);
+  background:linear-gradient(145deg,#E3E1DB 0%,#9C9A94 22%,#5B5A56 48%,#A6A49E 74%,#E9E7E1 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 0 3px rgba(0,0,0,.35),0 60px 100px -40px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4)}
+html.zones .iph:before{content:"";position:absolute;inset:calc(var(--pw)*.018);border-radius:calc(var(--pw)*.152);background:#050505;z-index:0}
+/* lueur « Apple Intelligence » aux couleurs du site, quand le film joue */
+html.zones .iph:after{content:"";position:absolute;inset:-6%;z-index:-1;border-radius:calc(var(--pw)*.22);filter:blur(38px);opacity:.0;transition:opacity 1.2s ease;
+  background:conic-gradient(from var(--ga,0deg),#C89B52,#164438,#E6C27C,#0D3028,#C89B52);animation:zglow 9s linear infinite}
+html.zones .iphw:has(.vfr.pl) .iph:after{opacity:.55}
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes zglow{to{--ga:360deg}}
+html.zones .iph-b{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#6b6a66,#d6d4ce,#77756f);z-index:-1}
+html.zones .iph-b1{left:-2px;top:17%;height:4.5%}
+html.zones .iph-b2{left:-2px;top:25%;height:8.5%}
+html.zones .iph-b3{left:-2px;top:35.5%;height:8.5%}
+html.zones .iph-b4{right:-2px;top:28%;height:13%}
+html.zones .iph-s.vfr{position:relative!important;z-index:1;width:100%!important;height:100%!important;aspect-ratio:auto!important;max-width:none!important;margin:0!important;border:0!important;box-shadow:none!important;
+  border-radius:calc(var(--pw)*.14)!important;overflow:hidden!important;background:#000!important;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;cursor:pointer}
+html.zones .iph-s.vfr:before,html.zones .iph-s.vfr:after{display:none!important}
+html.zones .iph-s video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#000;border-radius:0!important}
+/* barre d'état + Dynamic Island */
+html.zones .iph-sb{position:absolute;left:0;right:0;top:0;height:9%;display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 11%;z-index:5;pointer-events:none}
+html.zones .iph-clk{font:600 calc(var(--pw)*.047)/1 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
+html.zones .iph-isl{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:34%;height:42%;border-radius:999px;background:#000}
+html.zones .iph-ic{display:flex;gap:5px;align-items:center;color:#fff}
+html.zones .iph-ic svg{height:calc(var(--pw)*.034);width:auto;fill:currentColor}
+html.zones .iph-ic svg:last-child{height:calc(var(--pw)*.036)}
+/* en-tête de la galerie */
+html.zones .iph-top{position:absolute;left:0;right:0;top:8.5%;z-index:4;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:3% 5% 7%;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}
+html.zones .iph-back{width:calc(var(--pw)*.09);height:calc(var(--pw)*.09);border-radius:50%;display:grid;place-items:center;background:rgba(120,120,120,.32);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.zones .iph-back svg{width:58%;color:#fff}
+html.zones .iph-ttl{text-align:center;display:flex;flex-direction:column;gap:1px}
+html.zones .iph-ttl b{font:600 calc(var(--pw)*.046)/1.2 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;color:#fff;-webkit-text-fill-color:#fff}
+html.zones .iph-ttl small{font:500 calc(var(--pw)*.034)/1.2 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
+html.zones .iph-ttl small span{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html.zones .iph-edit{justify-self:end;font:500 calc(var(--pw)*.042)/1 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;color:#fff;padding:7px 12px;border-radius:999px;background:rgba(120,120,120,.32);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+/* gros bouton lecture au centre (visible en pause) */
+html.zones .iph-s .vbig{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:calc(var(--pw)*.2)!important;height:calc(var(--pw)*.2)!important;border-radius:50%!important;
+  display:grid!important;place-items:center;border:0!important;background:rgba(40,40,40,.45)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff!important;z-index:6;transition:opacity .3s,transform .3s!important;box-shadow:none!important}
+html.zones .iph-s .vbig svg{width:44%;margin-left:6%}
+html.zones .iph-s.pl .vbig{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.85)!important}
+/* commandes du bas : lecture, bande des images, son, puis barre d'outils */
+html.zones .iph-ctl{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:12% 4.5% 3%;background:linear-gradient(0deg,rgba(0,0,0,.78) 30%,rgba(0,0,0,0))}
+html.zones .iph-row{display:flex;align-items:center;gap:8px}
+html.zones .iph-pp,html.zones .iph-snd{flex:0 0 auto;width:calc(var(--pw)*.1)!important;height:calc(var(--pw)*.1)!important;border:0!important;border-radius:50%!important;padding:0!important;display:grid!important;place-items:center;
+  background:rgba(120,120,120,.32)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff!important;position:static!important;cursor:pointer;box-shadow:none!important;min-height:0!important}
+html.zones .iph-pp svg,html.zones .iph-snd svg{width:52%;height:52%}
+html.zones .iph-pp .i-pa,html.zones .iph-s.pl .iph-pp .i-pl{display:none}
+html.zones .iph-s.pl .iph-pp .i-pa{display:block}
+html.zones .iph-snd .i-so,html.zones .iph-s.snd .iph-snd .i-mu{display:none}
+html.zones .iph-s.snd .iph-snd .i-so{display:block}
+html.zones .iph-snd .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.zones .iph-strip{position:relative;flex:1;height:calc(var(--pw)*.11);border-radius:7px;background:#222 url(img/film-strip.webp) 0 50%/auto 100% repeat-x;cursor:ew-resize;touch-action:none;outline:none;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+html.zones .iph-strip:focus-visible{box-shadow:inset 0 0 0 2px #E6C27C}
+html.zones .iph-ph{position:absolute;top:-4px;bottom:-4px;left:0;width:4px;margin-left:-2px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.5);pointer-events:none}
+html.zones .iph-bar{display:flex;justify-content:space-between;padding:6% 5% 3%;color:#fff}
+html.zones .iph-bar svg{width:calc(var(--pw)*.072);height:auto;opacity:.95}
+html.zones .iph-home{display:block;width:36%;height:4px;margin:2% auto 0;border-radius:3px;background:rgba(255,255,255,.85)}
+html.zones .vcap{color:rgba(248,245,237,.6)!important}
+html.clair.zones #chayalim .chv>.eb{display:none!important}

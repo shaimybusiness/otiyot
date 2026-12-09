@@ -184,6 +184,24 @@ function chLoop(now,once){if(!CH.on&&!once)return;const dt=CH.last?Math.min(.05,
   if(!once)requestAnimationFrame(chLoop)}
 function chUpd(){}
 
+
+/* ---------------- le film dans un iPhone, comme dans la galerie Photos ---------------- */
+function initPhone(){const v=$('vpub'),f=$('vfr'),pp=$('vpp'),st=$('vstrip'),ph=$('vph'),cur=$('vcur'),dur=$('vdur');if(!v||!st)return;
+  const fmt=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+  const D=()=>isFinite(v.duration)&&v.duration>0?v.duration:50;
+  const paint=()=>{const k=cl(v.currentTime/D(),0,1);ph.style.left=(k*100).toFixed(2)+'%';cur.textContent=fmt(v.currentTime);dur.textContent=fmt(D());st.setAttribute('aria-valuenow',Math.round(v.currentTime));st.setAttribute('aria-valuemax',Math.round(D()))};
+  ['timeupdate','loadedmetadata','seeked'].forEach(e=>v.addEventListener(e,paint));
+  const sync=()=>f.classList.toggle('pl',!v.paused);v.addEventListener('play',sync);v.addEventListener('pause',sync);
+  pp.addEventListener('click',e=>{e.stopPropagation();if(v.paused){const q=v.play();if(q&&q.catch)q.catch(()=>{})}else v.pause()});
+  let drag=false,was=false;const seek=e=>{const r=st.getBoundingClientRect();let k=cl((e.clientX-r.left)/r.width,0,1);v.currentTime=k*D();paint()};
+  st.addEventListener('pointerdown',e=>{e.stopPropagation();drag=true;was=!v.paused;v.pause();st.setPointerCapture(e.pointerId);seek(e)});
+  st.addEventListener('pointermove',e=>{if(drag)seek(e)});
+  const up=e=>{if(!drag)return;drag=false;if(was){const q=v.play();if(q&&q.catch)q.catch(()=>{})}};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  st.addEventListener('click',e=>e.stopPropagation());
+  st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){v.currentTime=Math.min(D(),v.currentTime+5);e.preventDefault()}if(e.key==='ArrowLeft'){v.currentTime=Math.max(0,v.currentTime-5);e.preventDefault()}});
+  $('vsnd')&&$('vsnd').addEventListener('click',()=>f.classList.toggle('so',!v.muted));
+  paint();sync()}
+
 /* ---------------- défilement : tout est piloté par une seule boucle ---------------- */
 let ticking=false;
 function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
@@ -206,7 +224,7 @@ function upd(){ticking=false;const H=vh();
 function init(){
   document.documentElement.classList.add('prestige','zones');
   splitManif();buildCols();initSab3d();
-  buildCh();
+  buildCh();initPhone();
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);upd();
   // après un changement de langue, on redécoupe le manifeste
   if(typeof window.setLang==='function'){const _s=window.setLang;window.setLang=function(l){_s.apply(this,arguments);splitManif();upd()}}
