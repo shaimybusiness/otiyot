@@ -203,11 +203,39 @@ function initPhone(){const v=$('vpub'),f=$('vfr'),pp=$('vpp'),st=$('vstrip'),ph=
   const b=$('vsnd');let userMuted=true,inView=false,userPaused=false;
   const lab=()=>{f.classList.toggle('snd',!v.muted);if(b){const s=b.querySelector('span');if(s){s.dataset.i=v.muted?'v_on':'v_off';try{s.innerHTML=t(s.dataset.i)}catch(_){}}}};
   const start=()=>{if(!inView||userPaused)return;v.muted=userMuted;const q=v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;userMuted=true;lab();const q2=v.play();if(q2&&q2.catch)q2.catch(()=>{})});lab()};
-  new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView)start();else{v.pause()}},{threshold:.5}).observe(f);
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView)start();else if(!FULL){v.pause()}},{threshold:.5}).observe(f);
   /* gros bouton « Activer le son » */
   if(!f.querySelector('.iph-sndp')){f.insertAdjacentHTML('beforeend','<button class="iph-sndp" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i="v_on">'+(()=>{try{return t('v_on')}catch(_){return 'Activer le son'}})()+'</span></button>')}
   const sp=f.querySelector('.iph-sndp');
-  sp.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();userMuted=false;userPaused=false;v.muted=false;const q=v.play();if(q&&q.catch)q.catch(()=>{});lab()},true);
+  sp.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();if(v.muted){userMuted=false;userPaused=false;v.muted=false;const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{userMuted=true;v.muted=true}lab();syncSnd()},true);
+  const syncSnd=()=>{const on=!v.muted;sp.setAttribute('aria-label',on?(()=>{try{return t('v_off')}catch(_){return 'Couper le son'}})():(()=>{try{return t('v_on')}catch(_){return 'Activer le son'}})());if(FULL&&FULL.s)FULL.s.classList.toggle('on',on)};
+  v.addEventListener('volumechange',()=>{lab();syncSnd()});
+  /* ---- agrandir : la vidéo sort du téléphone et prend l'écran sous la barre Otiyot ; on défile → elle y retourne ---- */
+  let FULL=null;const xb=$('vexp');
+  const hdB=()=>{const h=document.querySelector('header');if(!h)return 0;const r=h.getBoundingClientRect();return Math.max(0,r.bottom)};
+  const box=(o,r,rad)=>{o.style.top=r.top+'px';o.style.left=r.left+'px';o.style.width=r.width+'px';o.style.height=r.height+'px';o.style.borderRadius=rad};
+  const target=()=>{const top=hdB(),gap=Math.max(64,Math.round(innerHeight*.09));return{top,left:0,width:innerWidth,height:innerHeight-top-gap}};
+  const onS=()=>{if(FULL&&Math.abs(scrollY-FULL.y)>10)shrink()};
+  const onK=e=>{if(e.key==='Escape')shrink()};
+  const onR=()=>{if(FULL&&FULL.open)box(FULL.o,target(),'0 0 22px 22px')};
+  function grow(){if(FULL)return;const r=f.getBoundingClientRect();
+    const o=document.createElement('div');o.className='vfull';o.setAttribute('role','dialog');o.setAttribute('aria-label','Otiyot');
+    o.innerHTML='<button class="vf-snd" type="button" aria-label="Son"><svg class="i-mu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M16 9.5l5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-so" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><span class="vf-hint" aria-hidden="true"></span>';
+    box(o,r,getComputedStyle(f).borderRadius||'28px');document.body.appendChild(o);o.insertBefore(v,o.firstChild);
+    document.documentElement.classList.add('vfull-on');
+    const s=o.querySelector('.vf-snd');s.classList.toggle('on',!v.muted);
+    s.addEventListener('click',e=>{e.stopPropagation();if(v.muted){userMuted=false;v.muted=false;const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{userMuted=true;v.muted=true}});
+    o.addEventListener('click',()=>{if(v.paused){userPaused=false;const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{userPaused=true;v.pause()}});
+    FULL={o,s,y:scrollY,open:false};
+    if(v.paused&&!userPaused){const q=v.play();if(q&&q.catch)q.catch(()=>{})}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{o.classList.add('on');box(o,target(),'0 0 22px 22px');FULL.open=true;FULL.y=scrollY}));
+    setTimeout(()=>{if(FULL)FULL.y=scrollY;addEventListener('scroll',onS,{passive:true})},450);
+    addEventListener('keydown',onK);addEventListener('resize',onR)}
+  function shrink(){if(!FULL)return;const F=FULL;FULL=null;removeEventListener('scroll',onS);removeEventListener('keydown',onK);removeEventListener('resize',onR);
+    F.o.classList.remove('on');F.o.classList.add('off');box(F.o,f.getBoundingClientRect(),getComputedStyle(f).borderRadius||'28px');
+    const done=()=>{if(!F.o.isConnected)return;f.insertBefore(v,f.firstChild);F.o.remove();document.documentElement.classList.remove('vfull-on');if(inView&&!userPaused){const q=v.play();if(q&&q.catch)q.catch(()=>{})}};
+    let tt=setTimeout(done,520);F.o.addEventListener('transitionend',e=>{if(e.target===F.o&&e.propertyName==='height'){clearTimeout(tt);done()}})}
+  if(xb)xb.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();grow()},true);
   if(b){b.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();userMuted=!v.muted;v.muted=userMuted;if(!userMuted&&v.paused){const q=v.play();if(q&&q.catch)q.catch(()=>{})}lab()},true)}
   const tog=e=>{e.stopImmediatePropagation();e.preventDefault();if(v.paused){userPaused=false;v.muted=userMuted;const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{userPaused=true;v.pause()}flash();lab()};
   pp.removeEventListener&&0;
@@ -215,7 +243,7 @@ function initPhone(){const v=$('vpub'),f=$('vfr'),pp=$('vpp'),st=$('vstrip'),ph=
   const flash=()=>{if(!g)return;g.classList.remove('fl');void g.offsetWidth;g.classList.add('fl')};
   [pp,g].forEach(x=>x&&x.addEventListener('click',tog,true));
   f.addEventListener('click',e=>{if(e.target.closest('.iph-ctl,.iph-top,.iph-sndp'))return;tog(e)},true);
-  paint();sync();lab()}
+  paint();sync();lab();syncSnd()}
 
 
 /* ---------------- « En leur honneur » : les lettres s'éparpillent sous la souris / le doigt ---------------- */

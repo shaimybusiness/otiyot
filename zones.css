@@ -499,3 +499,29 @@ html.zones .iph-s .iph-sndp:focus-visible{outline:2px solid #fff;outline-offset:
 html.zones .stick .cap .eb,html.zones .stick .cap .eb.g{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--z-encre2)!important;-webkit-text-fill-color:var(--z-encre2)!important}
 @media (max-width:900px){html.zones .stick .cap .eb,html.zones .stick .cap .eb.g{color:rgba(248,245,237,.78)!important;-webkit-text-fill-color:rgba(248,245,237,.78)!important}}
 html.zones .iph-s .iph-sndp{bottom:auto;top:calc(var(--pw)*.34)}
+
+/* =====================================================================
+   PASSE 14
+   ===================================================================== */
+/* Notre Sefer Torah → Contact : un seul noir, sans cassure */
+html.clair.prestige.zones #sefer{background:linear-gradient(180deg,#0D0F0E 0%,#0A0A0A 85%)!important}
+html.clair.prestige.zones #contact,html.clair.prestige.zones .fzone{background:#0A0A0A!important}
+html.clair.prestige #sefer .hx{margin-top:clamp(64px,7vw,96px)!important}
+/* bouton « agrandir » à la place du son */
+html.zones .iph-s .iph-exp svg{width:46%!important;height:46%!important}
+/* « Activer le son » : une fois le son lancé, il devient un petit rond pour le couper */
+html.zones .iph-s.snd .iph-sndp{opacity:1;pointer-events:auto;transform:translateX(-50%);padding:0;width:calc(var(--pw)*.11);height:calc(var(--pw)*.11);justify-content:center;gap:0}
+html.zones .iph-s.snd .iph-sndp span{display:none}
+html.zones .iph-s.snd .iph-sndp:before{animation:none;opacity:0}
+/* vidéo agrandie */
+.vfull{position:fixed;z-index:19;background:rgba(6,8,7,.86);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);overflow:hidden;cursor:pointer;
+  transition:top .5s cubic-bezier(.2,.8,.2,1),left .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1),border-radius .5s,box-shadow .5s;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vfull video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;background:transparent!important}
+.vfull .vf-snd{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:pointer;opacity:0;transition:opacity .3s .25s;
+  background:radial-gradient(120% 120% at 30% 10%,rgba(255,255,255,.32),rgba(255,255,255,.1) 60%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 .5px rgba(255,255,255,.3)}
+[dir=rtl] .vfull .vf-snd{right:auto;left:16px}
+.vfull .vf-snd svg{width:52%;height:52%}.vfull .vf-snd .i-so,.vfull .vf-snd.on .i-mu{display:none}.vfull .vf-snd.on .i-so{display:block}
+.vfull.on .vf-snd{opacity:1}.vfull.off .vf-snd{opacity:0;transition-delay:0s}
+html.vfull-on header{transform:none!important}
+@media (prefers-reduced-motion:reduce){.vfull{transition:none}}
+html.zones .iph-s #vsnd[hidden],#vsnd[hidden]{display:none!important}
