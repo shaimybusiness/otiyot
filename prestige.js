@@ -200,20 +200,21 @@ function initPhone(){const v=$('vpub'),f=$('vfr'),pp=$('vpp'),st=$('vstrip'),ph=
   st.addEventListener('click',e=>e.stopPropagation());
   st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){v.currentTime=Math.min(D(),v.currentTime+5);e.preventDefault()}if(e.key==='ArrowLeft'){v.currentTime=Math.max(0,v.currentTime-5);e.preventDefault()}});
   /* lecture automatique avec le son dès que le téléphone est à l'écran ; si le navigateur refuse le son avant un premier geste, on lance sans le son et on l'active au premier toucher / clic / touche */
-  const b=$('vsnd');let userMuted=false,inView=false;
+  const b=$('vsnd');let userMuted=true,inView=false,userPaused=false;
   const lab=()=>{f.classList.toggle('snd',!v.muted);if(b){const s=b.querySelector('span');if(s){s.dataset.i=v.muted?'v_on':'v_off';try{s.innerHTML=t(s.dataset.i)}catch(_){}}}};
-  const start=()=>{if(!inView||userPaused)return;v.muted=userMuted;const q=v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;lab();const q2=v.play();if(q2&&q2.catch)q2.catch(()=>{})});lab()};
-  let userPaused=false;
-  const wake=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#vsnd'))return;if(inView&&!userMuted&&v.muted){v.muted=false;lab();if(v.paused&&!userPaused){const q=v.play();if(q&&q.catch)q.catch(()=>{})}}};
-  ['pointerup','keydown','touchend'].forEach(ev=>addEventListener(ev,wake,{passive:true,capture:true}));
+  const start=()=>{if(!inView||userPaused)return;v.muted=userMuted;const q=v.play();if(q&&q.catch)q.catch(()=>{v.muted=true;userMuted=true;lab();const q2=v.play();if(q2&&q2.catch)q2.catch(()=>{})});lab()};
   new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView)start();else{v.pause()}},{threshold:.5}).observe(f);
+  /* gros bouton « Activer le son » */
+  if(!f.querySelector('.iph-sndp')){f.insertAdjacentHTML('beforeend','<button class="iph-sndp" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i="v_on">'+(()=>{try{return t('v_on')}catch(_){return 'Activer le son'}})()+'</span></button>')}
+  const sp=f.querySelector('.iph-sndp');
+  sp.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();userMuted=false;userPaused=false;v.muted=false;const q=v.play();if(q&&q.catch)q.catch(()=>{});lab()},true);
   if(b){b.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();userMuted=!v.muted;v.muted=userMuted;if(!userMuted&&v.paused){const q=v.play();if(q&&q.catch)q.catch(()=>{})}lab()},true)}
   const tog=e=>{e.stopImmediatePropagation();e.preventDefault();if(v.paused){userPaused=false;v.muted=userMuted;const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{userPaused=true;v.pause()}flash();lab()};
   pp.removeEventListener&&0;
   const g=$('vbig');if(g&&!g.querySelector('.i-pa'))g.insertAdjacentHTML('beforeend','<svg class="i-pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.1" fill="currentColor"/></svg>');
   const flash=()=>{if(!g)return;g.classList.remove('fl');void g.offsetWidth;g.classList.add('fl')};
   [pp,g].forEach(x=>x&&x.addEventListener('click',tog,true));
-  f.addEventListener('click',e=>{if(e.target.closest('.iph-ctl,.iph-top'))return;tog(e)},true);
+  f.addEventListener('click',e=>{if(e.target.closest('.iph-ctl,.iph-top,.iph-sndp'))return;tog(e)},true);
   paint();sync();lab()}
 
 
@@ -276,7 +277,7 @@ function upd(){ticking=false;const H=vh();
         let dn=0;for(let j=i+1;j<cs.length;j++){const b=cl((k-(.08+(j-1)*.34))/.26,0,1);dn+=b*b*(3-2*b)}
         el.style.setProperty('--in',e.toFixed(4));el.style.setProperty('--dn',dn.toFixed(4))})}}
   // frise des étapes
-  const e=$('etapes');if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl((H*.85-r.top)/(H*.7),0,1);e.style.setProperty('--k',k.toFixed(3));e.style.setProperty('--k1',cl(k*4,0,1).toFixed(3));e.style.setProperty('--k2',cl(k*4-1,0,1).toFixed(3));e.style.setProperty('--k3',cl(k*4-2,0,1).toFixed(3))}}
+  const e=$('etapes');if(e&&!e._sl){const c0=e.querySelector('.cols .col');if(c0){const hh=getComputedStyle(c0,'::after').height;if(hh&&hh!=='auto'){e.style.setProperty('--slh',hh);e._sl=1;addEventListener('resize',()=>{e._sl=0})}}}if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl((H*.85-r.top)/(H*.7),0,1);e.style.setProperty('--k',k.toFixed(3));e.style.setProperty('--k1',cl(k*4,0,1).toFixed(3));e.style.setProperty('--k2',cl(k*4-1,0,1).toFixed(3));e.style.setProperty('--k3',cl(k*4-2,0,1).toFixed(3))}}
 }
 function init(){
   document.documentElement.classList.add('prestige','zones');
