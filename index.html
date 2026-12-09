@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Heebo:wght@400;500&family=David+Libre:wght@700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Heebo:wght@400;500&family=David+Libre:wght@700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="font" href="fonts/StamAshkenazCLM.ttf" type="font/ttf" crossorigin><link rel="preload" as="image" href="img/scene-clair.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high"><link rel="preload" as="image" href="img/scene-clair-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"><link rel="preload" as="image" href="img/21.webp?v=1203"><link rel="preload" as="image" href="img/01.webp?v=1203"><link rel="preload" as="image" href="img/02.webp?v=1203">
+<link rel="preload" as="font" href="fonts/StamAshkenazCLM.ttf" type="font/ttf" crossorigin><link rel="preload" as="image" href="img/scene-gris.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high"><link rel="preload" as="image" href="img/scene-gris-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"><link rel="preload" as="image" href="img/21.webp?v=1203"><link rel="preload" as="image" href="img/01.webp?v=1203"><link rel="preload" as="image" href="img/02.webp?v=1203">
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <style>
 /* ============ Otiyot · ADN « galerie sombre » ============ */
@@ -1037,7 +1037,7 @@ header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 
 <main id="main">
 <div class="story" id="top"><div class="stick" id="stick">
-<div class="sbg" id="sbg"><picture><source media="(max-aspect-ratio: 4/5)" srcset="img/scene-clair-m.webp"><img src="img/scene-clair.webp" alt="" decoding="async" fetchpriority="high"></picture><video id="sbgv" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="glow" id="glow"></div><div class="bgw" id="bgw">אותיות</div><div class="dust" id="dust"></div>
+<div class="sbg" id="sbg"><picture><source media="(max-aspect-ratio: 4/5)" srcset="img/scene-gris-m.webp"><img src="img/scene-gris.webp" alt="" decoding="async" fetchpriority="high"></picture><video id="sbgv" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="glow" id="glow"></div><div class="bgw" id="bgw">אותיות</div><div class="dust" id="dust"></div>
 <div class="scn2" id="sc"><div class="sheet"><div class="in" id="grid" tabindex="0" role="group"><div id="vp"><div id="strip"></div></div></div></div><div class="as l"></div><div class="as r"></div></div>
 
 <div class="nv" id="nv"><div class="nv1"><button class="nb" id="nPrev" data-al="nv_prev" aria-label="Colonne précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="tr" id="tr" role="slider" tabindex="0" data-al="nv_sl" aria-label="Position dans le Sefer Torah"><div class="tk" id="tk"></div><i class="nfl" id="fl"></i><b class="th" id="th"></b></div><button class="nb" id="nNext" data-al="nv_next" aria-label="Colonne suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
@@ -2809,6 +2809,73 @@ html.clair.zones #rouleau .ofh .eb,html.clair.zones #quote .eb,html.clair.zones 
 html.prestige .chs:after{content:"";position:absolute;left:50%;top:50%;width:min(760px,96vw);height:min(420px,60vh);transform:translate(-50%,-50%);z-index:25;pointer-events:none;
   background:radial-gradient(closest-side,rgba(13,48,40,.88),rgba(13,48,40,.6) 55%,rgba(13,48,40,0))}
 html.prestige .chh{z-index:30!important}
+
+/* =====================================================================
+   PASSE 5 — blanc-gris (comme la photo), vrai or métallique et seulement
+   sur les détails importants, zone noire en dégradé
+   ===================================================================== */
+html.zones{
+  --z-blanc:#EDEDEB; --z-blanc2:#E6E6E3; --z-carte:#F9F9F8; --z-gris:#DEDEDA;
+  --z-or-metal:linear-gradient(175deg,#F6E7B8 0%,#DDBE74 24%,#BC9445 52%,#8A6629 78%,#C7A45B 100%);
+  --z-or-trait:linear-gradient(90deg,rgba(184,145,63,0),#E2C27A 30%,#B8913F 70%,rgba(184,145,63,0));
+}
+html.zones body,html.zones .stick{background:var(--z-blanc)!important}
+html.clair.zones header.sc{background:rgba(237,237,235,.92)!important;border-bottom-color:rgba(30,30,28,.08)!important}
+html.clair.zones #mnav{background:rgba(237,237,235,.9)!important}
+
+/* zone blanche : blanc-gris, sans crème */
+html.zones .manif{background:var(--z-blanc)!important}
+html.zones .gcol{background:var(--z-blanc2)!important}
+html.clair.zones #rouleau{background:var(--z-blanc)!important}
+html.zones .manif:after{background:var(--z-or-trait)!important;height:1px}
+html.clair.zones main #lettres.pan>div,html.clair.zones main #lettres.pan>div:hover{background:var(--z-carte)!important}
+
+/* étiquettes : plus d'or — vert forêt en zone blanche, voile clair en zones sombres */
+html.zones main .eb,html.zones main .eb.g,html.zones .stick .cap .eb,html.zones .stick .cap .eb.g,
+html.clair.zones #rouleau .ofh .eb,html.clair.zones #gcol .eb,html.clair.zones #manif .eb{background:var(--z-foret)!important;color:var(--z-clair)!important;-webkit-text-fill-color:var(--z-clair)!important}
+html.clair.zones #chayalim .eb,html.clair.zones #chayalim .eb.g,html.clair.zones #apropos .eb,html.clair.zones #etapes .eb,html.clair.zones #sefer .eb,html.clair.zones #contact .eb,html.clair.zones #quote .eb,html.clair.zones #chayalim .chv>.eb{
+  background:rgba(248,245,237,.12)!important;color:var(--z-clair)!important;-webkit-text-fill-color:var(--z-clair)!important}
+html.clair.zones #quote .eb{background:var(--z-foret)!important}
+/* boutons secondaires : gris clair plein */
+html.zones .btn:not(.gf),html.zones main .btn:not(.gf),html.zones #lettres.pan .btn:not(.gf){background:var(--z-gris)!important}
+html.zones .stick .cap .btn.q{background:rgba(237,237,235,.92)!important}
+/* zones sombres : boutons ivoire, texte vert (l'or reste pour les détails) */
+html.zones .sab .btn,html.zones .tri .btn,html.zones #chayalim .btn,html.zones #etapes .btn,html.zones #sefer .btn,html.zones #contact .btn,html.zones .fzone .btn,
+html.zones #wa.btn.gf,html.zones #wa.btn.gf:hover,html.zones .fzone .btn.gf,html.zones .fzone .btn.gf:hover{background:var(--z-clair)!important;color:var(--z-foret)!important;-webkit-text-fill-color:var(--z-foret)!important}
+html.zones #wa.btn:before,html.zones .fzone .btn:before,html.zones #contact .btn:before,html.zones #chayalim .btn:before{background-image:linear-gradient(#DCD9D0,#DCD9D0)!important}
+
+/* ---- l'or, en vrai métal, seulement là où ça compte ---- */
+/* prix */
+html.clair.zones #lettres.pan .n,html.clair.zones #pmin{background:var(--z-or-metal)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html.clair.zones #lettres.pan .pdesc.pgold{-webkit-text-fill-color:#8A6629!important;color:#8A6629!important}
+html.clair.zones #lettres.pan .disc{background:rgba(13,48,40,.08)!important;color:var(--z-foret)!important}
+/* pourcentage du sablier */
+html.prestige.zones .sabn{background:var(--z-or-metal)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html.prestige.zones .sabb{border-color:#C9A65C!important}
+/* lettres hébraïques : contour or métal sur les colonnes, médaillons des étapes */
+html.zones .gcc{-webkit-text-stroke:1.1px rgba(176,138,60,.55)!important}
+html.zones .gcc span.f{color:rgba(13,48,40,.07)}
+html.clair.prestige.zones #etapes .cols .col .no.nl{background-image:var(--z-or-metal)!important}
+html.zones #etapes .etl b{background:var(--z-or-trait)!important}
+/* numéros du projet */
+html.zones .tpb .no{background:var(--z-or-metal)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+/* plus d'or ailleurs : contact en ivoire, losanges des noms discrets */
+html.clair.prestige.zones main #contact h2.ink{background:linear-gradient(90deg,var(--z-clair) calc(var(--ink,0)*140% - 40%),rgba(248,245,237,.14) calc(var(--ink,0)*140%))!important;-webkit-background-clip:text!important;background-clip:text!important}
+html.clair.prestige.zones[dir=rtl] main #contact h2.ink{background:linear-gradient(270deg,var(--z-clair) calc(var(--ink,0)*140% - 40%),rgba(248,245,237,.14) calc(var(--ink,0)*140%))!important;-webkit-background-clip:text!important;background-clip:text!important}
+html.clair.prestige.zones #sefer .hall span:after{background:rgba(248,245,237,.35)!important}
+html.zones .fzone a:hover{color:var(--z-clair)!important}
+
+/* ---- zone noire en dégradé : le vert s'éteint peu à peu jusqu'au noir ---- */
+html.clair.prestige.zones #chayalim.chx{background:linear-gradient(180deg,#0D3028 0%,#0D3028 70%,#0B231D 88%,#0A1A16 100%)!important}
+html.clair.zones section.quote{background:url(img/parch-haut.webp) 50% 0/100% auto no-repeat,url(img/parchemin-mur.webp) 50% 100%/cover no-repeat,linear-gradient(180deg,#0A1A16,#0B1310)!important}
+html.clair.zones #etapes{background:linear-gradient(180deg,#0B1310,#0D0F0E)!important}
+html.clair.zones #sefer{background:linear-gradient(180deg,#0D0F0E,#0C0C0C)!important}
+html.clair.zones #contact{background:linear-gradient(180deg,#0C0C0C,#0A0A0A)!important}
+html.clair.zones .fzone{background:linear-gradient(180deg,#0A0A0A,#070707)!important}
+html.clair.prestige.zones #etapes .cols .col .no.nl{background-color:#151715!important;box-shadow:0 0 0 8px #0C0E0D,0 18px 40px -16px rgba(0,0,0,.9)!important}
+/* accueil : textes pleins et lisibles sur le ciel gris */
+@media (min-width:901px){html.zones .stick .cap .body{color:#1E1E1C!important;-webkit-text-fill-color:#1E1E1C!important;font-weight:500!important}}
+html.clair.prestige.zones .stick .cap .body,html.clair.prestige.zones .stick .cap .eb,html.clair.prestige.zones .stick .cap h1,html.clair.prestige.zones .stick .cap h2,html.clair.prestige.zones .stick .cap .btn,html.clair.prestige.zones .rail span{text-shadow:none!important;filter:none!important}
 </style>
 <script id="prestige-js">
 /* =====================================================================
