@@ -243,9 +243,75 @@ function initPhone(){const v=$('vpub'),f=$('vfr'),pp=$('vpp'),st=$('vstrip'),ph=
   const g=$('vbig');if(g&&!g.querySelector('.i-pa'))g.insertAdjacentHTML('beforeend','<svg class="i-pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.1" fill="currentColor"/></svg>');
   const flash=()=>{if(!g)return;g.classList.remove('fl');void g.offsetWidth;g.classList.add('fl')};
   [pp,g].forEach(x=>x&&x.addEventListener('click',tog,true));
-  f.addEventListener('click',e=>{if(e.target.closest('.iph-ctl,.iph-top,.iph-sndp'))return;tog(e)},true);
+  f.addEventListener('click',e=>{if(e.target.closest('.iph-ctl,.iph-top,.iph-sndp,.iph-info,.iph-sheet,.iph-toast'))return;if(f.classList.contains('trash')){e.stopImmediatePropagation();return}tog(e)},true);
   paint();sync();lab();syncSnd()}
 
+
+
+/* ---------------- barre du bas de l'iPhone : partager, j'aime, infos, poubelle ---------------- */
+function initPhoneBar(){const f=$('vfr'),v=$('vpub');if(!f||!v)return;const bar=f.querySelector('.iph-bar');if(!bar||bar.dataset.ok)return;bar.dataset.ok=1;bar.removeAttribute('aria-hidden');
+  const T=(k,d)=>{try{return t(k)}catch(_){return d||k}};
+  const site=()=>{try{return CONFIG.site||location.origin}catch(_){return location.origin}};
+  const svgs=[...bar.querySelectorAll(':scope>svg')],names=['share','like','info','del'],lab=['v_share','v_like','v_info','v_del'];
+  const B={};svgs.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.className='ib ib-'+names[i];b.dataset.al=lab[i];b.setAttribute('aria-label',T(lab[i]));g.replaceWith(b);b.appendChild(g);B[names[i]]=b});
+  /* j'aime : un cœur plein, blanc */
+  const hp='M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z';
+  B.like.querySelector('svg').insertAdjacentHTML('beforeend','<path class="hf" d="'+hp+'" fill="currentColor"/>');B.like.setAttribute('aria-pressed','false');
+  const stop=e=>{e.stopPropagation()};
+  bar.addEventListener('click',stop);
+  B.like.addEventListener('click',()=>{const on=B.like.getAttribute('aria-pressed')!=='true';B.like.setAttribute('aria-pressed',String(on));B.like.classList.remove('pop');void B.like.offsetWidth;if(on)B.like.classList.add('pop')});
+  /* infos : une bulle comme sur iOS */
+  const info=document.createElement('div');info.className='iph-info';info.hidden=true;info.setAttribute('role','dialog');f.appendChild(info);info.addEventListener('click',stop);
+  const fillInfo=()=>{info.innerHTML='<b>'+T('v_it')+'</b><small>'+T('v_im')+'</small><p>'+T('v_ip')+'</p>'};
+  const closeInfo=()=>{if(info.hidden)return;info.classList.remove('on');setTimeout(()=>{if(!info.classList.contains('on'))info.hidden=true},220)};
+  B.info.addEventListener('click',()=>{if(!info.hidden){closeInfo();return}closeSheet();fillInfo();info.hidden=false;{const fr=f.getBoundingClientRect(),ir=B.info.getBoundingClientRect();info.style.setProperty('--ab',(fr.bottom-ir.top+10)+'px');const br=info.getBoundingClientRect();info.style.setProperty('--ax',(ir.left+ir.width/2-br.left)+'px')}requestAnimationFrame(()=>info.classList.add('on'))});
+  document.addEventListener('pointerdown',e=>{if(!info.hidden&&!info.contains(e.target)&&!B.info.contains(e.target))closeInfo()},true);
+  /* partager : la feuille de partage, avec la vraie vidéo quand le téléphone le permet */
+  let FILE=null,loading=null;
+  const prep=()=>{if(FILE||loading)return;const src=v.currentSrc||v.getAttribute('src');if(!src)return;loading=fetch(src).then(r=>r.blob()).then(bl=>{try{FILE=new File([bl],'otiyot-le-film.mp4',{type:'video/mp4'})}catch(_){}}).catch(()=>{}).finally(()=>{loading=null})};
+  v.addEventListener('loadstart',()=>{FILE=null});
+  const txt=()=>T('v_st'),url=()=>site();
+  const sh=document.createElement('div');sh.className='iph-sheet';sh.hidden=true;sh.setAttribute('role','dialog');f.appendChild(sh);sh.addEventListener('click',stop);
+  const ic={wa:'<svg viewBox="0 0 24 24"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.2L3.3 20.8l4.5-1.2A8.7 8.7 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9.2 7.9c.3 0 .5.1.6.4l.8 1.8c.1.2 0 .5-.1.7l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.5c.2-.2.5-.2.7-.1l1.8.8c.3.1.4.4.4.6 0 1.2-1 2-2.1 1.9-3.6-.4-6.4-3.2-6.8-6.8-.1-1.1.7-2.1 1.8-2.2z" fill="#fff"/></svg>',
+    ig:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.7" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.8" cy="7.2" r="1.1" fill="#fff"/></svg>',
+    fb:'<svg viewBox="0 0 24 24"><path d="M13.4 20v-6.6h2.3l.4-2.7h-2.7V9c0-.8.3-1.3 1.4-1.3h1.4V5.3c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2.1H8.6v2.7h2.3V20z" fill="#fff"/></svg>',
+    ms:'<svg viewBox="0 0 24 24"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.8 0 2.2 1.3 4.1 3.3 5.4L6 19.6l3.4-1.8c.8.2 1.7.3 2.6.3 4.7 0 8.5-3 8.5-6.8S16.7 4.5 12 4.5z" fill="#fff"/></svg>',
+    ml:'<svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.2" fill="none" stroke="#fff" stroke-width="1.7"/><path d="m4.5 7.5 7.5 5.6 7.5-5.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>'};
+  const fillSheet=()=>{const host=site().replace(/^https?:\/\//,'');
+    sh.innerHTML='<div class="sh-hd"><img src="img/pub-poster.jpg?v=1203" alt=""><div><b>'+T('v_sfilm')+'</b><small>'+host+'</small></div><button type="button" class="sh-x" aria-label="'+T('v_close')+'"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>'+
+    '<div class="sh-apps">'+[['wa','WhatsApp'],['ig','Instagram'],['fb','Facebook'],['ms',T('v_smsg')],['ml',T('v_smail')]].map(([k,n])=>'<button type="button" class="sh-app" data-a="'+k+'"><i class="sh-ic sh-'+k+'">'+ic[k]+'</i><span>'+n+'</span></button>').join('')+'</div>'+
+    '<div class="sh-list"><button type="button" data-a="cp"><span>'+T('v_scopy')+'</span><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 15.5V7a2 2 0 0 1 2-2h8.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" data-a="more"><span>'+T('v_smore')+'</span><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></svg></button></div>'};
+  function openSheet(){closeInfo();fillSheet();prep();sh.hidden=false;requestAnimationFrame(()=>sh.classList.add('on'))}
+  function closeSheet(){if(sh.hidden)return;sh.classList.remove('on');setTimeout(()=>{if(!sh.classList.contains('on'))sh.hidden=true},320)}
+  const toast=m=>{let q=f.querySelector('.iph-toast');if(!q){q=document.createElement('div');q.className='iph-toast';q.setAttribute('role','status');f.appendChild(q)}q.textContent=m;q.classList.remove('on');void q.offsetWidth;q.classList.add('on')};
+  const track=w=>{try{window.otTrack&&otTrack('partage',{type:'film_'+w})}catch(_){}};
+  const nativeFile=async()=>{if(FILE&&navigator.canShare&&navigator.canShare({files:[FILE]})){await navigator.share({files:[FILE],text:txt()+'\n'+url()});return true}return false};
+  const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(_){return false}};
+  sh.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('sh-x')){closeSheet();return}const a=b.dataset.a,full=txt()+'\n'+url();
+    try{
+      if(a==='wa'){track('whatsapp');if(await nativeFile())return closeSheet();window.open('https://wa.me/?text='+encodeURIComponent(full),'_blank','noopener');return closeSheet()}
+      if(a==='ig'){track('instagram');if(await nativeFile())return closeSheet();await copy(full);toast(T('v_sig'));setTimeout(()=>window.open('https://www.instagram.com/','_blank','noopener'),700);return closeSheet()}
+      if(a==='fb'){track('facebook');window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url()),'_blank','noopener');return closeSheet()}
+      if(a==='ms'){track('sms');location.href='sms:?&body='+encodeURIComponent(full);return closeSheet()}
+      if(a==='ml'){track('email');location.href='mailto:?subject='+encodeURIComponent('Otiyot')+'&body='+encodeURIComponent(full);return closeSheet()}
+      if(a==='cp'){track('copie');if(await copy(full))toast(T('v_sok'));return closeSheet()}
+      if(a==='more'){track('plus');if(await nativeFile())return closeSheet();if(navigator.share){await navigator.share({title:'Otiyot',text:txt(),url:url()});return closeSheet()}if(await copy(full))toast(T('v_sok'));return closeSheet()}
+    }catch(err){if(err&&err.name==='AbortError')return}});
+  B.share.addEventListener('click',()=>{sh.hidden?openSheet():closeSheet()});
+  /* poubelle : la vidéo est aspirée dans la corbeille, puis en ressort 3 secondes plus tard */
+  let busy=false;
+  B.del.addEventListener('click',()=>{if(busy)return;busy=true;closeInfo();closeSheet();
+    const was=!v.paused;const vr=v.getBoundingClientRect(),br=B.del.getBoundingClientRect();
+    const ox=((br.left+br.width/2-vr.left)/vr.width*100).toFixed(1)+'%',oy=((br.top+br.height/2-vr.top)/vr.height*100).toFixed(1)+'%';
+    v.style.transformOrigin=ox+' '+oy;f.classList.add('trash');B.del.classList.add('gulp');
+    const K=[{transform:'scale(1,1)',opacity:1,filter:'blur(0px)',borderRadius:'0px',offset:0},{transform:'scale(.42,.86)',opacity:1,filter:'blur(0px)',borderRadius:'22px',offset:.35},{transform:'scale(.1,.34)',opacity:.95,filter:'blur(.6px)',borderRadius:'30px',offset:.72},{transform:'scale(.01,.02)',opacity:0,filter:'blur(2px)',borderRadius:'40px',offset:1}];
+    const KR=K.map(k=>Object.assign({},k,{offset:1-k.offset})).reverse();
+    const D=RM?1:820;
+    const a1=v.animate(K,{duration:D,easing:'cubic-bezier(.55,.05,.7,.35)',fill:'forwards'});
+    a1.onfinish=()=>{v.pause();setTimeout(()=>{B.del.classList.remove('gulp');B.del.classList.add('spit');
+      const a2=v.animate(KR,{duration:D,easing:'cubic-bezier(.25,.7,.35,1)',fill:'forwards'});
+      a2.onfinish=()=>{a1.cancel();a2.cancel();v.style.transformOrigin='';f.classList.remove('trash');B.del.classList.remove('spit');busy=false;if(was){const q=v.play();if(q&&q.catch)q.catch(()=>{})}}},3000)}});
+}
 
 /* ---------------- « En leur honneur » : les lettres s'éparpillent sous la souris / le doigt ---------------- */
 const SC={q:null,L:[],run:false,lastMove:0,px:-1e4,py:-1e4,inside:false};
@@ -311,7 +377,7 @@ function upd(){ticking=false;const H=vh();
 function init(){
   document.documentElement.classList.add('prestige','zones');
   splitManif();buildCols();initSab3d();
-  buildCh();initPhone();initTilt();/* initScatter() : en pause à la demande de Shai */
+  buildCh();initPhone();initPhoneBar();initTilt();/* initScatter() : en pause à la demande de Shai */
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);upd();
   // après un changement de langue, on redécoupe le manifeste
   if(typeof window.setLang==='function'){const _s=window.setLang;window.setLang=function(l){_s.apply(this,arguments);splitManif();upd()}}

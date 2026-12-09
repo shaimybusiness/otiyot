@@ -543,3 +543,69 @@ html.zones .iph-s .iph-exp:before{animation-delay:1.2s}
 .vfull.on .vf-min{opacity:1}.vfull.off .vf-min{opacity:0;transition-delay:0s}
 .vfull .vf-min:focus-visible,.vfull .vf-snd:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html.zones .iph-s .iph-pp:before,html.zones .iph-s .iph-exp:before,.vfull .vf-min:before{animation:none;opacity:.5}}
+
+/* =====================================================================
+   PASSE 16 — barre du bas de l'iPhone
+   ===================================================================== */
+html.zones .iph-bar .ib{background:none;border:0;padding:4px;margin:-4px;color:#fff;cursor:pointer;display:grid;place-items:center;border-radius:10px;-webkit-tap-highlight-color:transparent;position:relative}
+html.zones .iph-bar .ib:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html.zones .iph-bar .ib:active svg{transform:scale(.88)}
+html.zones .iph-bar .ib svg{transition:transform .2s}
+/* j'aime */
+html.zones .ib-like .hf{opacity:0;transform:scale(.3);transform-origin:12px 13px;transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+html.zones .ib-like[aria-pressed=true] .hf{opacity:1;transform:scale(1)}
+html.zones .ib-like.pop svg{animation:zheart .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes zheart{0%{transform:scale(1)}35%{transform:scale(1.32)}100%{transform:scale(1)}}
+html.zones .ib-like:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1.5px solid #fff;opacity:0;pointer-events:none}
+html.zones .ib-like.pop:after{animation:zhring .55s ease-out}
+@keyframes zhring{0%{opacity:.8;transform:scale(.5)}100%{opacity:0;transform:scale(1.6)}}
+/* bulle d'infos */
+.iph-info{position:absolute;z-index:9;left:5%;right:5%;bottom:var(--ab,90px);padding:calc(var(--pw)*.045) calc(var(--pw)*.05);border-radius:calc(var(--pw)*.05);color:#fff;text-align:start;
+  background:rgba(44,44,46,.82);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 12px 34px rgba(0,0,0,.45),inset 0 .5px 0 rgba(255,255,255,.18);
+  opacity:0;transform:translateY(8px) scale(.94);transform-origin:var(--ax,70%) 100%;transition:opacity .2s,transform .28s cubic-bezier(.2,1.2,.4,1)}
+.iph-info.on{opacity:1;transform:none}
+.iph-info:after{content:"";position:absolute;bottom:-6px;left:calc(var(--ax,70%) - 7px);width:14px;height:14px;background:rgba(44,44,46,.82);transform:rotate(45deg);border-radius:2px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.iph-info b{display:block;font:600 calc(var(--pw)*.047)/1.25 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+.iph-info small{display:block;margin-top:2px;font:500 calc(var(--pw)*.036)/1.3 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;color:rgba(235,235,245,.6)}
+.iph-info p{margin:calc(var(--pw)*.025) 0 0;font:400 calc(var(--pw)*.039)/1.4 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;color:rgba(255,255,255,.92)}
+/* feuille de partage */
+.iph-sheet{position:absolute;z-index:10;left:0;right:0;bottom:0;padding:calc(var(--pw)*.035) 0 calc(var(--pw)*.06);border-radius:calc(var(--pw)*.06) calc(var(--pw)*.06) 0 0;color:#fff;
+  background:rgba(30,30,32,.9);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);box-shadow:0 -10px 40px rgba(0,0,0,.45);
+  transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.9,.25,1)}
+.iph-sheet.on{transform:none}
+.iph-sheet:before{content:"";display:block;width:calc(var(--pw)*.1);height:4px;border-radius:3px;background:rgba(255,255,255,.3);margin:0 auto calc(var(--pw)*.03)}
+.iph-sheet .sh-hd{display:flex;align-items:center;gap:calc(var(--pw)*.03);padding:0 calc(var(--pw)*.045) calc(var(--pw)*.035);border-bottom:.5px solid rgba(255,255,255,.12)}
+.iph-sheet .sh-hd img{width:calc(var(--pw)*.13);height:calc(var(--pw)*.13);object-fit:cover;border-radius:calc(var(--pw)*.025);flex:none}
+.iph-sheet .sh-hd div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:start}
+.iph-sheet .sh-hd b{font:600 calc(var(--pw)*.042)/1.2 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+.iph-sheet .sh-hd small{font:400 calc(var(--pw)*.034)/1.2 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;color:rgba(235,235,245,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iph-sheet .sh-x{flex:none;width:calc(var(--pw)*.085);height:calc(var(--pw)*.085);border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:rgba(255,255,255,.75);cursor:pointer;padding:0}
+.iph-sheet .sh-x svg{width:55%}
+.iph-sheet .sh-apps{display:flex;gap:calc(var(--pw)*.035);padding:calc(var(--pw)*.04) calc(var(--pw)*.045);overflow-x:auto;scrollbar-width:none}
+.iph-sheet .sh-apps::-webkit-scrollbar{display:none}
+.iph-sheet .sh-app{flex:none;width:calc(var(--pw)*.15);background:none;border:0;padding:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.iph-sheet .sh-ic{width:calc(var(--pw)*.14);height:calc(var(--pw)*.14);border-radius:calc(var(--pw)*.035);display:grid;place-items:center;transition:transform .15s}
+.iph-sheet .sh-app:active .sh-ic{transform:scale(.9)}
+.iph-sheet .sh-ic svg{width:58%;height:58%}
+.iph-sheet .sh-wa{background:#25D366}.iph-sheet .sh-ig{background:radial-gradient(circle at 30% 110%,#FDD56C 0,#F7764A 30%,#D82D7E 60%,#8B3AB8 90%)}
+.iph-sheet .sh-fb{background:#1877F2}.iph-sheet .sh-ms{background:#34C759}.iph-sheet .sh-ml{background:linear-gradient(#3EA2FF,#1A73E8)}
+.iph-sheet .sh-app span{font:500 calc(var(--pw)*.031)/1.2 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;color:rgba(255,255,255,.85);white-space:nowrap}
+.iph-sheet .sh-list{margin:0 calc(var(--pw)*.045);border-radius:calc(var(--pw)*.035);background:rgba(255,255,255,.08);overflow:hidden}
+.iph-sheet .sh-list button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;color:#fff;padding:calc(var(--pw)*.035) calc(var(--pw)*.04);cursor:pointer;
+  font:400 calc(var(--pw)*.04)/1.2 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;text-align:start}
+.iph-sheet .sh-list button+button{border-top:.5px solid rgba(255,255,255,.12)}
+.iph-sheet .sh-list svg{width:calc(var(--pw)*.06);height:calc(var(--pw)*.06);color:rgba(255,255,255,.85)}
+.iph-sheet button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+/* petit message (lien copié…) */
+.iph-toast{position:absolute;z-index:11;left:50%;top:calc(var(--pw)*.32);transform:translate(-50%,-6px);max-width:86%;padding:8px 14px;border-radius:999px;text-align:center;
+  font:600 calc(var(--pw)*.036)/1.25 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;color:#fff;background:rgba(44,44,46,.88);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;pointer-events:none}
+.iph-toast.on{animation:ztoast 2.4s ease both}
+@keyframes ztoast{0%{opacity:0;transform:translate(-50%,-6px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
+/* poubelle */
+html.zones .iph-s.trash .iph-sndp,html.zones .iph-s.trash .vbig{opacity:0!important;pointer-events:none!important}
+html.zones .ib-del svg{overflow:visible}
+html.zones .ib-del.gulp svg{animation:zgulp .9s ease .55s}
+html.zones .ib-del.spit svg{animation:zspit .5s ease}
+@keyframes zgulp{0%,100%{transform:none}30%{transform:scale(1.25) rotate(-8deg)}55%{transform:scale(.92) rotate(6deg)}80%{transform:scale(1.05)}}
+@keyframes zspit{0%{transform:scale(1)}40%{transform:scale(1.3) translateY(-2px)}100%{transform:none}}
+html.zones .iph-s.trash .ib-del{color:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
