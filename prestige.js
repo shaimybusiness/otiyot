@@ -178,7 +178,7 @@ function chLoop(now,once){if(!CH.on&&!once)return;const dt=CH.last?Math.min(.05,
     if(Math.abs(a)>98){if(c.vis!==0){c.el.style.visibility='hidden';c.vis=0}continue}
     if(c.vis!==1){c.el.style.visibility='visible';c.vis=1}
     const d=Math.hypot(a*.9,ph),o=d<9?.12:(d<22?.12+.88*(d-9)/13:1);
-    c.el.style.opacity=o.toFixed(3);const bl=cl((Math.abs(ph)-24)/9,0,3.2);if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
+    c.el.style.opacity=o.toFixed(3);const bl=ph>0?cl((ph-24)/9,0,3.4):cl((-ph-30)/12,0,1.6);if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
     c.el.style.transform='rotateY('+a.toFixed(2)+'deg) rotateX('+(-ph).toFixed(2)+'deg) translateZ('+(-R).toFixed(0)+'px)';
     c.el.style.pointerEvents=o<.5?'none':'auto'}
   if(!once)requestAnimationFrame(chLoop)}
@@ -232,6 +232,19 @@ function initScatter(){const sec=$('quote');if(!sec||RM)return;
   sec.addEventListener('pointerleave',()=>{SC.inside=false;SC.lastMove=0;scStart()});
   addEventListener('resize',()=>{SC.L=[]})}
 
+
+/* ---------------- cartes du projet : inclinaison 3D qui suit la souris ou le doigt ---------------- */
+function initTilt(){if(RM)return;document.querySelectorAll('.gpk').forEach(c=>{
+  const mv=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(x<0||x>1||y<0||y>1)return;
+    c.style.setProperty('--rx',((.5-y)*14).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*18).toFixed(2)+'deg');c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%');c.classList.add('tl')};
+  const out=()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');c.classList.remove('tl')};
+  c.addEventListener('pointermove',mv);c.addEventListener('pointerdown',mv);c.addEventListener('pointerleave',out);c.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(out,600)});c.addEventListener('pointercancel',out)})}
+/* ---------------- noms des familles : deuxième rangée qui défile en sens inverse ---------------- */
+function initHall2(){const h=$('hall');if(!h)return;const w=h.closest('.hallw');if(!w)return;let h2=w.querySelector('.hall2');
+  if(!h2){h2=document.createElement('div');h2.className='hall hall2';h2.setAttribute('aria-hidden','true');w.appendChild(h2)}
+  const copy=()=>{const sp=[...h.children].map(x=>x.outerHTML);const half=sp.slice(0,Math.ceil(sp.length/2)).reverse();h2.innerHTML=half.join('')+half.join('')};
+  copy();new MutationObserver(copy).observe(h,{childList:true})}
+
 /* ---------------- défilement : tout est piloté par une seule boucle ---------------- */
 let ticking=false;
 function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
@@ -249,12 +262,12 @@ function upd(){ticking=false;const H=vh();
         let dn=0;for(let j=i+1;j<cs.length;j++){const b=cl((k-(.08+(j-1)*.34))/.26,0,1);dn+=b*b*(3-2*b)}
         el.style.setProperty('--in',e.toFixed(4));el.style.setProperty('--dn',dn.toFixed(4))})}}
   // frise des étapes
-  const e=$('etapes');if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H)e.style.setProperty('--k',(RM?1:cl((H*.85-r.top)/(H*.7),0,1)).toFixed(3))}
+  const e=$('etapes');if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl((H*.85-r.top)/(H*.7),0,1);e.style.setProperty('--k',k.toFixed(3));e.style.setProperty('--k1',cl(k*3,0,1).toFixed(3));e.style.setProperty('--k2',cl(k*3-1,0,1).toFixed(3))}}
 }
 function init(){
   document.documentElement.classList.add('prestige','zones');
   splitManif();buildCols();initSab3d();
-  buildCh();initPhone();/* initScatter() : en pause à la demande de Shai */
+  buildCh();initPhone();initTilt();initHall2();/* initScatter() : en pause à la demande de Shai */
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);upd();
   // après un changement de langue, on redécoupe le manifeste
   if(typeof window.setLang==='function'){const _s=window.setLang;window.setLang=function(l){_s.apply(this,arguments);splitManif();upd()}}

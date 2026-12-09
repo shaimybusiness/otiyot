@@ -390,3 +390,51 @@ html.zones .fzone footer{background:transparent!important}
 html.clair.zones section.fin:before,html.zones .fzone section.fin:before{display:block!important;opacity:1!important;inset:0!important;top:0!important;height:auto!important}
 html.clair.zones #apropos.gpj{background:none!important;padding:0!important;border:0!important;height:auto!important}
 html.clair.zones #apropos.gpj .eb{background:var(--z-foret)!important;color:var(--z-clair)!important;-webkit-text-fill-color:var(--z-clair)!important}
+
+/* =====================================================================
+   PASSE 11
+   ===================================================================== */
+/* cartes du projet : effet 3D au toucher */
+html.prestige .gpc{perspective:1100px}
+html.prestige .gpk{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s;will-change:transform}
+html.prestige .gpk.tl{transition:transform .12s linear,box-shadow .3s;box-shadow:0 40px 70px -30px rgba(13,48,40,.45)}
+html.prestige .gpk:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 45%)}
+html.prestige .gpk.tl:after{opacity:1}
+html.prestige .gpk .no{transform:translateZ(40px)}
+html.prestige .gpk h3{transform:translateZ(28px)}
+html.prestige .gpk .stl{transform:translateZ(14px)}
+
+/* Nos Chayalim : les photos débordent librement en haut (sur la partie d'avant) et passent sous le parchemin en bas */
+html.prestige .chs{-webkit-mask-image:none!important;mask-image:none!important;overflow-x:clip!important;overflow-y:visible!important}
+html.clair.prestige.zones #chayalim.chx{position:relative;z-index:2;overflow:visible!important}
+html.clair.zones section.quote{position:relative;z-index:3;
+  -webkit-mask-image:url(img/parch-haut-alpha.webp),linear-gradient(#000,#000);mask-image:url(img/parch-haut-alpha.webp),linear-gradient(#000,#000);
+  -webkit-mask-size:100% auto,100% 100%;mask-size:100% auto,100% 100%;-webkit-mask-position:0 0,0 10.6vw;mask-position:0 0,0 10.6vw;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+/* étapes : deux traits d'or entre les lettres, avec un espace autour de chacune */
+html.prestige #etapes .etl{display:none!important}
+html.prestige #etapes .cols{column-gap:40px!important}
+html.prestige #etapes .cols .col{position:relative}
+html.prestige #etapes .cols .col:not(:last-child):after{content:"";display:block!important;right:auto;position:absolute;top:46px;left:calc(50% + 46px + 22px);width:calc(100% + 40px - 92px - 44px);height:1px;
+  background:linear-gradient(90deg,rgba(221,190,116,0),#DDBE74 18%,#B8913F 82%,rgba(184,145,63,0));transform-origin:left;transform:scaleX(var(--k1,0));z-index:0}
+html.prestige #etapes .cols .col:nth-child(3):after{transform:scaleX(var(--k2,0))}
+html.prestige[dir=rtl] #etapes .cols .col:not(:last-child):after{left:auto;right:calc(50% + 46px + 22px);transform-origin:right;background:linear-gradient(270deg,rgba(221,190,116,0),#DDBE74 18%,#B8913F 82%,rgba(184,145,63,0))}
+html.clair.prestige.zones #etapes .cols .col .no.nl{box-shadow:0 18px 40px -16px rgba(0,0,0,.9)!important}
+@media (max-width:820px){
+  html.prestige #etapes .cols .col:not(:last-child):after{top:calc(92px + 16px);left:46px;width:1px;height:calc(100% - 92px - 32px);
+    background:linear-gradient(180deg,rgba(221,190,116,0),#DDBE74 18%,#B8913F 82%,rgba(184,145,63,0));transform-origin:top;transform:scaleY(var(--k1,0))}
+  html.prestige #etapes .cols .col:nth-child(3):after{transform:scaleY(var(--k2,0))}
+  html.prestige[dir=rtl] #etapes .cols .col:not(:last-child):after{left:auto;right:46px}
+}
+
+/* noms des familles : plus petits, plus serrés, sur deux rangées qui se croisent */
+html.clair.prestige.zones #sefer .hall span{font-size:clamp(17px,1.5vw,22px)!important;padding:0 10px!important;gap:20px!important;line-height:1.5!important}
+html.clair.prestige.zones #sefer .hall span:after{width:6px!important;height:6px!important;margin-inline-start:10px!important}
+html.clair.prestige #sefer .hall{animation-duration:55s!important}
+html.clair.prestige #sefer .hallw{display:flex;flex-direction:column;gap:10px}
+html.clair.prestige #sefer .hall2{animation-name:prmqr!important;animation-duration:65s!important;opacity:.6}
+html.clair.prestige[dir=rtl] #sefer .hall2{animation-name:prmq!important}
+html.clair.prestige #sefer .hall2{transform:translateX(-50%)}
+html.clair.zones section.quote{margin-top:-10vw!important}
+html.clair.prestige.zones #chayalim.chx{padding-bottom:10vw!important;background:#0D3028}
