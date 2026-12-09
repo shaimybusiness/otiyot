@@ -2876,6 +2876,15 @@ html.clair.prestige.zones #etapes .cols .col .no.nl{background-color:#151715!imp
 /* accueil : textes pleins et lisibles sur le ciel gris */
 @media (min-width:901px){html.zones .stick .cap .body{color:#1E1E1C!important;-webkit-text-fill-color:#1E1E1C!important;font-weight:500!important}}
 html.clair.prestige.zones .stick .cap .body,html.clair.prestige.zones .stick .cap .eb,html.clair.prestige.zones .stick .cap h1,html.clair.prestige.zones .stick .cap h2,html.clair.prestige.zones .stick .cap .btn,html.clair.prestige.zones .rail span{text-shadow:none!important;filter:none!important}
+/* accueil : on retire les deux étiquettes inutiles (début et « Choisissez votre lettre ») */
+html.zones .stick .cap.c0 .eb,html.zones .stick .cap.c4 .eb{display:none!important}
+/* fin du site : retour du velours vert d'origine */
+html.clair.zones .fzone{background:linear-gradient(180deg,#0A0A0A 0,rgba(10,10,10,.55) 120px,rgba(10,10,10,0) 260px),url(img/velours-fin.webp?v=1203) 50% 30%/cover no-repeat,#0D3028!important}
+/* bouton WhatsApp : vert forêt, texte ivoire */
+html.zones #wa.btn.gf,html.zones #wa.btn.gf:hover,html.zones #contact #wa.btn{background:var(--z-foret3)!important;color:var(--z-clair)!important;-webkit-text-fill-color:var(--z-clair)!important}
+html.zones #wa.btn:before{background-image:linear-gradient(var(--z-foret2),var(--z-foret2))!important}
+html.zones #wa.btn:hover,html.zones #wa.btn.vtap{color:var(--z-clair)!important;-webkit-text-fill-color:var(--z-clair)!important}
+html.zones #wa.btn span,html.zones #wa.btn svg{color:inherit!important;-webkit-text-fill-color:inherit!important}
 </style>
 <script id="prestige-js">
 /* =====================================================================
