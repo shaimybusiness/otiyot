@@ -178,7 +178,7 @@ function chLoop(now,once){if(!CH.on&&!once)return;const dt=CH.last?Math.min(.05,
     if(Math.abs(a)>98){if(c.vis!==0){c.el.style.visibility='hidden';c.vis=0}continue}
     if(c.vis!==1){c.el.style.visibility='visible';c.vis=1}
     const d=Math.hypot(a*.9,ph),o=d<9?.12:(d<22?.12+.88*(d-9)/13:1);
-    c.el.style.opacity=o.toFixed(3);
+    c.el.style.opacity=o.toFixed(3);const bl=cl((Math.abs(ph)-24)/9,0,3.2);if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
     c.el.style.transform='rotateY('+a.toFixed(2)+'deg) rotateX('+(-ph).toFixed(2)+'deg) translateZ('+(-R).toFixed(0)+'px)';
     c.el.style.pointerEvents=o<.5?'none':'auto'}
   if(!once)requestAnimationFrame(chLoop)}
@@ -243,18 +243,18 @@ function upd(){ticking=false;const H=vh();
   const m=$('manif');if(m&&MW.length){const r=m.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl((H*.8-r.top)/(r.height*.75+H*.1),0,1),n=Math.round(k*MW.length*1.05);MW.forEach((w,i)=>w.classList.toggle('on',i<n))}}
   // colonnes de lettres
   const g=$('gcol');if(g){const r=g.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=(H-r.top)/(H+r.height);g.style.setProperty('--k',(RM?.5:k).toFixed(4))}}
-  // triptyque du projet : une photo coupée en trois, qui se retourne en cartes puis s'ouvre en éventail
-  const tr=$('apropos');if(tr){const r=tr.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl(-r.top/Math.max(1,r.height-H),0,1);tr.style.setProperty('--k',k.toFixed(4));
-      const gap=cl((k-.12)/.14,0,1),fan=cl((k-.78)/.16,0,1);tr.style.setProperty('--gap',gap.toFixed(3));tr.style.setProperty('--fan',fan.toFixed(3));
-      tr.querySelectorAll('.tp').forEach((el,i)=>{const f=cl((k-.3-i*.12)/.2,0,1);el.style.setProperty('--f',(f*f*(3-2*f)).toFixed(4))})}}
-  // Nos Chayalim : pile → envol → éventail
+  // le projet : trois cartes qui viennent s'empiler
+  const tr=$('apropos');if(tr){const r=tr.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl(-r.top/Math.max(1,r.height-H),0,1);
+      const cs=tr.querySelectorAll('.stc');cs.forEach((el,i)=>{const a=i===0?1:cl((k-(.08+(i-1)*.34))/.26,0,1),e=a*a*(3-2*a);
+        let dn=0;for(let j=i+1;j<cs.length;j++){const b=cl((k-(.08+(j-1)*.34))/.26,0,1);dn+=b*b*(3-2*b)}
+        el.style.setProperty('--in',e.toFixed(4));el.style.setProperty('--dn',dn.toFixed(4))})}}
   // frise des étapes
   const e=$('etapes');if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H)e.style.setProperty('--k',(RM?1:cl((H*.85-r.top)/(H*.7),0,1)).toFixed(3))}
 }
 function init(){
   document.documentElement.classList.add('prestige','zones');
   splitManif();buildCols();initSab3d();
-  buildCh();initPhone();initScatter();
+  buildCh();initPhone();/* initScatter() : en pause à la demande de Shai */
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);upd();
   // après un changement de langue, on redécoupe le manifeste
   if(typeof window.setLang==='function'){const _s=window.setLang;window.setLang=function(l){_s.apply(this,arguments);splitManif();upd()}}
