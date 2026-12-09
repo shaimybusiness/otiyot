@@ -353,3 +353,40 @@ html.zones .chv{top:58%!important;--pw:min(300px,62vw,calc((100vh - 300px) * .48
 /* sablier : le bas se fond exactement dans le vert du projet */
 html.zones .sab{background:linear-gradient(180deg,rgba(13,48,40,0) 72%,#0D3028 100%),radial-gradient(ellipse 55% 45% at 22% 8%,rgba(214,160,72,.16),transparent 62%),linear-gradient(180deg,#0D3028 0%,#0B2A22 55%,rgba(11,42,34,.0) 78%),url(img/velours-fin.webp?v=1203) 50% 100%/cover no-repeat,#0B2A22!important}
 @media (max-width:820px){html.prestige .stc .stl{top:18px;transform:none;font-size:130px}}
+
+/* =====================================================================
+   PASSE 10 — « Une lettre. Un nom. » + le projet dans la même partie,
+   galerie sans coupure, fin du site noire avec le velours sous le logo
+   ===================================================================== */
+html.prestige .gcol{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0!important;padding:clamp(80px,11vh,130px) var(--px) clamp(80px,11vh,130px)!important;gap:clamp(60px,9vh,110px)}
+html.prestige .gct{max-width:760px}
+html.prestige .gct h2{font-size:clamp(42px,5.6vw,88px)!important;margin:0 0 14px!important}
+html.prestige .gct p{font-size:15px!important;max-width:430px!important;line-height:1.6!important}
+html.prestige .gpj{position:relative;z-index:2;width:min(1120px,100%);display:flex;flex-direction:column;align-items:center;gap:clamp(28px,4vh,46px)}
+html.prestige .gpjh{text-align:center;display:flex;flex-direction:column;align-items:center}
+html.prestige .gpjh .eb{align-self:center!important}
+html.clair.zones .gpjh h2{-webkit-text-fill-color:var(--z-encre)!important;color:var(--z-encre)!important;background:none!important;font-size:clamp(32px,3.6vw,54px)!important;line-height:1.06!important;margin:14px 0 0!important}
+html.prestige .gpc{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px);width:100%}
+html.prestige .gpk{position:relative;overflow:hidden;border-radius:18px;padding:clamp(24px,2.4vw,34px);min-height:290px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:var(--z-carte);box-shadow:0 26px 50px -30px rgba(30,30,28,.4)}
+html.prestige .gpk .stl{position:absolute;inset-inline-end:18px;top:10px;font-family:"Stam Otiyot",serif;font-size:150px;line-height:1;background:var(--z-or-metal);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.22;pointer-events:none}
+html.prestige .gpk .no{position:absolute!important;top:clamp(20px,2vw,28px);inset-inline-start:clamp(24px,2.4vw,34px);font:400 54px/1 var(--serif)!important;background:var(--z-or-metal)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;width:auto!important;height:auto!important}
+html.clair.zones .gpk h3{-webkit-text-fill-color:var(--z-encre)!important;color:var(--z-encre)!important;background:none!important;font:400 clamp(22px,1.9vw,28px)/1.15 var(--serif)!important;margin:0 0 10px!important;position:relative}
+html.clair.zones .gpk p{color:var(--z-encre2)!important;-webkit-text-fill-color:var(--z-encre2)!important;font-size:14.5px!important;line-height:1.65!important;margin:0!important;position:relative}
+@media (max-width:820px){html.prestige .gpc{grid-template-columns:1fr}html.prestige .gpk{min-height:230px}}
+
+/* galerie : les photos s'effacent avant les bords, aucune coupure avec la partie au-dessus ou en dessous */
+html.prestige .chs{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%)}
+html.prestige .chh,html.zones .chv{-webkit-mask-image:none}
+
+/* fin du site : noir jusqu'après WhatsApp, puis le velours seulement sous le logo, puis noir jusqu'en bas */
+html.clair.zones #contact{background:#0A0A0A!important}
+html.clair.zones .fzone{background:#0A0A0A!important}
+html.zones section.fin{position:relative;background:transparent!important;isolation:isolate}
+html.zones section.fin:before{content:""!important;position:absolute!important;inset:-8% 0!important;left:0!important;top:-8%!important;width:auto!important;aspect-ratio:auto!important;transform:none!important;z-index:-1;
+  background:url(img/velours-logo.webp) 50% 50%/cover no-repeat!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 26%,#000 72%,transparent 100%)}
+html.zones .fzone footer{background:transparent!important}
+html.clair.zones section.fin:before,html.zones .fzone section.fin:before{display:block!important;opacity:1!important;inset:0!important;top:0!important;height:auto!important}
+html.clair.zones #apropos.gpj{background:none!important;padding:0!important;border:0!important;height:auto!important}
+html.clair.zones #apropos.gpj .eb{background:var(--z-foret)!important;color:var(--z-clair)!important;-webkit-text-fill-color:var(--z-clair)!important}
