@@ -19,9 +19,14 @@ function splitManif(){const p=$('mft');if(!p)return;const txt=p.textContent.trim
 /* ---------------- colonnes de lettres géantes ---------------- */
 const AB='אבגדהוזחטיכלמנסעפצקרשת';
 function buildCols(){const w=$('gcw');if(!w)return;let h='';const n=innerWidth<700?5:7;
-  for(let c=0;c<n;c++){let col='';for(let i=0;i<9;i++){const L=AB[(c*7+i*5+3)%AB.length];col+='<span class="'+((c+i)%4===0?'f':'')+'">'+L+'</span>'}
+  for(let c=0;c<n;c++){let col='';for(let i=0;i<16;i++){const L=AB[(c*7+i*5+3)%AB.length];col+='<span class="'+((c+i)%4===0?'f':'')+'">'+L+'</span>'}
     h+='<div class="gcc" style="--c:'+c+'">'+col+'</div>'}
-  w.innerHTML=h}
+  w.innerHTML=h;sizeGcw();if(!w._rs){w._rs=1;addEventListener('resize',sizeGcw);addEventListener('load',sizeGcw);setTimeout(sizeGcw,1500)}}
+/* sur téléphone, le fond de lettres descend jusqu'au milieu de la première carte du projet, puis s'efface */
+function sizeGcw(){const w=$('gcw'),s=$('gcol'),k=document.querySelector('#gcol .gpk');if(!w||!s||!k)return;
+  if(innerWidth>900){w.style.height='';w.style.bottom='';w.classList.remove('cut');return}
+  const sr=s.getBoundingClientRect(),kr=k.getBoundingClientRect(),top=parseFloat(getComputedStyle(w).top)||0;
+  const hh=Math.max(200,(kr.top+kr.height/2)-sr.top-top);w.style.bottom='auto';w.style.height=hh+'px';w.style.setProperty('--cf',Math.min(96,Math.max(50,(kr.top-sr.top-top)/hh*100)).toFixed(1)+'%');w.classList.add('cut')}
 
 /* ---------------- sablier ---------------- */
 const SB={c:null,x:null,W:440,H:640,dpr:1,p:0,pt:0,parts:[],dust:[],run:false,t:0,cum:null};

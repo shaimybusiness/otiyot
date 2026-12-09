@@ -3304,6 +3304,12 @@ html.zones .iph-s.trash .ib-del{color:#fff;filter:drop-shadow(0 0 6px rgba(255,2
 /* sous le téléphone : un clin d'œil qui invite à toucher */
 html.zones .chv .vhint{display:block;margin:clamp(14px,1.8vh,20px) 0 0;text-align:center;font:400 12px/1.4 var(--fb);letter-spacing:.06em;
   color:rgba(248,245,237,.62)!important;-webkit-text-fill-color:rgba(248,245,237,.62)!important;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+/* fond de lettres du projet (téléphone) : il s'efface à mi-hauteur de la carte 01 */
+@media (max-width:900px){
+  html.prestige .gcw.cut{-webkit-mask-image:radial-gradient(ellipse 48% 20% at 50% 30%,transparent 0,rgba(0,0,0,.3) 50%,#000 90%),linear-gradient(180deg,#000 0,#000 var(--cf,78%),transparent 100%);
+    mask-image:radial-gradient(ellipse 48% 20% at 50% 30%,transparent 0,rgba(0,0,0,.3) 50%,#000 90%),linear-gradient(180deg,#000 0,#000 var(--cf,78%),transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+}
 </style>
 <script id="prestige-js">
 /* =====================================================================
@@ -3327,9 +3333,14 @@ function splitManif(){const p=$('mft');if(!p)return;const txt=p.textContent.trim
 /* ---------------- colonnes de lettres géantes ---------------- */
 const AB='אבגדהוזחטיכלמנסעפצקרשת';
 function buildCols(){const w=$('gcw');if(!w)return;let h='';const n=innerWidth<700?5:7;
-  for(let c=0;c<n;c++){let col='';for(let i=0;i<9;i++){const L=AB[(c*7+i*5+3)%AB.length];col+='<span class="'+((c+i)%4===0?'f':'')+'">'+L+'</span>'}
+  for(let c=0;c<n;c++){let col='';for(let i=0;i<16;i++){const L=AB[(c*7+i*5+3)%AB.length];col+='<span class="'+((c+i)%4===0?'f':'')+'">'+L+'</span>'}
     h+='<div class="gcc" style="--c:'+c+'">'+col+'</div>'}
-  w.innerHTML=h}
+  w.innerHTML=h;sizeGcw();if(!w._rs){w._rs=1;addEventListener('resize',sizeGcw);addEventListener('load',sizeGcw);setTimeout(sizeGcw,1500)}}
+/* sur téléphone, le fond de lettres descend jusqu'au milieu de la première carte du projet, puis s'efface */
+function sizeGcw(){const w=$('gcw'),s=$('gcol'),k=document.querySelector('#gcol .gpk');if(!w||!s||!k)return;
+  if(innerWidth>900){w.style.height='';w.style.bottom='';w.classList.remove('cut');return}
+  const sr=s.getBoundingClientRect(),kr=k.getBoundingClientRect(),top=parseFloat(getComputedStyle(w).top)||0;
+  const hh=Math.max(200,(kr.top+kr.height/2)-sr.top-top);w.style.bottom='auto';w.style.height=hh+'px';w.style.setProperty('--cf',Math.min(96,Math.max(50,(kr.top-sr.top-top)/hh*100)).toFixed(1)+'%');w.classList.add('cut')}
 
 /* ---------------- sablier ---------------- */
 const SB={c:null,x:null,W:440,H:640,dpr:1,p:0,pt:0,parts:[],dust:[],run:false,t:0,cum:null};
