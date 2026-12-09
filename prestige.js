@@ -135,15 +135,43 @@ function frame(now){
   if(SB.run&&!RM)requestAnimationFrame(frame)}
 function sizeSab(){const c=SB.c;if(!c)return;const w=c.clientWidth||300;SB.dpr=Math.min(2.5,(devicePixelRatio||1))*w/SB.W;c.width=Math.round(SB.W*SB.dpr);c.height=Math.round(SB.H*SB.dpr);if(!SB.run)frame(performance.now())}
 function readP(){const pr=$('prog');if(!pr)return 0;const v=parseFloat(pr.style.getPropertyValue('--p'))||0;return cl(v/100,0,1)}
-function initSab(){SB.c=$('sabc');if(!SB.c)return;SB.x=SB.c.getContext('2d');prep();
+function initSab3d(){const c3=$('sab3d');const ok=(()=>{try{const t=document.createElement('canvas');return !!(t.getContext('webgl2')||t.getContext('webgl'))}catch(e){return false}})();
+  if(!c3||!ok){initSab();return}
+  let started=false;const go=()=>{if(started)return;started=true;import('./js/sablier3d.js').then(m=>{m.mount(c3,{getP:readP,host:$('prog')});c3.closest('.sabv').classList.add('ready')}).catch(()=>{c3.hidden=true;$('sabc').hidden=false;initSab()})};
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();go()}},{rootMargin:'900px 0px'}).observe($('prog'))}
+function initSab(){SB.c=$('sabc');if(SB.c)SB.c.hidden=false;if(!SB.c)return;SB.x=SB.c.getContext('2d');prep();
   for(let i=0;i<26;i++)SB.dust.push({x:40+Math.random()*360,y:Math.random()*620,v:.15+Math.random()*.35,s:.6+Math.random()*1.3,o:Math.random()*6});
   sizeSab();addEventListener('resize',sizeSab);
   const pr=$('prog');new MutationObserver(()=>{SB.pt=readP()}).observe(pr,{attributes:true,attributeFilter:['style']});SB.pt=readP();
   new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!SB.run){SB.run=true;SB.last=0;requestAnimationFrame(frame)}else if(!on)SB.run=false},{rootMargin:'120px'}).observe(SB.c);
   if(RM){SB.p=SB.pt;frame(performance.now())}}
 
+
+/* ---------------- Nos Chayalim : les photos s'envolent puis forment un éventail ---------------- */
+const CH={cards:[],rot:[],spots:[[-.40,-.30],[.40,-.30],[-.45,.02],[.45,.02],[-.36,.33],[.36,.33],[-.13,.39],[.13,.39],[-.22,.16],[.22,.16]]};
+function buildCh(){const w=$('chc');if(!w)return;let h='';for(let i=0;i<10;i++){const n=String(i+1).padStart(2,'0');h+='<button class="chk" type="button" data-n="'+i+'" aria-label="Photo '+(i+1)+'/10"><img src="img/g'+n+'-s.webp" alt="" loading="lazy" decoding="async"></button>'}
+  w.innerHTML=h;CH.cards=[...w.children];CH.rot=CH.cards.map((_,i)=>((i*37)%17-8)*1.1);
+  w.addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const g=document.querySelector('#gal .gt[data-n="'+b.dataset.n+'"]:not([aria-hidden])')||document.querySelector('#gal .gt[data-n="'+b.dataset.n+'"]');if(g)g.click()})}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function chUpd(H){const sec=$('chayalim');if(!sec||!CH.cards.length)return;const tr=sec.querySelector('.chtr'),r=tr.getBoundingClientRect();if(r.bottom<0||r.top>H)return;
+  const W=innerWidth,mob=W<760,k=RM?.7:cl(-r.top/Math.max(1,r.height-H),0,1);
+  const up=ease(cl(k/.14,0,1)),sc=ease(cl((k-.2)/.24,0,1)),fn=ease(cl((k-.52)/.24,0,1)),turn=cl((k-.76)/.24,0,1);
+  const R=mob?W*1.55:Math.max(W*.95,1100),spread=mob?11:7.5,yc=H*(mob?.30:.27)+R,rotA=(turn-.5)*(mob?26:18);
+  CH.cards.forEach((c,i)=>{
+    // pile (centre, en bas du titre)
+    let px=(i%2?6:-6)*(i%3),py=H*(mob?.20:.17)-i*2+(1-up)*H*.7,pr=CH.rot[i];
+    // envol vers les bords
+    const sp=CH.spots[i],sx=sp[0]*W*(mob?.9:1),sy=sp[1]*H*(mob?.9:1),sr=CH.rot[i]*1.6;
+    // éventail en arc
+    const a=((i-4.5)*spread+rotA)*Math.PI/180,fx=R*Math.sin(a),fy=yc-R*Math.cos(a),fr=a*180/Math.PI;
+    let x=px+(sx-px)*sc,y=py+(sy-py)*sc,rr=pr+(sr-pr)*sc;x+=(fx-x)*fn;y+=(fy-y)*fn;rr+=(fr-rr)*fn;
+    const s=(mob?.92:1)*(1+.08*fn);
+    c.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotate('+rr.toFixed(2)+'deg) scale('+s.toFixed(3)+')';
+    c.style.zIndex=fn>.5?String(20-Math.abs(i-4.5)*2|0):String(10+i)});
+  sec.style.setProperty('--chk',k.toFixed(3))}
+
 /* ---------------- défilement : tout est piloté par une seule boucle ---------------- */
-let ticking=false;const T3={imgs:[],keys:[0,.14,.28,.42,.56,.72]};
+let ticking=false;
 function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
 function prog(el,a,b){const r=el.getBoundingClientRect();return cl((vh()*a-r.top)/(vh()*b),0,1)}
 function upd(){ticking=false;const H=vh();
@@ -153,19 +181,19 @@ function upd(){ticking=false;const H=vh();
   const m=$('manif');if(m&&MW.length){const r=m.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl((H*.8-r.top)/(r.height*.75+H*.1),0,1),n=Math.round(k*MW.length*1.05);MW.forEach((w,i)=>w.classList.toggle('on',i<n))}}
   // colonnes de lettres
   const g=$('gcol');if(g){const r=g.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=(H-r.top)/(H+r.height);g.style.setProperty('--k',(RM?.5:k).toFixed(4))}}
-  // Sefer Torah qui tourne puis s'ouvre
-  const s=$('apropos');if(s&&T3.imgs.length){const r=s.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?0:cl(-r.top/(r.height-H),0,1);
-      const K=T3.keys;let i=0;while(i<K.length-2&&k>K[i+1])i++;const f=cl((k-K[i])/(K[i+1]-K[i]),0,1);
-      T3.imgs.forEach((im,j)=>{im.style.opacity=j===i?1-f:(j===i+1?f:0)});
-      s.style.setProperty('--k',k.toFixed(4));
-      const st=k<.34?0:(k<.67?1:2);s.querySelectorAll('.t3l li').forEach((li,j)=>li.classList.toggle('on',j===st))}}
+  // triptyque du projet : une photo coupée en trois, qui se retourne en cartes puis s'ouvre en éventail
+  const tr=$('apropos');if(tr){const r=tr.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl(-r.top/Math.max(1,r.height-H),0,1);tr.style.setProperty('--k',k.toFixed(4));
+      const gap=cl((k-.12)/.14,0,1),fan=cl((k-.78)/.16,0,1);tr.style.setProperty('--gap',gap.toFixed(3));tr.style.setProperty('--fan',fan.toFixed(3));
+      tr.querySelectorAll('.tp').forEach((el,i)=>{const f=cl((k-.3-i*.12)/.2,0,1);el.style.setProperty('--f',(f*f*(3-2*f)).toFixed(4))})}}
+  // Nos Chayalim : pile → envol → éventail
+  chUpd(H);
   // frise des étapes
   const e=$('etapes');if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H)e.style.setProperty('--k',(RM?1:cl((H*.85-r.top)/(H*.7),0,1)).toFixed(3))}
 }
 function init(){
   document.documentElement.classList.add('prestige');
-  splitManif();buildCols();initSab();
-  T3.imgs=[...document.querySelectorAll('#apropos .t3f')];T3.imgs.forEach(im=>im.loading='eager');
+  splitManif();buildCols();initSab3d();
+  buildCh();
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);upd();
   // après un changement de langue, on redécoupe le manifeste
   if(typeof window.setLang==='function'){const _s=window.setLang;window.setLang=function(l){_s.apply(this,arguments);splitManif();upd()}}
