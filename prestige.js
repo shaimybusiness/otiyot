@@ -147,28 +147,42 @@ function initSab(){SB.c=$('sabc');if(SB.c)SB.c.hidden=false;if(!SB.c)return;SB.x
   if(RM){SB.p=SB.pt;frame(performance.now())}}
 
 
-/* ---------------- Nos Chayalim : les photos s'envolent puis forment un éventail ---------------- */
-const CH={cards:[],rot:[],spots:[[-.40,-.30],[.40,-.30],[-.45,.02],[.45,.02],[-.36,.33],[.36,.33],[-.13,.39],[.13,.39],[-.22,.16],[.22,.16]]};
-function buildCh(){const w=$('chc');if(!w)return;let h='';for(let i=0;i<10;i++){const n=String(i+1).padStart(2,'0');h+='<button class="chk" type="button" data-n="'+i+'" aria-label="Photo '+(i+1)+'/10"><img src="img/g'+n+'-s.webp" alt="" loading="lazy" decoding="async"></button>'}
-  w.innerHTML=h;CH.cards=[...w.children];CH.rot=CH.cards.map((_,i)=>((i*37)%17-8)*1.1);
-  w.addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const g=document.querySelector('#gal .gt[data-n="'+b.dataset.n+'"]:not([aria-hidden])')||document.querySelector('#gal .gt[data-n="'+b.dataset.n+'"]');if(g)g.click()})}
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function chUpd(H){const sec=$('chayalim');if(!sec||!CH.cards.length)return;const tr=sec.querySelector('.chtr'),r=tr.getBoundingClientRect();if(r.bottom<0||r.top>H)return;
-  const W=innerWidth,mob=W<760,k=RM?.7:cl(-r.top/Math.max(1,r.height-H),0,1);
-  const up=ease(cl(k/.14,0,1)),sc=ease(cl((k-.2)/.24,0,1)),fn=ease(cl((k-.52)/.24,0,1)),turn=cl((k-.76)/.24,0,1);
-  const R=mob?W*1.55:Math.max(W*.95,1100),spread=mob?11:7.5,yc=H*(mob?.30:.27)+R,rotA=(turn-.5)*(mob?26:18);
-  CH.cards.forEach((c,i)=>{
-    // pile (centre, en bas du titre)
-    let px=(i%2?6:-6)*(i%3),py=H*(mob?.20:.17)-i*2+(1-up)*H*.7,pr=CH.rot[i];
-    // envol vers les bords
-    const sp=CH.spots[i],sx=sp[0]*W*(mob?.9:1),sy=sp[1]*H*(mob?.9:1),sr=CH.rot[i]*1.6;
-    // éventail en arc
-    const a=((i-4.5)*spread+rotA)*Math.PI/180,fx=R*Math.sin(a),fy=yc-R*Math.cos(a),fr=a*180/Math.PI;
-    let x=px+(sx-px)*sc,y=py+(sy-py)*sc,rr=pr+(sr-pr)*sc;x+=(fx-x)*fn;y+=(fy-y)*fn;rr+=(fr-rr)*fn;
-    const s=(mob?.92:1)*(1+.08*fn);
-    c.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotate('+rr.toFixed(2)+'deg) scale('+s.toFixed(3)+')';
-    c.style.zIndex=fn>.5?String(20-Math.abs(i-4.5)*2|0):String(10+i)});
-  sec.style.setProperty('--chk',k.toFixed(3))}
+/* ---------------- Nos Chayalim : galerie flottante (on est au centre d'une sphère de photos) ---------------- */
+const CH={cards:[],yaw:0,pitch:0,vy:0,vp:0,drag:null,moved:0,on:false,last:0};
+function buildCh(){const w=$('chc');if(!w)return;const mob=innerWidth<760;
+  const rows=mob?[-60,-45,-30,-15,0,15,30,45,60]:[-54,-36,-18,0,18,36,54],step=mob?26:17,cols=Math.round(360/step);let h='',k=0;
+  rows.forEach((ph,r)=>{for(let c=0;c<cols;c++){const n=((c*3+r*7+(c*r)%5)%10)+1,nn=String(n).padStart(2,'0');
+    const th=c*step+(r%2?step/2:0);
+    h+='<button class="chk" type="button" data-n="'+(n-1)+'" data-th="'+th+'" data-ph="'+ph+'" aria-label="Photo '+n+'/10" tabindex="'+(k<10?0:-1)+'"><img src="img/g'+nn+'-s.webp" alt="" loading="lazy" decoding="async" draggable="false"></button>';k++}});
+  w.innerHTML=h;CH.cards=[...w.children].map(el=>({el,th:+el.dataset.th,ph:+el.dataset.ph}));
+  const st=w.closest('.chs');
+  st.addEventListener('pointerdown',e=>{CH.drag={x:e.clientX,y:e.clientY,t:performance.now(),touch:e.pointerType!=='mouse',axis:null};CH.moved=0});
+  addEventListener('pointermove',e=>{const d=CH.drag;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
+    if(d.touch&&!d.axis){if(Math.abs(dx)+Math.abs(dy)<6)return;d.axis=Math.abs(dx)>Math.abs(dy)?'x':'y'}
+    if(d.touch&&d.axis==='y'){CH.drag=null;return}
+    if(Math.abs(dx)+Math.abs(dy)>4)CH.moved=1;
+    const now=performance.now(),dt=Math.max(8,now-d.t);
+    CH.yaw-=dx*.11;CH.vy=-dx*.11/dt*16;if(!d.touch){CH.pitch=cl(CH.pitch+dy*.07,-16,16);CH.vp=dy*.07/dt*16}
+    d.x=e.clientX;d.y=e.clientY;d.t=now},{passive:true});
+  addEventListener('pointerup',()=>{CH.drag=null});addEventListener('pointercancel',()=>{CH.drag=null});
+  w.addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;if(CH.moved){e.preventDefault();return}
+    const g=document.querySelector('#gal .gt[data-n="'+b.dataset.n+'"]:not([aria-hidden])')||document.querySelector('#gal .gt[data-n="'+b.dataset.n+'"]');if(g)g.click()});
+  new IntersectionObserver(es=>{CH.on=es[0].isIntersecting;if(CH.on){CH.last=0;requestAnimationFrame(chLoop)}},{rootMargin:'100px'}).observe(st);
+  addEventListener('resize',()=>chLoop(performance.now(),true))}
+function chLoop(now,once){if(!CH.on&&!once)return;const dt=CH.last?Math.min(.05,(now-CH.last)/1000):.016;CH.last=now;
+  if(!CH.drag){CH.yaw+=CH.vy+(RM?0:dt*2.2);CH.vy*=.93;CH.pitch+=CH.vp;CH.vp*=.9;CH.pitch*=.985}
+  const W=innerWidth,H=innerHeight,mob=W<760,R=mob?H*1.05:Math.max(W*.95,H*1.25),P=R*(mob?.55:.5);
+  const sph=$('chc');sph.style.perspective=P+'px';sph.style.setProperty('--cw',(R*(mob?.22:.2)).toFixed(0)+'px');
+  const sy=(scrollY*.012)%360;
+  for(const c of CH.cards){let a=((c.th+CH.yaw+sy)%360+540)%360-180;const ph=c.ph+CH.pitch;
+    if(Math.abs(a)>98){if(c.vis!==0){c.el.style.visibility='hidden';c.vis=0}continue}
+    if(c.vis!==1){c.el.style.visibility='visible';c.vis=1}
+    const d=Math.hypot(a*.9,ph),o=d<9?.12:(d<22?.12+.88*(d-9)/13:1);
+    c.el.style.opacity=o.toFixed(3);
+    c.el.style.transform='rotateY('+a.toFixed(2)+'deg) rotateX('+(-ph).toFixed(2)+'deg) translateZ('+(-R).toFixed(0)+'px)';
+    c.el.style.pointerEvents=o<.5?'none':'auto'}
+  if(!once)requestAnimationFrame(chLoop)}
+function chUpd(){}
 
 /* ---------------- défilement : tout est piloté par une seule boucle ---------------- */
 let ticking=false;
@@ -186,7 +200,6 @@ function upd(){ticking=false;const H=vh();
       const gap=cl((k-.12)/.14,0,1),fan=cl((k-.78)/.16,0,1);tr.style.setProperty('--gap',gap.toFixed(3));tr.style.setProperty('--fan',fan.toFixed(3));
       tr.querySelectorAll('.tp').forEach((el,i)=>{const f=cl((k-.3-i*.12)/.2,0,1);el.style.setProperty('--f',(f*f*(3-2*f)).toFixed(4))})}}
   // Nos Chayalim : pile → envol → éventail
-  chUpd(H);
   // frise des étapes
   const e=$('etapes');if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H)e.style.setProperty('--k',(RM?1:cl((H*.85-r.top)/(H*.7),0,1)).toFixed(3))}
 }
