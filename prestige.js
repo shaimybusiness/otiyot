@@ -191,7 +191,7 @@ function upd(){ticking=false;const H=vh();
   const e=$('etapes');if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H)e.style.setProperty('--k',(RM?1:cl((H*.85-r.top)/(H*.7),0,1)).toFixed(3))}
 }
 function init(){
-  document.documentElement.classList.add('prestige');
+  document.documentElement.classList.add('prestige','zones');
   splitManif();buildCols();initSab3d();
   buildCh();
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);upd();
