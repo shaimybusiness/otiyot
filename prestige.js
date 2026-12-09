@@ -202,6 +202,36 @@ function initPhone(){const v=$('vpub'),f=$('vfr'),pp=$('vpp'),st=$('vstrip'),ph=
   $('vsnd')&&$('vsnd').addEventListener('click',()=>f.classList.toggle('so',!v.muted));
   paint();sync()}
 
+
+/* ---------------- « En leur honneur » : les lettres s'éparpillent sous la souris / le doigt ---------------- */
+const SC={q:null,L:[],run:false,lastMove:0,px:-1e4,py:-1e4,inside:false};
+function scSplit(){const q=$('qq');if(!q)return false;if(q.querySelector('.sc')&&SC.L.length&&SC.L[0].el.isConnected)return true;
+  const seg=(typeof Intl!=='undefined'&&Intl.Segmenter)?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+  q.querySelectorAll('.w').forEach(w=>{const txt=w.textContent;const parts=seg?[...seg.segment(txt)].map(x=>x.segment):Array.from(txt);
+    w.innerHTML=parts.map(ch=>'<span class="sc">'+ch.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>').join('')});
+  const qr=q.getBoundingClientRect();SC.L=[...q.querySelectorAll('.sc')].map(el=>{const r=el.getBoundingClientRect();return{el,cx:r.left-qr.left+r.width/2,cy:r.top-qr.top+r.height/2,x:0,y:0,r:0,vx:0,vy:0,vr:0}});
+  SC.q=q;return true}
+function scLoop(now){if(!SC.run)return;const q=SC.q;if(!q||!SC.L.length){SC.run=false;return}
+  const qr=q.getBoundingClientRect(),px=SC.px-qr.left,py=SC.py-qr.top,R=Math.max(70,Math.min(120,qr.width*.09));
+  const back=now-SC.lastMove>1400;let moving=false;
+  for(const l of SC.L){
+    if(SC.inside){const dx=l.cx+l.x-px,dy=l.cy+l.y-py,d=Math.hypot(dx,dy);
+      if(d<R&&d>0.01){const f=(1-d/R)*3.2;l.vx+=dx/d*f;l.vy+=dy/d*f;l.vr+=(Math.random()-.5)*f*2.4}}
+    if(back){l.vx+=-l.x*.045;l.vy+=-l.y*.045;l.vr+=-l.r*.045}
+    l.vx*=.86;l.vy*=.86;l.vr*=.86;l.x+=l.vx;l.y+=l.vy;l.r+=l.vr;
+    if(back&&Math.abs(l.x)<.3&&Math.abs(l.y)<.3&&Math.abs(l.vx)<.05){l.x=l.y=l.r=l.vx=l.vy=l.vr=0}
+    if(l.x||l.y)moving=true;
+    l.el.style.transform=(l.x||l.y||l.r)?'translate('+l.x.toFixed(1)+'px,'+l.y.toFixed(1)+'px) rotate('+l.r.toFixed(1)+'deg)':''}
+  if(moving||SC.inside)requestAnimationFrame(scLoop);else SC.run=false}
+function scStart(){if(!SC.run){SC.run=true;requestAnimationFrame(scLoop)}}
+function initScatter(){const sec=$('quote');if(!sec||RM)return;
+  const mv=e=>{const q=$('qq');if(!q)return;const r=q.getBoundingClientRect(),pad=40;
+    SC.inside=e.clientX>r.left-pad&&e.clientX<r.right+pad&&e.clientY>r.top-pad&&e.clientY<r.bottom+pad;
+    if(!SC.inside)return;if(!scSplit())return;SC.px=e.clientX;SC.py=e.clientY;SC.lastMove=performance.now();scStart()};
+  sec.addEventListener('pointermove',mv,{passive:true});sec.addEventListener('pointerdown',mv,{passive:true});
+  sec.addEventListener('pointerleave',()=>{SC.inside=false;SC.lastMove=0;scStart()});
+  addEventListener('resize',()=>{SC.L=[]})}
+
 /* ---------------- défilement : tout est piloté par une seule boucle ---------------- */
 let ticking=false;
 function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
@@ -224,7 +254,7 @@ function upd(){ticking=false;const H=vh();
 function init(){
   document.documentElement.classList.add('prestige','zones');
   splitManif();buildCols();initSab3d();
-  buildCh();initPhone();
+  buildCh();initPhone();initScatter();
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);upd();
   // après un changement de langue, on redécoupe le manifeste
   if(typeof window.setLang==='function'){const _s=window.setLang;window.setLang=function(l){_s.apply(this,arguments);splitManif();upd()}}
