@@ -525,3 +525,21 @@ html.zones .iph-s.snd .iph-sndp:before{animation:none;opacity:0}
 html.vfull-on header{transform:none!important}
 @media (prefers-reduced-motion:reduce){.vfull{transition:none}}
 html.zones .iph-s #vsnd[hidden],#vsnd[hidden]{display:none!important}
+
+/* =====================================================================
+   PASSE 15
+   ===================================================================== */
+/* plus de « Modifier » dans le téléphone */
+html.zones .iph-edit{visibility:hidden!important}
+/* le même halo qui pulse autour de pause et d'agrandir */
+html.zones .iph-s .iph-pp,html.zones .iph-s .iph-exp{position:relative!important;overflow:visible!important}
+html.zones .iph-s .iph-pp:before,html.zones .iph-s .iph-exp:before,.vfull .vf-min:before{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(255,255,255,.45);animation:zsnd 2.4s ease-out infinite;pointer-events:none}
+html.zones .iph-s .iph-exp:before{animation-delay:1.2s}
+/* bouton pour réduire la vidéo agrandie, même style que le son */
+.vfull .vf-min{position:absolute;top:16px;left:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:pointer;opacity:0;transition:opacity .3s .25s;
+  background:radial-gradient(120% 120% at 30% 10%,rgba(255,255,255,.32),rgba(255,255,255,.1) 60%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 .5px rgba(255,255,255,.3)}
+[dir=rtl] .vfull .vf-min{left:auto;right:16px}
+.vfull .vf-min svg{width:50%;height:50%}
+.vfull.on .vf-min{opacity:1}.vfull.off .vf-min{opacity:0;transition-delay:0s}
+.vfull .vf-min:focus-visible,.vfull .vf-snd:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html.zones .iph-s .iph-pp:before,html.zones .iph-s .iph-exp:before,.vfull .vf-min:before{animation:none;opacity:.5}}

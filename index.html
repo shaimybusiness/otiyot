@@ -3212,6 +3212,24 @@ html.zones .iph-s.snd .iph-sndp:before{animation:none;opacity:0}
 html.vfull-on header{transform:none!important}
 @media (prefers-reduced-motion:reduce){.vfull{transition:none}}
 html.zones .iph-s #vsnd[hidden],#vsnd[hidden]{display:none!important}
+
+/* =====================================================================
+   PASSE 15
+   ===================================================================== */
+/* plus de « Modifier » dans le téléphone */
+html.zones .iph-edit{visibility:hidden!important}
+/* le même halo qui pulse autour de pause et d'agrandir */
+html.zones .iph-s .iph-pp,html.zones .iph-s .iph-exp{position:relative!important;overflow:visible!important}
+html.zones .iph-s .iph-pp:before,html.zones .iph-s .iph-exp:before,.vfull .vf-min:before{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(255,255,255,.45);animation:zsnd 2.4s ease-out infinite;pointer-events:none}
+html.zones .iph-s .iph-exp:before{animation-delay:1.2s}
+/* bouton pour réduire la vidéo agrandie, même style que le son */
+.vfull .vf-min{position:absolute;top:16px;left:16px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:pointer;opacity:0;transition:opacity .3s .25s;
+  background:radial-gradient(120% 120% at 30% 10%,rgba(255,255,255,.32),rgba(255,255,255,.1) 60%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 .5px rgba(255,255,255,.3)}
+[dir=rtl] .vfull .vf-min{left:auto;right:16px}
+.vfull .vf-min svg{width:50%;height:50%}
+.vfull.on .vf-min{opacity:1}.vfull.off .vf-min{opacity:0;transition-delay:0s}
+.vfull .vf-min:focus-visible,.vfull .vf-snd:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html.zones .iph-s .iph-pp:before,html.zones .iph-s .iph-exp:before,.vfull .vf-min:before{animation:none;opacity:.5}}
 </style>
 <script id="prestige-js">
 /* =====================================================================
@@ -3436,9 +3454,10 @@ function initPhone(){const v=$('vpub'),f=$('vfr'),pp=$('vpp'),st=$('vstrip'),ph=
   const onR=()=>{if(FULL&&FULL.open)box(FULL.o,target(),'0 0 22px 22px')};
   function grow(){if(FULL)return;const r=f.getBoundingClientRect();
     const o=document.createElement('div');o.className='vfull';o.setAttribute('role','dialog');o.setAttribute('aria-label','Otiyot');
-    o.innerHTML='<button class="vf-snd" type="button" aria-label="Son"><svg class="i-mu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M16 9.5l5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-so" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><span class="vf-hint" aria-hidden="true"></span>';
+    o.innerHTML='<button class="vf-snd" type="button" aria-label="Son"><svg class="i-mu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M16 9.5l5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-so" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="vf-min" type="button" aria-label="Réduire la vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.5v5h-5M14.5 4.5v5h5M9.5 19.5v-5h-5M14.5 19.5v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     box(o,r,getComputedStyle(f).borderRadius||'28px');document.body.appendChild(o);o.insertBefore(v,o.firstChild);
     document.documentElement.classList.add('vfull-on');
+    o.querySelector('.vf-min').addEventListener('click',e=>{e.stopPropagation();shrink()});
     const s=o.querySelector('.vf-snd');s.classList.toggle('on',!v.muted);
     s.addEventListener('click',e=>{e.stopPropagation();if(v.muted){userMuted=false;v.muted=false;const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{userMuted=true;v.muted=true}});
     o.addEventListener('click',()=>{if(v.paused){userPaused=false;const q=v.play();if(q&&q.catch)q.catch(()=>{})}else{userPaused=true;v.pause()}});
