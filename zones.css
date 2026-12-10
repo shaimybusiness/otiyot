@@ -897,3 +897,21 @@ html.prestige #etapes .cols .col:active .no.nl,html.prestige #etapes .cols .col.
 html.clair.prestige.zones #chayalim.chx{position:relative;z-index:4!important}
 html.clair.prestige.zones section.quote{margin-top:0!important;background:#0D3028!important;z-index:3}
 }
+
+/* =====================================================================
+   PASSE 30 — barre du haut et menu plus transparents ; fenêtre d'achat blanche et or plus juste
+   ===================================================================== */
+html.prestige header,html.prestige header.sc{background:rgba(237,237,235,.84)!important;-webkit-backdrop-filter:blur(16px) saturate(1.2)!important;backdrop-filter:blur(16px) saturate(1.2)!important}
+html.prestige #mnav{background:rgba(237,237,235,.76)!important;-webkit-backdrop-filter:blur(18px) saturate(1.15)!important;backdrop-filter:blur(18px) saturate(1.15)!important}
+/* fenêtre d'achat : blanc du site, un peu dépoli */
+html.clair.prestige #modal.modal{background:rgba(246,246,244,.9)!important;-webkit-backdrop-filter:blur(14px) saturate(1.05)!important;backdrop-filter:blur(14px) saturate(1.05)!important}
+/* or plus juste (moins orange) : dégradé or métal sur le texte */
+html.clair.prestige #modal p.mu,html.clair.prestige #modal #qf,html.clair.prestige #modal #qg,html.clair.prestige #modal #gfb,html.clair.prestige #modal .it .he{
+  background:linear-gradient(180deg,#CDB06A 0%,#A98A43 55%,#8C7034 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#A98A43!important}
+/* « Don libre » : même bouton doux que « Acheter maintenant », juste le texte en or */
+html.clair.prestige #modal #gfb{background-color:transparent!important;border:0!important;box-shadow:inset 0 0 0 999px rgba(13,48,40,.06)!important}
+html.clair.prestige #modal #gfb:hover{box-shadow:inset 0 0 0 999px rgba(13,48,40,.11)!important}
+html.clair.prestige #modal .big{color:#141414!important;-webkit-text-fill-color:#141414!important}
+html.clair.prestige #modal p.demo{background:rgba(255,255,255,.5)!important;border:1px solid rgba(169,138,67,.35)!important;color:#3a3a38!important;-webkit-text-fill-color:#3a3a38!important}
+html.clair.prestige #modal .tot b,html.clair.prestige #modal #qt{color:#0D3028!important;-webkit-text-fill-color:#0D3028!important}
+html.clair.prestige #modal .qrow{margin-top:30px!important}
