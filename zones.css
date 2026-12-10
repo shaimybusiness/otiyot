@@ -1016,5 +1016,5 @@ html.prestige .savi .savc{position:absolute;left:0;top:0;width:100%;height:auto;
 /* noir épais et brillant, comme fraîchement peint */
 html.prestige .savi .savci{filter:drop-shadow(0 -.5px 0 rgba(255,236,200,.38)) drop-shadow(0 .8px .4px rgba(0,0,0,.55))}
 /* l'or translucide qui passe sur les lettres */
-html.prestige .savi .savcg{filter:drop-shadow(0 0 .7px rgba(120,78,22,1)) drop-shadow(0 0 3px rgba(255,220,130,1)) drop-shadow(0 0 9px rgba(255,180,70,.9))}
+html.prestige .savi .savcg{filter:drop-shadow(0 0 1px rgba(247,233,190,1)) drop-shadow(0 0 2.4px rgba(230,201,126,.9)) drop-shadow(0 0 6px rgba(200,155,82,.5))}
 @media (prefers-reduced-motion:reduce){html.prestige .savi .savcg{display:none}}
