@@ -345,7 +345,7 @@ function initHold(){if(RM)return;const H0=document.documentElement;if(H0.classLi
 
 /* ---------------- avancement : le parchemin vivant (passage doré + barre d'encre + pourcentage) ---------------- */
 function initSav(){const pr=$('prog'),f=document.querySelector('.savi');if(!pr||!f)return;const qd=new URLSearchParams(location.search).get('avance'),QD=(qd!==null&&qd!==''&&!isNaN(+qd))?Math.max(0,Math.min(100,+qd)):null;
-  const n=f.querySelector('.savn'),ink=f.querySelector('.savb .ink'),bar=pr.querySelector('.savr'),pc=$('pc');let shown=false,last=-1,cur='';
+  const sm=pr.querySelector('.savm'),n=pr.querySelector('.savn'),ink=pr.querySelector('.savb .ink'),bar=pr.querySelector('.savr'),pc=$('pc');let shown=false,last=-1,cur='';
   const fmt=v=>{try{return v.toLocaleString(LOC[lang],{minimumFractionDigits:v<10?1:0,maximumFractionDigits:v<10?(v<1?2:1):0})}catch(_){return v.toFixed(1)}};
   /* compteur à rouleaux : chaque chiffre tourne comme un compteur avant de s'arrêter */
   const build=s=>{n.innerHTML=[...s].map((ch,i)=>/\d/.test(ch)?'<span class="svr" style="--i:'+i+'"><span class="svs">'+'0123456789012345678901234567890123456789'.split('').map(x=>'<b>'+x+'</b>').join('')+'</span></span>':'<span class="svc">'+ch+'</span>').join('');cur=s};
@@ -356,7 +356,7 @@ function initSav(){const pr=$('prog'),f=document.querySelector('.savi');if(!pr||
     roll(s,3);f.style.setProperty('--r',(v>0?3.3+v/100*82.3:0).toFixed(2)+'%');ink.style.setProperty('--w',Math.max(3.5,v)+'%')};
   new MutationObserver(upd).observe(pr,{attributes:true,attributeFilter:['style']});if(pc)new MutationObserver(upd).observe(pc,{childList:true,characterData:true,subtree:true});
   let tick=null;
-  new IntersectionObserver(es=>{es.forEach(e=>{f.classList.toggle('on',e.isIntersecting);
+  new IntersectionObserver(es=>{es.forEach(e=>{f.classList.toggle('on',e.isIntersecting);if(sm)sm.classList.toggle('on',e.isIntersecting);
     if(e.isIntersecting){if(!shown){shown=true;last=-1;setTimeout(upd,250)}
       if(!tick&&!RM)tick=setInterval(()=>{if(cur)roll(cur,1)},7000)}
     else if(tick){clearInterval(tick);tick=null}})},{threshold:.3}).observe(f);

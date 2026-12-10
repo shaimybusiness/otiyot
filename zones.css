@@ -973,3 +973,37 @@ html.clair.prestige.zones section.quote{z-index:auto!important;margin-top:0!impo
 /* ordinateur / tablette : la sphère a un rayon R=max(.95W,1.25H) ; la dernière vague descend de 0,552R-H/2 sous la scène → on lui laisse exactement cette place + 50px */
 @media (min-width:760px){html.clair.prestige.zones #chayalim.chx{--chpb:calc(max(52.5vw,69vh) - 50vh + 50px)}}
 html.prestige .iph:after{display:none!important}
+
+/* =====================================================================
+   PASSE 36 — parchemin propre ; la jauge et le % passent SOUS l'image ;
+   or plus lisible dans la fenêtre d'achat ; « Acheter maintenant » lisible au toucher
+   ===================================================================== */
+/* la jauge sous le parchemin */
+html.prestige .savm{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;width:min(86vw,440px);margin:clamp(26px,4.5vh,40px) auto 0}
+html.prestige .savm .savp{position:static!important;transform:none!important;top:auto!important;left:auto!important;
+  font:400 clamp(46px,12vw,64px)/1 "Cormorant Garamond",var(--serif)!important;letter-spacing:-.01em;
+  background:var(--z-or-metal)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#C89B52!important;
+  filter:none!important;animation:none!important}
+html.prestige .savm .savp small{font-size:.5em;margin-inline-start:.12em;align-self:flex-start;margin-top:.22em}
+html.prestige .savm .savn .svs b,html.prestige .savm .savn .svc{font-weight:400!important;-webkit-text-fill-color:transparent!important;background:var(--z-or-metal);-webkit-background-clip:text;background-clip:text}
+html.prestige .savm .savb{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:3px!important;border-radius:999px;background:rgba(248,245,237,.14)}
+html.prestige .savm .savb:before,html.prestige .savm .savb .ink:before{display:none!important}
+html.prestige .savm .savb .ink{top:0!important;bottom:0!important;border-radius:999px!important;background:linear-gradient(90deg,#8A6629,#C89B52 55%,#E6C97E)!important;box-shadow:0 0 10px rgba(200,155,82,.45)!important;overflow:visible!important}
+html.prestige .savm .savb .ink:after{border-radius:999px;background:linear-gradient(90deg,transparent,rgba(247,233,190,.7) 50%,transparent)!important;overflow:hidden}
+html.prestige .savm .savb .ink b{width:9px!important;height:9px!important;min-width:0;min-height:0;background:#F7E9BE!important;box-shadow:0 0 10px 3px rgba(230,201,126,.75)!important;animation-play-state:running}
+html.prestige .savm .savb .trk{top:0!important;bottom:0!important}
+html.prestige .savm .savb .trk:after{background:linear-gradient(90deg,rgba(200,155,82,0),rgba(230,201,126,.45) 60%,rgba(200,155,82,0))!important}
+html.prestige .savm.on .savb .ink:after,html.prestige .savm.on .savb .ink b{animation-play-state:running}
+/* le petit texte descend un peu */
+html.clair.prestige.zones #prog .savx{margin-top:clamp(30px,5vh,48px)!important}
+
+/* fenêtre d'achat : un or plus soutenu, lisible sur le fond clair (plus de reflets presque blancs) */
+html.clair.prestige #modal p.mu,html.clair.prestige #modal #qf,html.clair.prestige #modal #qg,html.clair.prestige #modal #gfb,html.clair.prestige #modal .it .he{
+  background-image:linear-gradient(180deg,#C89B52 0%,#8A6629 55%,#C89B52 100%)!important}
+html.clair.prestige #modal p.mu{font-weight:600!important}
+/* « Acheter maintenant » : texte blanc dès qu'on le touche */
+html.clair.prestige #modal .btn.o:not(#gfb):hover,html.clair.prestige #modal .btn.o:not(#gfb):active,html.clair.prestige #modal .btn.o:not(#gfb):focus-visible{
+  background:#0D3028!important;border-color:#0D3028!important;color:#F8F5ED!important;-webkit-text-fill-color:#F8F5ED!important}
+html.clair.prestige #modal #gfb:hover,html.clair.prestige #modal #gfb:active,html.clair.prestige #modal #gfb:focus-visible{background-color:rgba(10,10,10,.07)!important;border-color:transparent!important}
+/* le bloc « Votre nom » juste sous le champ : un peu d'air avant les boutons */
+html.clair.prestige #modal .nmz.on{margin-bottom:18px}
