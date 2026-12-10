@@ -3416,6 +3416,33 @@ html.clair.prestige.zones #prog.sab{background:linear-gradient(180deg,#0D3028 0,
 html.clair.prestige.zones #chayalim .chs{clip-path:inset(0 -50vw -100vh -50vw)}
 html.clair.prestige.zones section.quote{margin-top:clamp(-150px,-12vh,-90px)!important;position:relative;z-index:3}
 html.clair.prestige.zones #prog.sab{position:relative;z-index:3}
+
+/* =====================================================================
+   PASSE 20
+   ===================================================================== */
+/* moins d'espace entre le Projet et Nos Chayalim */
+html.clair.prestige.zones #gcol{padding-bottom:clamp(36px,5vh,52px)!important}
+/* Nos Chayalim : titre remonté tout en haut du vert, photos et téléphone un peu plus haut */
+html.prestige .chh{top:clamp(26px,5vh,56px)!important}
+html.prestige .chc{top:calc(50% - clamp(28px,4.5vh,48px))!important}
+html.prestige .chv{transform:translateY(calc(-1 * clamp(26px,4vh,44px)))}
+/* En leur honneur : centré, moins d'espace, la citation en bel or */
+html.clair.prestige.zones section.quote{justify-items:center!important;text-align:center!important;padding-top:clamp(96px,12vh,140px)!important;padding-bottom:clamp(22px,3.5vh,40px)!important}
+html.clair.prestige.zones section.quote .eb{justify-self:center;margin-inline:auto}
+html.clair.prestige.zones section.quote q,html.clair.prestige.zones #qq{margin-inline:auto;text-align:center;
+  background:linear-gradient(180deg,#F7E9BE 0%,#E6C97E 30%,#C9A253 58%,#9C7432 82%,#D8B86A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:#D7B465!important;filter:drop-shadow(0 1px 0 rgba(60,40,10,.35)) drop-shadow(0 0 18px rgba(214,170,80,.18))}
+html.clair.prestige.zones #qq *{-webkit-text-fill-color:transparent!important;color:inherit!important;background:none!important}
+html.clair.prestige.zones section.quote p{margin-inline:auto}
+html.clair.prestige.zones section.quote p:after,html.clair.prestige.zones section.quote p:before{margin-inline:auto}
+/* Avancement : plus proche, étiquette avec son cadre comme les autres, noir qui commence au milieu du parchemin */
+html.clair.prestige.zones #prog.sab{padding-top:clamp(8px,2vh,24px)!important;
+  background:linear-gradient(180deg,#0D3028 0,#0D3028 34%,#0B201B 50%,#0D0F0E 72%,#0D0F0E 100%)!important}
+html.clair.prestige.zones.zones #prog .savt .eb{background:rgba(248,245,237,.12)!important;color:rgba(248,245,237,.85)!important;-webkit-text-fill-color:rgba(248,245,237,.85)!important;padding:7px 14px!important;border-radius:999px!important}
+html.clair.prestige.zones section.quote{display:flex!important;flex-direction:column!important;align-items:center!important}
+html.clair.prestige.zones section.quote>*{grid-column:auto!important;max-width:min(1000px,92vw);margin-inline:auto!important}
+html.clair.prestige.zones #qq{background:none!important}
+html.clair.prestige.zones #qq .w{background:linear-gradient(180deg,#F7E9BE 8%,#E6C97E 34%,#C9A253 62%,#A27A36 84%,#D8B86A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
 </style>
 <script id="prestige-js">
 /* =====================================================================
@@ -3604,7 +3631,7 @@ function chLoop(now,once){if(!CH.on&&!once)return;const dt=CH.last?Math.min(.05,
     if(Math.abs(a)>98){if(c.vis!==0){c.el.style.visibility='hidden';c.vis=0}continue}
     if(c.vis!==1){c.el.style.visibility='visible';c.vis=1}
     const d=Math.hypot(a*.9,ph),o=d<9?.12:(d<22?.12+.88*(d-9)/13:1);
-    c.el.style.opacity=o.toFixed(3);const bl=ph>0?cl((ph-22)/12,0,1.6):cl((-ph-14)/26,0,1.5);if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
+    c.el.style.opacity=o.toFixed(3);const bl=ph>0?cl((ph-22)/12,0,1.6):cl((-ph-22)/36,0,.8);if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
     c.el.style.transform='rotateY('+a.toFixed(2)+'deg) rotateX('+(-ph).toFixed(2)+'deg) translateZ('+(-R).toFixed(0)+'px)';
     c.el.style.pointerEvents=o<.5?'none':'auto'}
   if(!once)requestAnimationFrame(chLoop)}
