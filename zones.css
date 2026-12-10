@@ -959,3 +959,17 @@ html.prestige:not(.auto) .story{height:calc(var(--vh,1vh)*600)!important}
 /* petit signe de vie quand la première image « tient » : elle respire légèrement */
 @keyframes znud{0%{transform:translateY(0)}35%{transform:translateY(-10px)}100%{transform:translateY(0)}}
 html.prestige .stick.hnud .sbg,html.prestige .stick.hnud .cap.c0{animation:znud .6s cubic-bezier(.3,.7,.3,1)}
+
+/* =====================================================================
+   PASSE 34 — Nos Chayalim sur tous les téléphones (Safari compris) :
+   la dernière vague reste DANS la partie (plus de superposition avec « En leur honneur », donc plus de coupure),
+   et plus de halo flou autour du téléphone
+   ===================================================================== */
+html.clair.prestige.zones #chayalim.chx{z-index:auto!important;padding-bottom:var(--chpb,30vh)!important;clip-path:inset(0 0 0 0)}
+html.clair.prestige.zones #chayalim .chs{clip-path:none!important}
+html.clair.prestige.zones section.quote{z-index:auto!important;margin-top:0!important;padding-top:clamp(40px,6vh,70px)!important}
+@media (max-width:600px){html.clair.prestige.zones #chayalim.chx{--chpb:14vh}}
+@media (min-width:601px) and (max-width:759px){html.clair.prestige.zones #chayalim.chx{--chpb:16vh}}
+@media (min-width:760px) and (max-width:1100px){html.clair.prestige.zones #chayalim.chx{--chpb:8vh}}
+@media (min-width:1101px){html.clair.prestige.zones #chayalim.chx{--chpb:30vh}}
+html.prestige .iph:after{display:none!important}
