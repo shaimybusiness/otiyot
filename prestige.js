@@ -329,6 +329,20 @@ function initHid(){const st=document.querySelector('.stick');if(!st)return;let l
   f();addEventListener('resize',f,{passive:true});addEventListener('orientationchange',()=>setTimeout(f,300));if(vv){vv.addEventListener('resize',f,{passive:true})}
   addEventListener('scroll',f,{passive:true});setTimeout(f,600);setTimeout(f,1800)}
 
+
+/* ---------------- accueil : la première image tient l'écran un instant ; un deuxième geste lance le défilement ---------------- */
+function initHold(){if(RM)return;const H0=document.documentElement;if(H0.classList.contains('auto'))return;
+  let rel=false,acc=0,y0=null,away=false,rt=0;const THR=150,atTop=()=>scrollY<=2;
+  const hint=()=>{const s=document.querySelector('.stick');if(!s)return;s.classList.remove('hnud');void s.offsetWidth;s.classList.add('hnud')};
+  addEventListener('wheel',e=>{if(rel||!atTop()||e.deltaY<=0||e.ctrlKey)return;acc+=Math.min(60,e.deltaY);if(acc<THR){e.preventDefault();if(acc<=60)hint()}else rel=true},{passive:false});
+  addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+  addEventListener('touchmove',e=>{if(rel||!atTop()||y0===null)return;const dy=y0-e.touches[0].clientY;if(dy<=0)return;if(dy<THR*.9){e.preventDefault()}else{rel=true}},{passive:false});
+  addEventListener('touchend',()=>{if(!rel&&atTop()&&y0!==null){acc+=1;if(acc>=2)rel=true;else hint()}y0=null},{passive:true});
+  addEventListener('keydown',e=>{if(rel||!atTop())return;if(['ArrowDown','PageDown',' ','Spacebar'].includes(e.key)){if(acc<THR){acc=THR;e.preventDefault();hint()}else rel=true}});
+  addEventListener('scroll',()=>{if(scrollY>60)away=true;clearTimeout(rt);if(away&&atTop())rt=setTimeout(()=>{if(atTop()){rel=false;acc=0;away=false}},500)},{passive:true});
+  /* plus de remontée automatique de la page ; l'aimantation vers le rouleau ouvert se fait en douceur */
+  const tw=window.tweenTo;if(typeof tw==='function'){window.tweenTo=function(y,d){if(d===600&&y<scrollY)return;if(d===700)d=1200;return tw(y,d)}}}
+
 /* ---------------- avancement : le parchemin vivant (passage doré + barre d'encre + pourcentage) ---------------- */
 function initSav(){const pr=$('prog'),f=document.querySelector('.savi');if(!pr||!f)return;const qd=new URLSearchParams(location.search).get('avance'),QD=(qd!==null&&qd!==''&&!isNaN(+qd))?Math.max(0,Math.min(100,+qd)):null;
   const n=f.querySelector('.savn'),ink=f.querySelector('.savb .ink'),bar=pr.querySelector('.savr'),pc=$('pc');let shown=false,last=-1,cur='';
@@ -411,7 +425,7 @@ function upd(){ticking=false;const H=vh();
 }
 function init(){
   document.documentElement.classList.add('prestige','zones');
-  splitManif();buildCols();initSav();initHid();
+  splitManif();buildCols();initSav();initHid();initHold();
   buildCh();initPhone();initPhoneBar();initTilt();/* initScatter() : en pause à la demande de Shai */
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);upd();
   // après un changement de langue, on redécoupe le manifeste
