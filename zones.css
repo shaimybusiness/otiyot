@@ -825,9 +825,43 @@ html.clair.prestige #modal.modal,html.clair.prestige #modal.modal:focus,html.cla
 }
 @supports (height:100svh){@media (max-width:700px){html.prestige .stick #nv.nv{bottom:calc(22px + env(safe-area-inset-bottom,0px) + (100lvh - 100svh))!important}}}
 /* le curseur, le menu et la consigne tiennent toujours dans la largeur, bien centrés */
+@media (max-width:700px){
 html.prestige .stick #nv.nv{grid-template-columns:minmax(0,1fr)!important;justify-items:center}
 html.prestige .stick #nv .nv1,html.prestige .stick #nv .nv2,html.prestige .stick #nv .nhs{width:100%!important;max-width:520px!important;min-width:0!important;margin-inline:auto!important;box-sizing:border-box}
 html.prestige .stick #nv .tr{flex:1 1 auto!important;min-width:0!important}
 html.prestige .stick #nv .nv2 .sel{flex:1 1 auto!important;min-width:0!important;width:100%!important}
 html.prestige .stick #nv .nv2 select{width:100%!important;min-width:0!important;max-width:100%!important}
+}
 html.prestige .stick .cap.c4 h2{max-width:100%;white-space:normal!important;text-wrap:balance}
+
+/* =====================================================================
+   PASSE 26 — curseur en or brillant, recentrage ordinateur
+   ===================================================================== */
+html.prestige .stick #nv .th{
+  background:linear-gradient(115deg,#8A6629 0%,#C9A253 22%,#FFF3C8 38%,#E2B85E 50%,#9C7432 68%,#E9C46E 84%,#8A6629 100%) 0 0/300% 100% text,radial-gradient(circle at 35% 30%,#FFFFFF,#F1EEE6 70%) padding-box!important;
+  -webkit-background-clip:text,padding-box!important;background-clip:text,padding-box!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;font-weight:700!important;font-size:15px!important;
+  box-shadow:0 0 0 1px rgba(200,155,82,.55),0 4px 14px rgba(0,0,0,.25),0 0 14px rgba(232,192,106,.35)!important;animation:zthg 3.2s linear infinite}
+@keyframes zthg{0%{background-position:0 0,0 0}100%{background-position:-200% 0,0 0}}
+html[lang=he].prestige .stick #nv .th,html[dir=rtl].prestige .stick #nv .th{font-family:"Stam Otiyot","David Libre",serif!important;font-size:19px!important}
+@media (prefers-reduced-motion:reduce){html.prestige .stick #nv .th{animation:none}}
+/* ordinateur : les en-têtes de partie centrés */
+@media (min-width:901px){
+  html.prestige #rouleau .ofh,html.prestige #etapes .hd,html.prestige #sefer .hd{text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;margin-inline:auto!important}
+  html.prestige #rouleau .ofh .eb,html.prestige #etapes .hd .eb,html.prestige #sefer .hd .eb{align-self:center!important;margin-inline:auto!important}
+  html.prestige #rouleau .ofh p,html.prestige #sefer .hd p{margin-inline:auto!important;max-width:620px}
+  html.prestige #rouleau .ofh h2,html.prestige #etapes .hd h2,html.prestige #sefer .hd h2{margin-inline:auto!important;text-align:center!important}
+}
+@media (min-width:701px){
+  html.prestige .stick #nv.nv{width:min(760px,calc(100% - 2*var(--px)))!important;left:0!important;right:0!important;margin:0 auto!important}
+  html.prestige .stick #nv .nv1{width:100%}
+  html.prestige .stick #nv .tr{flex:1 1 auto;min-width:0}
+  html.prestige .stick #nv .nv2{justify-content:space-between!important;flex-wrap:nowrap!important;gap:16px}
+  html.prestige .stick #nv .nv2 .sel{flex:0 1 420px;min-width:0}
+  html.prestige .stick #nv .nv2 select{width:100%}
+  html.prestige .stick #nv .nhs{justify-content:center;text-align:center;margin-inline:auto}
+}
+@media (min-width:701px){html.prestige .stick #nv .nhs{position:static!important;transform:none!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;width:100%;margin-top:2px!important}
+  html.prestige .stick #nv.nv{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}}
+html.zones[dir=rtl] .stick .cap.c4,html[dir=rtl] .stick .cap.c4{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;text-align:center!important;margin:0!important;transform:none!important}
+html.zones[dir=rtl] .stick .cap.c4 h2,html[dir=rtl] .stick .cap.c4 h2{text-align:center!important;margin-inline:auto!important}
