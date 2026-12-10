@@ -3517,6 +3517,13 @@ html.clair.prestige #modal.modal,html.clair.prestige #modal.modal:focus,html.cla
   html.prestige .stick #nv.nv{bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
 }
 @supports (height:100svh){@media (max-width:700px){html.prestige .stick #nv.nv{bottom:calc(22px + env(safe-area-inset-bottom,0px) + (100lvh - 100svh))!important}}}
+/* le curseur, le menu et la consigne tiennent toujours dans la largeur, bien centrés */
+html.prestige .stick #nv.nv{grid-template-columns:minmax(0,1fr)!important;justify-items:center}
+html.prestige .stick #nv .nv1,html.prestige .stick #nv .nv2,html.prestige .stick #nv .nhs{width:100%!important;max-width:520px!important;min-width:0!important;margin-inline:auto!important;box-sizing:border-box}
+html.prestige .stick #nv .tr{flex:1 1 auto!important;min-width:0!important}
+html.prestige .stick #nv .nv2 .sel{flex:1 1 auto!important;min-width:0!important;width:100%!important}
+html.prestige .stick #nv .nv2 select{width:100%!important;min-width:0!important;max-width:100%!important}
+html.prestige .stick .cap.c4 h2{max-width:100%;white-space:normal!important;text-wrap:balance}
 </style>
 <script id="prestige-js">
 /* =====================================================================
