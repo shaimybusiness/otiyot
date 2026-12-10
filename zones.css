@@ -915,3 +915,6 @@ html.clair.prestige #modal .big{color:#141414!important;-webkit-text-fill-color:
 html.clair.prestige #modal p.demo{background:rgba(255,255,255,.5)!important;border:1px solid rgba(169,138,67,.35)!important;color:#3a3a38!important;-webkit-text-fill-color:#3a3a38!important}
 html.clair.prestige #modal .tot b,html.clair.prestige #modal #qt{color:#0D3028!important;-webkit-text-fill-color:#0D3028!important}
 html.clair.prestige #modal .qrow{margin-top:30px!important}
+/* écran de chargement : le même blanc-gris que le site */
+html.clair #ld{background:#EDEDEB!important}
+html.clair #ld .ld-t,html.clair #ld .ld-t span{color:rgba(30,30,28,.55)!important}
