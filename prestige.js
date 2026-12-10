@@ -159,7 +159,7 @@ function buildCh(){const w=$('chc');if(!w)return;const mob=innerWidth<760;
   const rows=mob?[-60,-45,-30,-15,0,15,30,45]:[-42,-24,-6,12,30],step=mob?26:17,cols=Math.round(360/step);let h='',k=0;
   rows.forEach((ph,r)=>{for(let c=0;c<cols;c++){const n=((c*3+r*7+(c*r)%5)%10)+1,nn=String(n).padStart(2,'0');
     const th=c*step+(r%2?step/2:0);
-    h+='<button class="chk" type="button" data-n="'+(n-1)+'" data-th="'+th+'" data-ph="'+ph+'" aria-label="Photo '+n+'/10" tabindex="'+(k<10?0:-1)+'"><img src="img/g'+nn+'-s.webp" alt="" loading="lazy" decoding="async" draggable="false"></button>';k++}});
+    h+='<button class="chk" type="button" data-n="'+(n-1)+'" data-th="'+th+'" data-ph="'+ph+'" aria-label="Photo '+n+'/10" tabindex="'+(k<10?0:-1)+'"><img src="img/g'+nn+'-s.webp" alt="" loading="eager" decoding="async" draggable="false"></button>';k++}});
   w.innerHTML=h;CH.cards=[...w.children].map(el=>({el,th:+el.dataset.th,ph:+el.dataset.ph}));
   const st=w.closest('.chs');
   st.addEventListener('pointerdown',e=>{CH.drag={x:e.clientX,y:e.clientY,t:performance.now(),touch:e.pointerType!=='mouse',axis:null};CH.moved=0});
@@ -184,7 +184,7 @@ function chLoop(now,once){if(!CH.on&&!once)return;const dt=CH.last?Math.min(.05,
     if(Math.abs(a)>98){if(c.vis!==0){c.el.style.visibility='hidden';c.vis=0}continue}
     if(c.vis!==1){c.el.style.visibility='visible';c.vis=1}
     const d=Math.hypot(a*.9,ph),o=d<9?.12:(d<22?.12+.88*(d-9)/13:1);
-    c.el.style.opacity=o.toFixed(3);const bl=ph>0?cl((ph-22)/12,0,1.6):cl((-ph-14)/26,0,1.5);if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
+    c.el.style.opacity=o.toFixed(3);const bl=mob?0:(ph>0?cl((ph-22)/12,0,1.6):cl((-ph-14)/26,0,1.5));if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
     c.el.style.transform='rotateY('+a.toFixed(2)+'deg) rotateX('+(-ph).toFixed(2)+'deg) translateZ('+(-R).toFixed(0)+'px)';
     c.el.style.pointerEvents=o<.5?'none':'auto'}
   if(!once)requestAnimationFrame(chLoop)}
@@ -321,6 +321,14 @@ function initPhoneBar(){const f=$('vfr'),v=$('vpub');if(!f||!v)return;const bar=
 
 
 
+
+/* ---------------- accueil : partie de l'écran cachée par la barre du navigateur (Safari, WhatsApp…) ---------------- */
+function initHid(){const st=document.querySelector('.stick');if(!st)return;let last=-1;
+  const vv=window.visualViewport;
+  const f=()=>{const vis=vv?vv.height:innerHeight;const h=Math.max(0,Math.round(st.offsetHeight-vis));const v=h>240?0:h;if(v!==last){last=v;st.style.setProperty('--hid',v+'px')}};
+  f();addEventListener('resize',f,{passive:true});addEventListener('orientationchange',()=>setTimeout(f,300));if(vv){vv.addEventListener('resize',f,{passive:true})}
+  addEventListener('scroll',f,{passive:true});setTimeout(f,600);setTimeout(f,1800)}
+
 /* ---------------- avancement : le parchemin vivant (passage doré + barre d'encre + pourcentage) ---------------- */
 function initSav(){const pr=$('prog'),f=document.querySelector('.savi');if(!pr||!f)return;const qd=new URLSearchParams(location.search).get('avance'),QD=(qd!==null&&qd!==''&&!isNaN(+qd))?Math.max(0,Math.min(100,+qd)):null;
   const n=f.querySelector('.savn'),ink=f.querySelector('.savb .ink'),bar=pr.querySelector('.savr'),pc=$('pc');let shown=false,last=-1,cur='';
@@ -403,7 +411,7 @@ function upd(){ticking=false;const H=vh();
 }
 function init(){
   document.documentElement.classList.add('prestige','zones');
-  splitManif();buildCols();initSav();
+  splitManif();buildCols();initSav();initHid();
   buildCh();initPhone();initPhoneBar();initTilt();/* initScatter() : en pause à la demande de Shai */
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);upd();
   // après un changement de langue, on redécoupe le manifeste

@@ -817,13 +817,10 @@ html.clair.prestige #modal #gfb:hover{background:rgba(200,155,82,.2)!important}
 html.clair.prestige #modal.modal,html.clair.prestige #modal.modal:focus,html.clair.prestige #modal.modal:focus-visible{outline:0!important}
 /* PASSE 25 — mode téléphone : la barre du rouleau et la consigne ne sont plus coupées en bas */
 @media (max-width:700px){
-  html.prestige .stick #nv.nv{bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
   html.zones .stick .nhs{font-size:10.5px!important;letter-spacing:.15em!important;line-height:1.45!important;max-width:300px;margin-inline:auto!important;padding-bottom:2px}
 }
 @media (max-width:700px) and (max-height:760px){
-  html.prestige .stick #nv.nv{bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
 }
-@supports (height:100svh){@media (max-width:700px){html.prestige .stick #nv.nv{bottom:calc(22px + env(safe-area-inset-bottom,0px) + (100lvh - 100svh))!important}}}
 /* le curseur, le menu et la consigne tiennent toujours dans la largeur, bien centrés */
 @media (max-width:700px){
 html.prestige .stick #nv.nv{grid-template-columns:minmax(0,1fr)!important;justify-items:center}
@@ -862,7 +859,7 @@ html[lang=he].prestige .stick #nv .th,html[dir=rtl].prestige .stick #nv .th{font
   html.prestige .stick #nv .nhs{justify-content:center;text-align:center;margin-inline:auto}
 }
 @media (min-width:701px){html.prestige .stick #nv .nhs{position:static!important;transform:none!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;width:100%;margin-top:2px!important}
-  html.prestige .stick #nv.nv{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}}
+}
 html.zones[dir=rtl] .stick .cap.c4,html[dir=rtl] .stick .cap.c4{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;text-align:center!important;margin:0!important;transform:none!important}
 html.zones[dir=rtl] .stick .cap.c4 h2,html[dir=rtl] .stick .cap.c4 h2{text-align:center!important;margin-inline:auto!important}
 
@@ -930,3 +927,12 @@ html.clair.prestige #modal .nme,html.clair.prestige #modal .eb.nme{background:rg
   color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;border:0!important;border-radius:4px!important;box-shadow:none!important}
 html.clair.prestige #modal .nmz,html.clair.prestige #modal .nmw{border-color:rgba(13,48,40,.1)!important}
 html.clair.prestige #modal .nme{display:inline-block!important;width:auto!important;padding:6px 12px!important;margin-inline:auto!important;font-size:11px!important;letter-spacing:.16em!important}html.clair.prestige #modal .nmw{text-align:center}
+
+/* PASSE 32 — accueil sur vrai téléphone : la barre (curseur, parasha, consigne) et le rouleau se calent sur la partie VISIBLE de l'écran,
+   même quand la barre de Safari / WhatsApp est affichée ; le rouleau reste juste au-dessus, sans chevauchement */
+html.prestige .stick{--xb:0px}
+@media (max-width:900px){html.prestige .stick{--xb:12px}}
+html.prestige .stick #nv.nv{bottom:calc(var(--nb,10px) + var(--xb) + var(--hid,0px) + env(safe-area-inset-bottom,0px))!important;transition:bottom .35s cubic-bezier(.2,.8,.2,1),opacity .5s,visibility .5s}
+html.prestige .stick .scn2{bottom:calc(var(--sb,24px) + var(--xb) + var(--hid,0px) + env(safe-area-inset-bottom,0px))!important;transition:bottom .35s cubic-bezier(.2,.8,.2,1),opacity .5s}
+/* Nos Chayalim sur téléphone : pas de flou calculé (trop lourd pour l'iPhone), rotation fluide */
+@media (max-width:759px){html.prestige #chc .chk{filter:none!important;will-change:transform,opacity}}
