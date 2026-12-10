@@ -760,3 +760,42 @@ html.clair.prestige.zones #chayalim.chx{--gtop:0px}
   html.clair.prestige.zones.zones #chayalim .chh .eb,html.clair.prestige.zones.zones #chayalim .chh .eb.g{background:var(--z-foret)!important;color:#F8F5ED!important;-webkit-text-fill-color:#F8F5ED!important;margin:0 auto!important}
   html.prestige #chayalim .chh h2{margin-top:4px!important}
 }
+
+/* =====================================================================
+   PASSE 23
+   ===================================================================== */
+/* le petit trait sous « Devarim 31, 19 » : fini, centré, discret, avec un petit losange d'or */
+html.clair.prestige.zones section.quote p{position:relative}
+html.clair.prestige.zones section.quote p:after{content:""!important;display:block!important;width:min(220px,60vw)!important;height:1px!important;margin:26px auto 0!important;
+  background:linear-gradient(90deg,rgba(248,245,237,0),rgba(248,245,237,.42) 30%,rgba(248,245,237,.42) 70%,rgba(248,245,237,0))!important;
+  -webkit-mask:linear-gradient(90deg,#000 calc(50% - 9px),transparent calc(50% - 9px),transparent calc(50% + 9px),#000 calc(50% + 9px));mask:linear-gradient(90deg,#000 calc(50% - 9px),transparent calc(50% - 9px),transparent calc(50% + 9px),#000 calc(50% + 9px))}
+html.clair.prestige.zones section.quote p:before{content:""!important;display:block!important;position:absolute;left:50%;bottom:-3px;width:5px;height:5px;transform:translateX(-50%) rotate(45deg);background:var(--z-or-metal)!important}
+/* cartes du projet : 01 / 02 / 03 bien en haut, nets, séparés de la grande lettre */
+html.prestige .gpk{padding-top:clamp(92px,9vw,112px)!important;justify-content:flex-start!important;min-height:0!important}
+html.prestige .gpk .no{top:clamp(22px,2.2vw,30px)!important;font-size:46px!important;transform:none!important;z-index:2}
+html.prestige .gpk .stl{font-size:clamp(84px,8vw,112px)!important;top:14px!important;inset-inline-end:16px!important;transform:none!important}
+html.prestige .gpk h3{transform:none!important;position:relative;z-index:2}
+
+/* fenêtre d'achat d'une lettre : parchemin clair, détails or et vert */
+html.clair.prestige #modal.modal{background:linear-gradient(180deg,rgba(251,246,234,.93),rgba(244,233,211,.95)),url(img/parchemin-fond.webp) 50% 50%/cover!important;
+  border:1px solid rgba(200,155,82,.55)!important;box-shadow:0 40px 90px rgba(13,48,40,.3),inset 0 0 0 5px rgba(251,246,234,.6),inset 0 0 0 6px rgba(200,155,82,.28)!important}
+html.clair.prestige #modal .x{color:#0D3028!important;-webkit-text-fill-color:#0D3028!important}
+html.clair.prestige #modal p.mu{color:#9C7432!important;-webkit-text-fill-color:#9C7432!important;font:600 12px/1.55 var(--fb)!important;letter-spacing:.12em;text-transform:uppercase;padding:0 30px;text-align:center}
+html.clair.prestige #modal .qrow{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;margin:18px auto 8px;max-width:320px}
+html.clair.prestige #modal .qrow .big{color:#1E140B!important;-webkit-text-fill-color:#1E140B!important;text-align:center;line-height:1.15;padding:6px 0;min-width:0}
+html.clair.prestige #modal .qb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(200,155,82,.6)!important;background:rgba(255,252,244,.7)!important;color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;display:grid;place-items:center}
+html.clair.prestige #modal .qb:disabled{opacity:.35}
+html.clair.prestige #modal .qsum{border-top:1px solid rgba(200,155,82,.4)!important;padding-top:16px;margin-top:14px;align-items:center}
+html.clair.prestige #modal #qf{color:#B08A45!important;-webkit-text-fill-color:#B08A45!important;font-weight:600;letter-spacing:.04em}
+html.clair.prestige #modal #qt{color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;font:500 40px/1 var(--serif)!important}
+html.clair.prestige #modal #qg{color:#9C7432!important;-webkit-text-fill-color:#9C7432!important}
+html.clair.prestige #modal label{color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;font-weight:500}
+html.clair.prestige #modal input{color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;border-bottom:1px solid rgba(200,155,82,.65)!important;background:transparent!important}
+html.clair.prestige #modal input::placeholder{color:rgba(120,90,50,.55)!important;-webkit-text-fill-color:rgba(120,90,50,.55)!important}
+html.clair.prestige #modal .btn{background:#0D3028!important;color:#F8F5ED!important;-webkit-text-fill-color:#F8F5ED!important;border:1px solid #0D3028!important}
+html.clair.prestige #modal .btn.o{background:transparent!important;color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;border:1px solid rgba(13,48,40,.45)!important}
+html.clair.prestige #modal #gfb{color:#9C7432!important;-webkit-text-fill-color:#9C7432!important;border-color:rgba(200,155,82,.7)!important}
+html.clair.prestige #modal .btn:hover{background:#164438!important;color:#F8F5ED!important;-webkit-text-fill-color:#F8F5ED!important}
+html.clair.prestige #modal #gfb:hover{background:rgba(200,155,82,.14)!important;color:#7d5d25!important;-webkit-text-fill-color:#7d5d25!important}
+html.clair.prestige #modal .nme{background:#0D3028!important;color:#F8F5ED!important;-webkit-text-fill-color:#F8F5ED!important}
+html.clair.prestige #modal .nmh{color:rgba(60,45,25,.7)!important;-webkit-text-fill-color:rgba(60,45,25,.7)!important}
