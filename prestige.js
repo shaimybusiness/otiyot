@@ -322,13 +322,21 @@ function initPhoneBar(){const f=$('vfr'),v=$('vpub');if(!f||!v)return;const bar=
 
 /* ---------------- avancement : le parchemin vivant (passage doré + barre d'encre + pourcentage) ---------------- */
 function initSav(){const pr=$('prog'),f=document.querySelector('.savi');if(!pr||!f)return;const qd=new URLSearchParams(location.search).get('avance'),QD=(qd!==null&&qd!==''&&!isNaN(+qd))?Math.max(0,Math.min(100,+qd)):null;
-  const n=f.querySelector('.savn'),ink=f.querySelector('.savb .ink'),bar=pr.querySelector('.savr'),pc=$('pc');let shown=false,last=-1;
+  const n=f.querySelector('.savn'),ink=f.querySelector('.savb .ink'),bar=pr.querySelector('.savr'),pc=$('pc');let shown=false,last=-1,cur='';
   const fmt=v=>{try{return v.toLocaleString(LOC[lang],{minimumFractionDigits:v<10?1:0,maximumFractionDigits:v<10?(v<1?2:1):0})}catch(_){return v.toFixed(1)}};
-  const upd=()=>{const v=QD!==null?QD:cl(parseFloat(pr.style.getPropertyValue('--p'))||0,0,100);if(v===last&&shown)return;last=v;
-    n.textContent=fmt(v);f.style.setProperty('--r',(v>0?2.9+v/100*83.4:0).toFixed(2)+'%');if(bar){bar.setAttribute('aria-valuenow',v.toFixed(2));bar.setAttribute('aria-valuetext',fmt(v)+' %')}
-    if(shown)ink.style.setProperty('--w',Math.max(5,v)+'%')};
+  /* compteur à rouleaux : chaque chiffre tourne comme un compteur avant de s'arrêter */
+  const build=s=>{n.innerHTML=[...s].map((ch,i)=>/\d/.test(ch)?'<span class="svr" style="--i:'+i+'"><span class="svs">'+'0123456789012345678901234567890123456789'.split('').map(x=>'<b>'+x+'</b>').join('')+'</span></span>':'<span class="svc">'+ch+'</span>').join('');cur=s};
+  const roll=(s,turns)=>{if(s!==cur||!n.querySelector('.svr'))build(s);const ds=[...s].filter(c=>/\d/.test(c));n.querySelectorAll('.svs').forEach((r,k)=>{const d=+ds[k];r.style.transition='none';r.style.transform='translateY(0)';void r.offsetWidth;r.style.transition='';r.style.transform='translateY(-'+(((turns-k%2)*10+d)*1.14).toFixed(2)+'em)'})};
+  const upd=()=>{const v=QD!==null?QD:cl(parseFloat(pr.style.getPropertyValue('--p'))||0,0,100);if(v===last&&shown)return;last=v;const s=fmt(v);
+    if(bar){bar.setAttribute('aria-valuenow',v.toFixed(2));bar.setAttribute('aria-valuetext',s+' %')}
+    if(!shown){build(s);return}
+    roll(s,3);f.style.setProperty('--r',(v>0?3.3+v/100*82.3:0).toFixed(2)+'%');ink.style.setProperty('--w',Math.max(3.5,v)+'%')};
   new MutationObserver(upd).observe(pr,{attributes:true,attributeFilter:['style']});if(pc)new MutationObserver(upd).observe(pc,{childList:true,characterData:true,subtree:true});
-  new IntersectionObserver(es=>{es.forEach(e=>{f.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!shown){shown=true;last=-1;upd()}})},{threshold:.25}).observe(f);
+  let tick=null;
+  new IntersectionObserver(es=>{es.forEach(e=>{f.classList.toggle('on',e.isIntersecting);
+    if(e.isIntersecting){if(!shown){shown=true;last=-1;setTimeout(upd,250)}
+      if(!tick&&!RM)tick=setInterval(()=>{if(cur)roll(cur,1)},7000)}
+    else if(tick){clearInterval(tick);tick=null}})},{threshold:.3}).observe(f);
   upd()}
 
 /* ---------------- « En leur honneur » : les lettres s'éparpillent sous la souris / le doigt ---------------- */
