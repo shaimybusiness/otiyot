@@ -1007,3 +1007,14 @@ html.clair.prestige #modal .btn.o:not(#gfb):hover,html.clair.prestige #modal .bt
 html.clair.prestige #modal #gfb:hover,html.clair.prestige #modal #gfb:active,html.clair.prestige #modal #gfb:focus-visible{background-color:rgba(10,10,10,.07)!important;border-color:transparent!important}
 /* le bloc « Votre nom » juste sous le champ : un peu d'air avant les boutons */
 html.clair.prestige #modal .nmz.on{margin-bottom:18px}
+
+/* =====================================================================
+   PASSE 37 — parchemin vivant : encre noire lettre par lettre (canvas) + passage doré lettre par lettre
+   ===================================================================== */
+html.prestige .savi .savk,html.prestige .savi .savg{display:none!important}
+html.prestige .savi .savc{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:851/1203;pointer-events:none}
+/* noir épais et brillant, comme fraîchement peint */
+html.prestige .savi .savci{filter:drop-shadow(0 -.5px 0 rgba(255,236,200,.38)) drop-shadow(0 .8px .4px rgba(0,0,0,.55))}
+/* l'or translucide qui passe sur les lettres */
+html.prestige .savi .savcg{filter:drop-shadow(0 0 .6px rgba(120,78,22,.95)) drop-shadow(0 0 3px rgba(255,214,120,1)) drop-shadow(0 0 10px rgba(255,176,64,.85))}
+@media (prefers-reduced-motion:reduce){html.prestige .savi .savcg{display:none}}
