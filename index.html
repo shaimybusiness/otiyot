@@ -1087,7 +1087,7 @@ header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 </div></div>
 <div class="sav">
 <div class="savt"><span class="eb g" data-i="pr_eb">Avancement du Sefer Torah</span><h3 data-i="pr_h">Le Sefer Torah se remplit, lettre après lettre.</h3></div>
-<figure class="savi" aria-hidden="true"><img src="img/sefer-avance.webp?v=2" alt="" width="852" height="1187" loading="lazy" decoding="async"><span class="savg"><i></i></span><span class="savb"><i class="ink"><b></b></i></span><span class="savp"><bdi class="savn">0</bdi><small>%</small></span></figure>
+<figure class="savi" aria-hidden="true"><img src="img/sefer-avance.webp?v=3" alt="" width="852" height="1187" loading="lazy" decoding="async"><span class="savk"><i></i></span><span class="savg"><i></i></span><span class="savb"><i class="ink"><b></b></i></span><span class="savp"><bdi class="savn">0</bdi><small>%</small></span></figure>
 <div class="savx"><p data-i="pr_p2">Ce parchemin montre la part de notre Sefer Torah déjà écrite grâce à vous. Chaque don ajoute des lettres, jusqu’à la toute dernière.</p><div class="savr" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="sabh"></div></div>
 </div><span id="s1" hidden></span><span id="s3" hidden></span></section>
 
@@ -3333,7 +3333,7 @@ html.prestige .savi{position:relative;margin:0;width:min(92vw,540px,calc(70vh * 
 html.prestige .savi img{display:block;width:100%;height:auto}
 /* le passage doré sur toutes les lettres à l'encre */
 html.prestige .savg{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px rgba(255,214,120,.95)) drop-shadow(0 0 6px rgba(226,170,70,.55))}
-html.prestige .savg i{position:absolute;inset:0;-webkit-mask:url(img/sefer-encre.webp?v=2) 0 0/100% 100% no-repeat;mask:url(img/sefer-encre.webp?v=2) 0 0/100% 100% no-repeat;
+html.prestige .savg i{position:absolute;inset:0;-webkit-mask:url(img/sefer-encre.webp?v=3) 0 0/100% 100% no-repeat;mask:url(img/sefer-encre.webp?v=3) 0 0/100% 100% no-repeat;
   background:linear-gradient(180deg,transparent 0,transparent 40%,rgba(200,155,82,.0) 41%,rgba(200,155,82,.55) 44.5%,#E9C46E 47%,#FFF3C8 48.2%,#E2B85E 49.4%,rgba(200,155,82,.5) 51%,rgba(200,155,82,0) 53.5%,transparent 100%);
   background-size:100% 300%;background-position:0 80%;animation:zsav 3.8s cubic-bezier(.45,.05,.4,1) infinite}
 html.prestige .savi.on .savg i{animation-play-state:running}
@@ -3368,6 +3368,14 @@ html.prestige .savb:before{content:"";position:absolute;left:-.6%;width:22%;top:
 html.prestige .savb .ink{top:-8%;bottom:-8%}
 
 /* les animations du parchemin tournent tout le temps (sans attendre le script) */
+
+/* l'encre noire se remplit avec le pourcentage (tout est gris à 0 %) */
+html.prestige .savk{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 12.5% 0 17%);filter:drop-shadow(.4px .6px 0 rgba(0,0,0,.35))}
+html.prestige .savk i{position:absolute;inset:0;background:linear-gradient(180deg,#24160b,#140b05);
+  -webkit-mask-image:url(img/sefer-encre.webp?v=3),linear-gradient(180deg,#000 0,#000 calc(var(--r,0%) - 1.4%),transparent var(--r,0%));
+  mask-image:url(img/sefer-encre.webp?v=3),linear-gradient(180deg,#000 0,#000 calc(var(--r,0%) - 1.4%),transparent var(--r,0%));
+  -webkit-mask-size:100% 100%,100% 100%;mask-size:100% 100%,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-composite:source-in;mask-composite:intersect;transition:--r 2s}
 </style>
 <script id="prestige-js">
 /* =====================================================================
@@ -3693,11 +3701,11 @@ function initPhoneBar(){const f=$('vfr'),v=$('vpub');if(!f||!v)return;const bar=
 
 
 /* ---------------- avancement : le parchemin vivant (passage doré + barre d'encre + pourcentage) ---------------- */
-function initSav(){const pr=$('prog'),f=document.querySelector('.savi');if(!pr||!f)return;
+function initSav(){const pr=$('prog'),f=document.querySelector('.savi');if(!pr||!f)return;const qd=new URLSearchParams(location.search).get('avance'),QD=(qd!==null&&qd!==''&&!isNaN(+qd))?Math.max(0,Math.min(100,+qd)):null;
   const n=f.querySelector('.savn'),ink=f.querySelector('.savb .ink'),bar=pr.querySelector('.savr'),pc=$('pc');let shown=false,last=-1;
   const fmt=v=>{try{return v.toLocaleString(LOC[lang],{minimumFractionDigits:v<10?1:0,maximumFractionDigits:v<10?(v<1?2:1):0})}catch(_){return v.toFixed(1)}};
-  const upd=()=>{const v=cl(parseFloat(pr.style.getPropertyValue('--p'))||0,0,100);if(v===last&&shown)return;last=v;
-    n.textContent=fmt(v);if(bar){bar.setAttribute('aria-valuenow',v.toFixed(2));bar.setAttribute('aria-valuetext',fmt(v)+' %')}
+  const upd=()=>{const v=QD!==null?QD:cl(parseFloat(pr.style.getPropertyValue('--p'))||0,0,100);if(v===last&&shown)return;last=v;
+    n.textContent=fmt(v);f.style.setProperty('--r',(v>0?2.9+v/100*83.4:0).toFixed(2)+'%');if(bar){bar.setAttribute('aria-valuenow',v.toFixed(2));bar.setAttribute('aria-valuetext',fmt(v)+' %')}
     if(shown)ink.style.setProperty('--w',Math.max(5,v)+'%')};
   new MutationObserver(upd).observe(pr,{attributes:true,attributeFilter:['style']});if(pc)new MutationObserver(upd).observe(pc,{childList:true,characterData:true,subtree:true});
   new IntersectionObserver(es=>{es.forEach(e=>{f.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!shown){shown=true;last=-1;upd()}})},{threshold:.25}).observe(f);

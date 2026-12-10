@@ -321,11 +321,11 @@ function initPhoneBar(){const f=$('vfr'),v=$('vpub');if(!f||!v)return;const bar=
 
 
 /* ---------------- avancement : le parchemin vivant (passage doré + barre d'encre + pourcentage) ---------------- */
-function initSav(){const pr=$('prog'),f=document.querySelector('.savi');if(!pr||!f)return;
+function initSav(){const pr=$('prog'),f=document.querySelector('.savi');if(!pr||!f)return;const qd=new URLSearchParams(location.search).get('avance'),QD=(qd!==null&&qd!==''&&!isNaN(+qd))?Math.max(0,Math.min(100,+qd)):null;
   const n=f.querySelector('.savn'),ink=f.querySelector('.savb .ink'),bar=pr.querySelector('.savr'),pc=$('pc');let shown=false,last=-1;
   const fmt=v=>{try{return v.toLocaleString(LOC[lang],{minimumFractionDigits:v<10?1:0,maximumFractionDigits:v<10?(v<1?2:1):0})}catch(_){return v.toFixed(1)}};
-  const upd=()=>{const v=cl(parseFloat(pr.style.getPropertyValue('--p'))||0,0,100);if(v===last&&shown)return;last=v;
-    n.textContent=fmt(v);if(bar){bar.setAttribute('aria-valuenow',v.toFixed(2));bar.setAttribute('aria-valuetext',fmt(v)+' %')}
+  const upd=()=>{const v=QD!==null?QD:cl(parseFloat(pr.style.getPropertyValue('--p'))||0,0,100);if(v===last&&shown)return;last=v;
+    n.textContent=fmt(v);f.style.setProperty('--r',(v>0?2.9+v/100*83.4:0).toFixed(2)+'%');if(bar){bar.setAttribute('aria-valuenow',v.toFixed(2));bar.setAttribute('aria-valuetext',fmt(v)+' %')}
     if(shown)ink.style.setProperty('--w',Math.max(5,v)+'%')};
   new MutationObserver(upd).observe(pr,{attributes:true,attributeFilter:['style']});if(pc)new MutationObserver(upd).observe(pc,{childList:true,characterData:true,subtree:true});
   new IntersectionObserver(es=>{es.forEach(e=>{f.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&!shown){shown=true;last=-1;upd()}})},{threshold:.25}).observe(f);

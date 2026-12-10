@@ -636,7 +636,7 @@ html.prestige .savi{position:relative;margin:0;width:min(92vw,540px,calc(70vh * 
 html.prestige .savi img{display:block;width:100%;height:auto}
 /* le passage doré sur toutes les lettres à l'encre */
 html.prestige .savg{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 2px rgba(255,214,120,.95)) drop-shadow(0 0 6px rgba(226,170,70,.55))}
-html.prestige .savg i{position:absolute;inset:0;-webkit-mask:url(img/sefer-encre.webp?v=2) 0 0/100% 100% no-repeat;mask:url(img/sefer-encre.webp?v=2) 0 0/100% 100% no-repeat;
+html.prestige .savg i{position:absolute;inset:0;-webkit-mask:url(img/sefer-encre.webp?v=3) 0 0/100% 100% no-repeat;mask:url(img/sefer-encre.webp?v=3) 0 0/100% 100% no-repeat;
   background:linear-gradient(180deg,transparent 0,transparent 40%,rgba(200,155,82,.0) 41%,rgba(200,155,82,.55) 44.5%,#E9C46E 47%,#FFF3C8 48.2%,#E2B85E 49.4%,rgba(200,155,82,.5) 51%,rgba(200,155,82,0) 53.5%,transparent 100%);
   background-size:100% 300%;background-position:0 80%;animation:zsav 3.8s cubic-bezier(.45,.05,.4,1) infinite}
 html.prestige .savi.on .savg i{animation-play-state:running}
@@ -671,3 +671,11 @@ html.prestige .savb:before{content:"";position:absolute;left:-.6%;width:22%;top:
 html.prestige .savb .ink{top:-8%;bottom:-8%}
 
 /* les animations du parchemin tournent tout le temps (sans attendre le script) */
+
+/* l'encre noire se remplit avec le pourcentage (tout est gris à 0 %) */
+html.prestige .savk{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 12.5% 0 17%);filter:drop-shadow(.4px .6px 0 rgba(0,0,0,.35))}
+html.prestige .savk i{position:absolute;inset:0;background:linear-gradient(180deg,#24160b,#140b05);
+  -webkit-mask-image:url(img/sefer-encre.webp?v=3),linear-gradient(180deg,#000 0,#000 calc(var(--r,0%) - 1.4%),transparent var(--r,0%));
+  mask-image:url(img/sefer-encre.webp?v=3),linear-gradient(180deg,#000 0,#000 calc(var(--r,0%) - 1.4%),transparent var(--r,0%));
+  -webkit-mask-size:100% 100%,100% 100%;mask-size:100% 100%,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-composite:source-in;mask-composite:intersect;transition:--r 2s}
