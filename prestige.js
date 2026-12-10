@@ -184,7 +184,7 @@ function chLoop(now,once){if(!CH.on&&!once)return;const dt=CH.last?Math.min(.05,
     if(Math.abs(a)>98){if(c.vis!==0){c.el.style.visibility='hidden';c.vis=0}continue}
     if(c.vis!==1){c.el.style.visibility='visible';c.vis=1}
     const d=Math.hypot(a*.9,ph),o=d<9?.12:(d<22?.12+.88*(d-9)/13:1);
-    c.el.style.opacity=o.toFixed(3);const bl=ph>0?cl((ph-22)/12,0,1.6):cl((-ph-22)/36,0,.8);if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
+    c.el.style.opacity=o.toFixed(3);const bl=ph>0?cl((ph-22)/12,0,1.6):cl((-ph-14)/26,0,1.5);if(c.bl!==bl){c.el.style.filter=bl>0.05?'blur('+bl.toFixed(1)+'px)':'';c.bl=bl}
     c.el.style.transform='rotateY('+a.toFixed(2)+'deg) rotateX('+(-ph).toFixed(2)+'deg) translateZ('+(-R).toFixed(0)+'px)';
     c.el.style.pointerEvents=o<.5?'none':'auto'}
   if(!once)requestAnimationFrame(chLoop)}
