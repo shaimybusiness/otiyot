@@ -3439,6 +3439,11 @@ html.clair.prestige.zones section.quote{display:flex!important;flex-direction:co
 html.clair.prestige.zones section.quote>*{grid-column:auto!important;max-width:min(1000px,92vw);margin-inline:auto!important}
 html.clair.prestige.zones #qq{background:none!important}
 html.clair.prestige.zones #qq .w{background:linear-gradient(180deg,#F7E9BE 8%,#E6C97E 34%,#C9A253 62%,#A27A36 84%,#D8B86A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+/* PASSE 21 — Nos Chayalim : moins de vert au-dessus des photos (le haut reprend le blanc du Projet) */
+html.clair.prestige.zones #chayalim.chx{background:linear-gradient(180deg,var(--z-blanc2) 0,var(--z-blanc2) var(--gtop,0px),#0D3028 var(--gtop,0px),#0D3028 100%)!important}
+html.clair.prestige.zones #chayalim.chx{--gtop:0px}
+@media (max-width:1100px){html.clair.prestige.zones #chayalim.chx{--gtop:18px}}
+@media (max-width:600px){html.clair.prestige.zones #chayalim.chx{--gtop:30px}}
 </style>
 <script id="prestige-js">
 /* =====================================================================
@@ -3761,6 +3766,7 @@ function initPhoneBar(){const f=$('vfr'),v=$('vpub');if(!f||!v)return;const bar=
       const a2=v.animate(KR,{duration:D,easing:'cubic-bezier(.25,.7,.35,1)',fill:'forwards'});
       a2.onfinish=()=>{a1.cancel();a2.cancel();v.style.transformOrigin='';f.classList.remove('trash');B.del.classList.remove('spit');busy=false;if(was){const q=v.play();if(q&&q.catch)q.catch(()=>{})}}},3000)}});
 }
+
 
 
 /* ---------------- avancement : le parchemin vivant (passage doré + barre d'encre + pourcentage) ---------------- */
