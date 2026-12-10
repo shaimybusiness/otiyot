@@ -799,3 +799,19 @@ html.clair.prestige #modal .btn:hover{background:#164438!important;color:#F8F5ED
 html.clair.prestige #modal #gfb:hover{background:rgba(200,155,82,.14)!important;color:#7d5d25!important;-webkit-text-fill-color:#7d5d25!important}
 html.clair.prestige #modal .nme{background:#0D3028!important;color:#F8F5ED!important;-webkit-text-fill-color:#F8F5ED!important}
 html.clair.prestige #modal .nmh{color:rgba(60,45,25,.7)!important;-webkit-text-fill-color:rgba(60,45,25,.7)!important}
+/* PASSE 24 — fenêtre d'achat plus fluide : blanc-gris translucide, presque plus de contours */
+html.clair.prestige #modal.modal{background:rgba(237,237,235,.86)!important;-webkit-backdrop-filter:blur(26px) saturate(1.15);backdrop-filter:blur(26px) saturate(1.15);
+  border:0!important;border-radius:26px!important;box-shadow:0 30px 80px rgba(10,30,24,.28),inset 0 1px 0 rgba(255,255,255,.7)!important}
+html.clair.prestige #modal.modal:before{display:none!important}
+html.clair.prestige #modal .qb{border:0!important;background:rgba(13,48,40,.07)!important}
+html.clair.prestige #modal .qsum{border-top:1px solid rgba(13,48,40,.08)!important}
+html.clair.prestige #modal input{border-bottom:1px solid rgba(13,48,40,.16)!important}
+html.clair.prestige #modal input:focus{border-bottom-color:rgba(200,155,82,.8)!important;outline:none}
+html.clair.prestige #modal input::placeholder{color:rgba(13,48,40,.38)!important;-webkit-text-fill-color:rgba(13,48,40,.38)!important}
+html.clair.prestige #modal .btn{border:0!important;border-radius:999px!important}
+html.clair.prestige #modal .btn.o{background:rgba(13,48,40,.07)!important;border:0!important}
+html.clair.prestige #modal .btn.o:hover{background:rgba(13,48,40,.13)!important;color:#0D3028!important;-webkit-text-fill-color:#0D3028!important}
+html.clair.prestige #modal #gfb{background:rgba(200,155,82,.12)!important;border:0!important}
+html.clair.prestige #modal #gfb:hover{background:rgba(200,155,82,.2)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html.clair.prestige #modal.modal{background:#EDEDEB!important}}
+html.clair.prestige #modal.modal,html.clair.prestige #modal.modal:focus,html.clair.prestige #modal.modal:focus-visible{outline:0!important}
