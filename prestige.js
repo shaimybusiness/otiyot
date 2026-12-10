@@ -383,10 +383,10 @@ function initSavInk(){const f=document.querySelector('.savi');if(!f)return;const
     const n=Math.max(2,Math.ceil((target-painted)/38));const b=Math.min(target,painted+n);paint(painted,b);painted=b;anim=requestAnimationFrame(step)};
   window.savInk=v=>{target=Math.round(Math.max(0,Math.min(100,v))/100*N);if(!ready)return;if(RMv){ink.getContext('2d').clearRect(0,0,ink.width,ink.height);painted=0;paint(0,target);painted=target;return}if(!anim)anim=requestAnimationFrame(step)};
   /* le passage doré : un trait d'or translucide qui lit toutes les lettres, puis recommence */
-  const TRAIL=34,DUR=3800;let t0=0,head=-1;
+  const TRAIL=44,DUR=4000;let t0=0,head=-1;
   const frame=now=>{sweep=null;if(!vis||!ready)return;const g=gold.getContext('2d');g.clearRect(0,0,gold.width,gold.height);
     if(!t0)t0=now;const e=now-t0;const pos=e/DUR*(N+TRAIL);
-    if(pos<N+TRAIL){const hd=Math.floor(pos);for(let q=0;q<TRAIL;q++){const i=hd-q;if(i<0||i>=N)continue;const a=(1-q/TRAIL);g.globalAlpha=Math.min(1,a*1.25);const[bx,by,bw,bh]=box(i);g.drawImage(gm,bx,by,bw,bh,bx,by,bw,bh)}g.globalAlpha=1}
+    if(pos<N+TRAIL){const hd=Math.floor(pos);const hi=Math.min(N-1,Math.max(0,hd));{const[hx,hy,hw,hh]=box(hi);const cx=hx+hw/2,cy=hy+hh/2,R=34*k;const rg=g.createRadialGradient(cx,cy,0,cx,cy,R);rg.addColorStop(0,'rgba(255,226,150,.55)');rg.addColorStop(.45,'rgba(255,200,110,.22)');rg.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=rg;g.globalAlpha=hd<N?1:Math.max(0,1-(hd-N)/TRAIL);g.fillRect(cx-R,cy-R,R*2,R*2);g.globalAlpha=1}for(let q=0;q<TRAIL;q++){const i=hd-q;if(i<0||i>=N)continue;const a=(1-q/TRAIL);g.globalAlpha=Math.min(1,a*1.25);const[bx,by,bw,bh]=box(i);g.drawImage(gm,bx,by,bw,bh,bx,by,bw,bh)}g.globalAlpha=1}
     else if(e>DUR+1200+Math.random()*1200){t0=now}
     sweep=requestAnimationFrame(frame)};
   const go=()=>{if(!RMv&&vis&&!sweep)sweep=requestAnimationFrame(frame)};
