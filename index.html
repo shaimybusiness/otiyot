@@ -3558,6 +3558,22 @@ html[lang=he].prestige .stick #nv .th,html[dir=rtl].prestige .stick #nv .th{font
   html.prestige .stick #nv.nv{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}}
 html.zones[dir=rtl] .stick .cap.c4,html[dir=rtl] .stick .cap.c4{left:0!important;right:0!important;inset-inline:0!important;width:100%!important;max-width:none!important;text-align:center!important;margin:0!important;transform:none!important}
 html.zones[dir=rtl] .stick .cap.c4 h2,html[dir=rtl] .stick .cap.c4 h2{text-align:center!important;margin-inline:auto!important}
+
+/* PASSE 27 */
+/* étapes (ordinateur) : deux traits bien au milieu entre les lettres, rien sur les côtés */
+@media (min-width:821px){
+  html.prestige #etapes .cols .col:last-child:after{display:none!important}
+  html.prestige #etapes .cols .col:not(:last-child):after{left:calc(50% + 46px + 26px)!important;right:auto!important;width:calc(100% + 40px - 92px - 52px)!important;
+    background:linear-gradient(90deg,rgba(221,190,116,0),#DDBE74 22%,#C9A253 50%,#DDBE74 78%,rgba(221,190,116,0))!important;transform-origin:center!important}
+  html.prestige[dir=rtl] #etapes .cols .col:not(:last-child):after{left:auto!important;right:calc(50% + 46px + 26px)!important}
+}
+/* fin (téléphone) : l'image du velours remonte un peu, l'Aleph est bien dedans */
+@media (max-width:700px){html.zones .fzone section.fin:before,html.clair.zones section.fin:before{background-position:50% calc(50% - 40px)!important}}
+/* hébreu, accueil (ordinateur) : les textes vont dans la zone vide à gauche, comme en français */
+@media (min-width:901px){
+  html[dir=rtl].prestige .stick .cap.c0,html[dir=rtl].prestige .stick .cap.c1,html[dir=rtl].prestige .stick .cap.c2{left:auto!important;right:16vw!important;max-width:min(560px,38vw)!important;text-align:right!important}
+}
+html.prestige #etapes .cols .col,html.prestige #etapes .cols{overflow:visible!important;contain:none!important}
 </style>
 <script id="prestige-js">
 /* =====================================================================
