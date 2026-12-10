@@ -918,3 +918,15 @@ html.clair.prestige #modal .qrow{margin-top:30px!important}
 /* écran de chargement : le même blanc-gris que le site */
 html.clair #ld{background:#EDEDEB!important}
 html.clair #ld .ld-t,html.clair #ld .ld-t span{color:rgba(30,30,28,.55)!important}
+
+/* PASSE 31 — grand écran : photos de Nos Chayalim jamais coupées en haut, dernière vague visible en bas */
+@media (min-width:1101px){
+  html.clair.prestige.zones #chayalim.chx{padding-top:96px!important;position:relative;z-index:4!important}
+  html.clair.prestige.zones #chayalim .chs{clip-path:inset(-96px -50vw -100vh -50vw)!important}
+  html.clair.prestige.zones section.quote{margin-top:0!important;background:#0D3028!important;z-index:3;padding-top:clamp(150px,20vh,220px)!important}
+}
+/* « Votre nom dans le Sefer Torah » : étiquette discrète, transparente et dépolie, coins carrés */
+html.clair.prestige #modal .nme,html.clair.prestige #modal .eb.nme{background:rgba(13,48,40,.07)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;border:0!important;border-radius:4px!important;box-shadow:none!important}
+html.clair.prestige #modal .nmz,html.clair.prestige #modal .nmw{border-color:rgba(13,48,40,.1)!important}
+html.clair.prestige #modal .nme{display:inline-block!important;width:auto!important;padding:6px 12px!important;margin-inline:auto!important;font-size:11px!important;letter-spacing:.16em!important}html.clair.prestige #modal .nmw{text-align:center}

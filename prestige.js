@@ -156,7 +156,7 @@ function initSab(){SB.c=$('sabc');if(SB.c)SB.c.hidden=false;if(!SB.c)return;SB.x
 /* ---------------- Nos Chayalim : galerie flottante (on est au centre d'une sphère de photos) ---------------- */
 const CH={cards:[],yaw:0,pitch:0,vy:0,vp:0,drag:null,moved:0,on:false,last:0};
 function buildCh(){const w=$('chc');if(!w)return;const mob=innerWidth<760;
-  const rows=mob?[-60,-45,-30,-15,0,15,30,45]:[-54,-36,-18,0,18,36],step=mob?26:17,cols=Math.round(360/step);let h='',k=0;
+  const rows=mob?[-60,-45,-30,-15,0,15,30,45]:[-42,-24,-6,12,30],step=mob?26:17,cols=Math.round(360/step);let h='',k=0;
   rows.forEach((ph,r)=>{for(let c=0;c<cols;c++){const n=((c*3+r*7+(c*r)%5)%10)+1,nn=String(n).padStart(2,'0');
     const th=c*step+(r%2?step/2:0);
     h+='<button class="chk" type="button" data-n="'+(n-1)+'" data-th="'+th+'" data-ph="'+ph+'" aria-label="Photo '+n+'/10" tabindex="'+(k<10?0:-1)+'"><img src="img/g'+nn+'-s.webp" alt="" loading="lazy" decoding="async" draggable="false"></button>';k++}});

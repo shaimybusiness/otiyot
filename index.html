@@ -3611,6 +3611,18 @@ html.clair.prestige #modal .qrow{margin-top:30px!important}
 /* écran de chargement : le même blanc-gris que le site */
 html.clair #ld{background:#EDEDEB!important}
 html.clair #ld .ld-t,html.clair #ld .ld-t span{color:rgba(30,30,28,.55)!important}
+
+/* PASSE 31 — grand écran : photos de Nos Chayalim jamais coupées en haut, dernière vague visible en bas */
+@media (min-width:1101px){
+  html.clair.prestige.zones #chayalim.chx{padding-top:96px!important;position:relative;z-index:4!important}
+  html.clair.prestige.zones #chayalim .chs{clip-path:inset(-96px -50vw -100vh -50vw)!important}
+  html.clair.prestige.zones section.quote{margin-top:0!important;background:#0D3028!important;z-index:3;padding-top:clamp(150px,20vh,220px)!important}
+}
+/* « Votre nom dans le Sefer Torah » : étiquette discrète, transparente et dépolie, coins carrés */
+html.clair.prestige #modal .nme,html.clair.prestige #modal .eb.nme{background:rgba(13,48,40,.07)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;border:0!important;border-radius:4px!important;box-shadow:none!important}
+html.clair.prestige #modal .nmz,html.clair.prestige #modal .nmw{border-color:rgba(13,48,40,.1)!important}
+html.clair.prestige #modal .nme{display:inline-block!important;width:auto!important;padding:6px 12px!important;margin-inline:auto!important;font-size:11px!important;letter-spacing:.16em!important}html.clair.prestige #modal .nmw{text-align:center}
 </style>
 <script id="prestige-js">
 /* =====================================================================
@@ -3771,7 +3783,7 @@ function initSab(){SB.c=$('sabc');if(SB.c)SB.c.hidden=false;if(!SB.c)return;SB.x
 /* ---------------- Nos Chayalim : galerie flottante (on est au centre d'une sphère de photos) ---------------- */
 const CH={cards:[],yaw:0,pitch:0,vy:0,vp:0,drag:null,moved:0,on:false,last:0};
 function buildCh(){const w=$('chc');if(!w)return;const mob=innerWidth<760;
-  const rows=mob?[-60,-45,-30,-15,0,15,30,45]:[-54,-36,-18,0,18,36],step=mob?26:17,cols=Math.round(360/step);let h='',k=0;
+  const rows=mob?[-60,-45,-30,-15,0,15,30,45]:[-42,-24,-6,12,30],step=mob?26:17,cols=Math.round(360/step);let h='',k=0;
   rows.forEach((ph,r)=>{for(let c=0;c<cols;c++){const n=((c*3+r*7+(c*r)%5)%10)+1,nn=String(n).padStart(2,'0');
     const th=c*step+(r%2?step/2:0);
     h+='<button class="chk" type="button" data-n="'+(n-1)+'" data-th="'+th+'" data-ph="'+ph+'" aria-label="Photo '+n+'/10" tabindex="'+(k<10?0:-1)+'"><img src="img/g'+nn+'-s.webp" alt="" loading="lazy" decoding="async" draggable="false"></button>';k++}});
