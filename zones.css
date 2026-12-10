@@ -881,3 +881,13 @@ html.zones[dir=rtl] .stick .cap.c4 h2,html[dir=rtl] .stick .cap.c4 h2{text-align
   html[dir=rtl].prestige .stick .cap.c0,html[dir=rtl].prestige .stick .cap.c1,html[dir=rtl].prestige .stick .cap.c2{left:auto!important;right:16vw!important;max-width:min(560px,38vw)!important;text-align:right!important}
 }
 html.prestige #etapes .cols .col,html.prestige #etapes .cols{overflow:visible!important;contain:none!important}
+
+/* PASSE 28 — étapes : chaque trait se dessine quand sa colonne arrive ; toucher une étape = petit décalage doux, sans saccade */
+html.prestige #etapes .cols .col:not(:last-child):after,html.prestige #etapes .cols .col:nth-child(3):after{transform:scaleX(var(--kc,0))!important}
+@media (max-width:820px){html.prestige #etapes .cols .col:after,html.prestige #etapes .cols .col:last-child:after,html.prestige #etapes .cols .col:nth-child(3):after{transform:scaleY(var(--kc,0))!important}}
+html.prestige #etapes .cols .col:after{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+html.clair.prestige main #etapes .cols .col,html.clair.prestige main #etapes .cols .col:hover,html.clair.prestige main #etapes .cols .col.vtc,html.clair.prestige main #etapes .cols .col:active{transform:none!important;transition:none!important;will-change:auto!important}
+html.clair.prestige main #etapes .cols .col:before{display:none!important}
+html.prestige #etapes .cols .col .no.nl{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s!important}
+@media (hover:hover){html.prestige #etapes .cols .col:hover .no.nl{transform:translateY(-6px)!important;box-shadow:0 24px 44px -16px rgba(0,0,0,.95),0 0 22px rgba(200,155,82,.22)!important}}
+html.prestige #etapes .cols .col:active .no.nl,html.prestige #etapes .cols .col.vtc .no.nl{transform:translateY(-4px)!important;box-shadow:0 22px 40px -16px rgba(0,0,0,.95),0 0 18px rgba(200,155,82,.2)!important}

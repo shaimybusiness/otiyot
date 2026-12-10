@@ -399,7 +399,7 @@ function upd(){ticking=false;const H=vh();
         let dn=0;for(let j=i+1;j<cs.length;j++){const b=cl((k-(.08+(j-1)*.34))/.26,0,1);dn+=b*b*(3-2*b)}
         el.style.setProperty('--in',e.toFixed(4));el.style.setProperty('--dn',dn.toFixed(4))})}}
   // frise des étapes
-  const e=$('etapes');if(e&&!e._sl){const c0=e.querySelector('.cols .col');if(c0){const hh=getComputedStyle(c0,'::after').height;if(hh&&hh!=='auto'){e.style.setProperty('--slh',hh);e._sl=1;addEventListener('resize',()=>{e._sl=0})}}}if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl((H*.85-r.top)/(H*.7),0,1);e.style.setProperty('--k',k.toFixed(3));e.style.setProperty('--k1',cl(k*4,0,1).toFixed(3));e.style.setProperty('--k2',cl(k*4-1,0,1).toFixed(3));e.style.setProperty('--k3',cl(k*4-2,0,1).toFixed(3))}}
+  const e=$('etapes');if(e&&!e._sl){const c0=e.querySelector('.cols .col');if(c0){const hh=getComputedStyle(c0,'::after').height;if(hh&&hh!=='auto'){e.style.setProperty('--slh',hh);e._sl=1;addEventListener('resize',()=>{e._sl=0})}}}if(e){const r=e.getBoundingClientRect();if(r.bottom>0&&r.top<H){const k=RM?1:cl((H*.85-r.top)/(H*.7),0,1);e.style.setProperty('--k',k.toFixed(3));e.style.setProperty('--k1',cl(k*4,0,1).toFixed(3));e.style.setProperty('--k2',cl(k*4-1,0,1).toFixed(3));e.style.setProperty('--k3',cl(k*4-2,0,1).toFixed(3));e.querySelectorAll('.cols .col').forEach(c=>{const t=c.getBoundingClientRect().top;c.style.setProperty('--kc',(RM?1:cl((H*.92-t)/(H*.32),0,1)).toFixed(3))})}}
 }
 function init(){
   document.documentElement.classList.add('prestige','zones');
