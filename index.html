@@ -3664,8 +3664,8 @@ html.clair.prestige.zones #chayalim .chs{clip-path:none!important}
 html.clair.prestige.zones section.quote{z-index:auto!important;margin-top:0!important;padding-top:clamp(40px,6vh,70px)!important}
 @media (max-width:600px){html.clair.prestige.zones #chayalim.chx{--chpb:14vh}}
 @media (min-width:601px) and (max-width:759px){html.clair.prestige.zones #chayalim.chx{--chpb:16vh}}
-@media (min-width:760px) and (max-width:1100px){html.clair.prestige.zones #chayalim.chx{--chpb:8vh}}
-@media (min-width:1101px){html.clair.prestige.zones #chayalim.chx{--chpb:30vh}}
+/* ordinateur / tablette : la sphère a un rayon R=max(.95W,1.25H) ; la dernière vague descend de 0,552R-H/2 sous la scène → on lui laisse exactement cette place + 50px */
+@media (min-width:760px){html.clair.prestige.zones #chayalim.chx{--chpb:calc(max(52.5vw,69vh) - 50vh + 50px)}}
 html.prestige .iph:after{display:none!important}
 </style>
 <script id="prestige-js">
