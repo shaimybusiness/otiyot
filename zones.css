@@ -891,3 +891,9 @@ html.clair.prestige main #etapes .cols .col:before{display:none!important}
 html.prestige #etapes .cols .col .no.nl{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s!important}
 @media (hover:hover){html.prestige #etapes .cols .col:hover .no.nl{transform:translateY(-6px)!important;box-shadow:0 24px 44px -16px rgba(0,0,0,.95),0 0 22px rgba(200,155,82,.22)!important}}
 html.prestige #etapes .cols .col:active .no.nl,html.prestige #etapes .cols .col.vtc .no.nl{transform:translateY(-4px)!important;box-shadow:0 22px 40px -16px rgba(0,0,0,.95),0 0 18px rgba(200,155,82,.2)!important}
+
+/* PASSE 29 — la dernière vague de photos de Nos Chayalim continue à droite et à gauche, légèrement floue, au-dessus du vert de « En leur honneur » */
+@media (max-width:600px){
+html.clair.prestige.zones #chayalim.chx{position:relative;z-index:4!important}
+html.clair.prestige.zones section.quote{margin-top:0!important;background:#0D3028!important;z-index:3}
+}
