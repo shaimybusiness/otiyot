@@ -4092,8 +4092,8 @@ function initSavInk(){const f=document.querySelector('.savi');if(!f)return;const
   const tint=(fill)=>{const c=document.createElement('canvas');c.width=ink.width;c.height=ink.height;const x=c.getContext('2d');x.drawImage(mask,0,0,c.width,c.height);x.globalCompositeOperation='source-in';x.fillStyle=fill(x,c);x.fillRect(0,0,c.width,c.height);return c};
   const box=i=>{const j=i*4;return[(SAVLT[j]-1)*k,(SAVLT[j+1]-1)*k,(SAVLT[j+2]+2)*k,(SAVLT[j+3]+2)*k]};
   const paint=(a,b)=>{const x=ink.getContext('2d');for(let i=a;i<b;i++){const[bx,by,bw,bh]=box(i);x.drawImage(bm,bx,by,bw,bh,bx,by,bw,bh);x.drawImage(bm,bx,by,bw,bh,bx+.45*k,by,bw,bh)}};
-  const size=()=>{const r=f.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);const w=Math.round(r.width*d),h=Math.round(r.width*IH/IW*d);
-    if(ink.width===w&&ready)return;ink.width=gold.width=w;ink.height=gold.height=h;k=w/IW;
+  const size=(force)=>{if(!mask.naturalWidth)return;const r=f.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);const w=Math.round(r.width*d),h=Math.round(r.width*IH/IW*d);
+    if(ink.width===w&&ready&&!force)return;ink.width=gold.width=w;ink.height=gold.height=h;k=w/IW;
     bm=tint((x,c)=>{const g=x.createLinearGradient(0,0,c.width,c.height);g.addColorStop(0,'#0A0A0A');g.addColorStop(.5,'#141210');g.addColorStop(1,'#0A0A0A');return g});
     gm=tint((x,c)=>{const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#F7E9BE');g.addColorStop(.5,'#E6C97E');g.addColorStop(1,'#F7E9BE');return g});ready=true;const p=painted;painted=0;paint(0,p);painted=p};
   /* l'encre avance vers la cible, lettre par lettre */
@@ -4117,8 +4117,8 @@ function initSavInk(){const f=document.querySelector('.savi');if(!f)return;const
   const go=()=>{if(!RMv&&vis&&!sweep)sweep=requestAnimationFrame(frame)};
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){size();go()}})).observe(f);
   addEventListener('resize',()=>{if(vis)size()},{passive:true});
-  const onload=()=>{size();if(target&&!anim)anim=requestAnimationFrame(step);go()};
-  if(mask.complete&&mask.naturalWidth)onload();else mask.addEventListener('load',onload)}
+  const onload=()=>{size(true);if(target&&!anim)anim=requestAnimationFrame(step);go()};
+  if(mask.complete&&mask.naturalWidth)onload();else{mask.addEventListener('load',onload);mask.addEventListener('error',()=>{setTimeout(()=>{mask.src='img/sefer-encre.webp?v=4&r='+Date.now()},1500)},{once:true})}}
 
 /* ---------------- « En leur honneur » : les lettres s'éparpillent sous la souris / le doigt ---------------- */
 const SC={q:null,L:[],run:false,lastMove:0,px:-1e4,py:-1e4,inside:false};
