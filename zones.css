@@ -703,3 +703,23 @@ html.prestige .savn .svs b{height:1.14em;line-height:1.14em}
 html.prestige .savn .svs b,html.prestige .savn .svc{font:inherit!important;font-weight:700!important;color:inherit!important}
 html.prestige .savp{font-variant-numeric:lining-nums}html.prestige .savn .svr{padding:0;margin:0 -.015em}
 html.clair.prestige.zones #prog .savt .eb{align-self:center!important;margin:0 auto!important}
+
+/* =====================================================================
+   PASSE 19 — nouvel ordre : Nos Chayalim → En leur honneur (texte seul) → Avancement → Participer
+   ===================================================================== */
+html.prestige .savp{font-size:7.4cqw!important;top:93.6%!important}
+/* « En leur honneur » : plus de parchemin ni d'image, juste le texte sur le vert */
+html.clair.prestige.zones section.quote{margin-top:0!important;-webkit-mask-image:none!important;mask-image:none!important;
+  background:linear-gradient(180deg,rgba(13,48,40,0) 0,#0D3028 clamp(90px,12vh,150px),#0D3028 100%)!important;
+  padding:clamp(120px,16vh,190px) 22px clamp(50px,7vh,90px)!important;min-height:0!important}
+html.clair.prestige.zones section.quote .qbg,html.clair.prestige.zones section.quote .qcap,html.clair.prestige.zones section.quote:before,html.clair.prestige.zones section.quote:after{display:none!important}
+html.clair.prestige.zones #chayalim.chx{padding-bottom:0!important}
+html.clair.prestige.zones section.quote q,html.clair.prestige.zones #qq{color:#F8F5ED!important;-webkit-text-fill-color:#F8F5ED!important;text-shadow:none!important}
+html.clair.prestige.zones section.quote p{color:rgba(248,245,237,.66)!important;-webkit-text-fill-color:rgba(248,245,237,.66)!important}
+html.clair.prestige.zones.zones #quote .eb{background:rgba(248,245,237,.12)!important;color:rgba(248,245,237,.85)!important;-webkit-text-fill-color:rgba(248,245,237,.85)!important}
+/* Avancement : vert simple, qui glisse doucement vers le noir de « Participer » tout en bas */
+html.clair.prestige.zones #prog.sab{background:linear-gradient(180deg,#0D3028 0,#0D3028 calc(100% - 160px),#0D0F0E 100%)!important;padding-top:clamp(30px,5vh,60px)!important}
+/* les photos ne débordent plus sur la partie blanche du projet ; en bas elles glissent sous « En leur honneur » */
+html.clair.prestige.zones #chayalim .chs{clip-path:inset(0 -50vw -100vh -50vw)}
+html.clair.prestige.zones section.quote{margin-top:clamp(-150px,-12vh,-90px)!important;position:relative;z-index:3}
+html.clair.prestige.zones #prog.sab{position:relative;z-index:3}
