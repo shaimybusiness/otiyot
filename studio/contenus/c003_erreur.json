@@ -1,0 +1,71 @@
+{
+ "id": "c003",
+ "format": "Trouve l'erreur",
+ "titre": "Ehad ou Aher : une seule lettre change tout",
+ "sources": [
+  "Talmud Berakhot 13b (prolonger le mot Ehad)",
+  "Lettres agrandies du Chema dans le Sefer Torah (Massora) : le ע de שמע et le ד de אחד"
+ ],
+ "mot1": [
+  "א",
+  "ח",
+  "ד"
+ ],
+ "mot2": [
+  "א",
+  "ח",
+  "ר"
+ ],
+ "index_lettre": 2,
+ "espacement": 275,
+ "temps": {
+  "minuteur": 3.6,
+  "revele": 8.8,
+  "cartes": 13.4,
+  "fin": 37.0
+ },
+ "fr": {
+  "etiquette": "Trouve l’erreur",
+  "accroche1": "Une seule lettre change.",
+  "accroche2": "Tu la vois ?",
+  "sens1": "Ehad = Un",
+  "sens2": "Aher = Autre",
+  "cartes": [
+   "Le dalet et le rech se ressemblent. Seul un petit coin les sépare.",
+   "Dans le Chema Israël, le Sefer Torah écrit le dalet de « Ehad » en grand.",
+   "Pour qu’on ne lise jamais « Hachem est autre » au lieu de « Hachem est Un »."
+  ],
+  "durees": [
+   4.4,
+   4.8,
+   5.0
+  ],
+  "morale": "Une seule lettre peut changer tout le sens.",
+  "morale2": "C’est pour ça que chaque lettre du Sefer Torah compte.",
+  "cta": "Tu l’avais trouvée ? Dis-le en commentaire.",
+  "description": "Deux mots hébreux, une seule lettre de différence… et un sens totalement opposé. Pourquoi le dalet du Chema Israël est écrit en grand dans le Sefer Torah.",
+  "hashtags": "#Hebreu #SeferTorah #ChemaIsrael #Torah #Otiyot"
+ },
+ "he": {
+  "etiquette": "מצא את ההבדל",
+  "accroche1": "רק אות אחת משתנה.",
+  "accroche2": "רואים אותה?",
+  "sens1": "אחד = יחיד",
+  "sens2": "אחר = שונה",
+  "cartes": [
+   "ד׳ ור׳ דומות מאוד. רק פינה קטנה מבדילה ביניהן.",
+   "בשמע ישראל, הד׳ של ״אחד״ נכתבת גדולה בספר התורה.",
+   "כדי שלעולם לא יקראו ״אחר״ במקום ״אחד״."
+  ],
+  "durees": [
+   4.4,
+   4.8,
+   5.0
+  ],
+  "morale": "אות אחת יכולה לשנות את כל המשמעות.",
+  "morale2": "לכן כל אות בספר התורה חשובה.",
+  "cta": "מצאתם? כתבו בתגובות.",
+  "description": "שתי מילים, הבדל של אות אחת… ומשמעות הפוכה לגמרי. למה הד׳ של שמע ישראל גדולה בספר התורה.",
+  "hashtags": "#עברית #ספר_תורה #שמע_ישראל #אותיות"
+ }
+}

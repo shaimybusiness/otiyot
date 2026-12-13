@@ -1,0 +1,70 @@
+{
+ "id": "c002",
+ "format": "La minute Halakha",
+ "titre": "Un Sefer Torah tombe : faut-il jeûner ?",
+ "sources": [
+  "Magen Avraham, Orah Haïm 44:5",
+  "Michna Beroura 40:3",
+  "Kitsour Choulhan Aroukh 28:12",
+  "Chida, Haïm Chaal 1:12"
+ ],
+ "temps": {
+  "minuteur": 5.4,
+  "revele": 10.4,
+  "fin": 41.0
+ },
+ "fr": {
+  "etiquette": "La minute Halakha",
+  "question1": "Tu as fait tomber un Sefer Torah.",
+  "question2": "Dois-tu vraiment jeûner ?",
+  "oui": "OUI",
+  "non": "NON",
+  "reponse": "Oui… selon la coutume.",
+  "cartes": [
+   "Ce n’est écrit ni dans le Talmud, ni dans le Choulhan Aroukh.",
+   "C’est une coutume, rapportée au 17e siècle par le Magen Avraham.",
+   "Celui qui l’a fait tomber jeûne un jour. Selon une coutume répandue, ceux qui l’ont vu tomber aussi.",
+   "S’il tombe sur une table ou un banc, on ne jeûne pas. Et un sofer vérifie le Sefer Torah.",
+   "Pour ceux à qui le jeûne est difficile, certains permettent de donner de la tsedaka à la place."
+  ],
+  "durees": [
+   4.0,
+   4.2,
+   5.0,
+   4.8,
+   4.6
+  ],
+  "morale": "Le respect d’un Sefer Torah se voit aussi dans nos gestes.",
+  "rav": "Pour ton cas précis, demande à ton rav.",
+  "cta": "Tu connaissais cette coutume ?",
+  "description": "Un Sefer Torah tombe par terre : faut-il vraiment jeûner ? La réponse, ses sources et ses nuances en 40 secondes. Sources : Magen Avraham 44:5, Michna Beroura 40:3. Pour ton cas précis, demande à ton rav.",
+  "hashtags": "#Halakha #SeferTorah #Torah #Otiyot #Judaisme"
+ },
+ "he": {
+  "etiquette": "דקה של הלכה",
+  "question1": "הפלת ספר תורה.",
+  "question2": "האם באמת צריך לצום?",
+  "oui": "כן",
+  "non": "לא",
+  "reponse": "כן… לפי המנהג.",
+  "cartes": [
+   "זה לא כתוב בתלמוד ולא בשולחן ערוך.",
+   "זה מנהג, שמביא המגן אברהם במאה ה־17.",
+   "מי שהפיל צם יום אחד. ונוהגים שגם מי שראה את הנפילה צם.",
+   "אם נפל על שולחן או ספסל — אין צום. וסופר בודק את ספר התורה.",
+   "למי שקשה לצום, יש מקילים לתת צדקה במקום."
+  ],
+  "durees": [
+   4.0,
+   4.2,
+   5.0,
+   4.8,
+   4.6
+  ],
+  "morale": "הכבוד לספר התורה ניכר גם במעשים שלנו.",
+  "rav": "למקרה שלך — שאל את הרב.",
+  "cta": "הכרתם את המנהג הזה?",
+  "description": "ספר תורה נפל: האם באמת צריך לצום? התשובה, המקורות והדקויות ב־40 שניות. מקורות: מגן אברהם מד, ה; משנה ברורה מ, ג. למקרה שלך — שאל את הרב.",
+  "hashtags": "#הלכה #ספר_תורה #תורה #אותיות"
+ }
+}
