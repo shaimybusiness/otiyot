@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>א</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="א">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#062a1c">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+:root{--g:#062a1c;--g2:#0b3d28;--or:#d9b25f;--or2:#f1d79a;--cr:#efe6d2}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--g);color:var(--cr);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 24px) 28px calc(env(safe-area-inset-bottom) + 28px);background:radial-gradient(120% 80% at 50% 30%,#0f4a31 0%,var(--g) 60%,#041d13 100%);text-align:center}
+.logo{font-family:"Times New Roman",serif;font-size:120px;line-height:1;background:linear-gradient(180deg,var(--or2),var(--or) 55%,#a9823f);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:26px;letter-spacing:.08em;color:var(--cr)}
+.he{font-size:14px;letter-spacing:.3em;color:var(--or);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;margin-top:34px;min-height:52px;padding:0 28px;border-radius:99px;background:var(--or);color:#062a1c;font-weight:700;font-size:17px;text-decoration:none;border:0}
+.btn:active{transform:scale(.97)}
+.etapes{margin-top:34px;max-width:340px;text-align:left;display:grid;gap:14px}
+.e{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.e b{flex:none;width:28px;height:28px;border-radius:99px;background:rgba(217,178,95,.16);color:var(--or2);display:grid;place-items:center;font-size:14px}
+.note{margin-top:22px;font-size:13px;color:rgba(239,230,210,.6);max-width:330px;line-height:1.45}
+.ouvre{margin-top:18px;font-size:14px;color:rgba(239,230,210,.7)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="logo" aria-hidden="true">א</div>
+<h1>Otiyot</h1>
+<div class="he">אותיות</div>
+
+<div id="app" hidden>
+  <p class="ouvre" id="msg">Ouverture du tableau de bord…</p>
+  <a class="btn" id="go" href="#">Ouvrir le tableau de bord</a>
+  <p class="note">La première fois, connecte-toi à Claude avec ton compte. Ensuite l'app s'ouvre directement.</p>
+</div>
+
+<div id="installer" hidden>
+  <div class="etapes">
+    <div class="e"><b>1</b><span>Ouvre ce lien dans <strong>Safari</strong>.</span></div>
+    <div class="e"><b>2</b><span>Touche le bouton <strong>Partager</strong> (le carré avec la flèche ↑).</span></div>
+    <div class="e"><b>3</b><span>Choisis <strong>« Sur l'écran d'accueil »</strong>, puis <strong>Ajouter</strong>.</span></div>
+    <div class="e"><b>4</b><span>L'icône <strong>א</strong> apparaît sur ton iPhone. Touche-la pour ouvrir ton tableau de bord.</span></div>
+  </div>
+  <a class="btn" id="go2" href="#">Ouvrir sans installer</a>
+</div>
+
+<script>
+(function(){
+  var D='https://claude.ai/artifact/9V5BJVdxxK9CgukQwnrjYz';
+  var app=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  document.getElementById('go').href=D;document.getElementById('go2').href=D;
+  if(app){
+    document.getElementById('app').hidden=false;
+    if(!sessionStorage.getItem('ouvert')){try{sessionStorage.setItem('ouvert','1')}catch(e){}setTimeout(function(){location.href=D},500)}
+    else document.getElementById('msg').hidden=true;
+  }else{
+    document.getElementById('installer').hidden=false;
+  }
+})();
+</script>
+</body>
+</html>
