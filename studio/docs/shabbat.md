@@ -9,14 +9,14 @@ Rendez-vous hebdomadaire : un carrousel (ou une image) élégant avec les horair
 - Ne jamais écrire un horaire de mémoire ni appliquer un décalage commun : chaque ville a son horaire Hebcal. Si une ville renvoie une erreur, ne pas l'afficher et le signaler.
 - Vérifications avant validation : le `lieu` renvoyé correspond bien à la ville ; le fuseau (`tzid`) est le bon ; Israël et diaspora ont chacun leur paracha ; fêtes, Roch Hodech, paracha double, changement d'heure.
 
-## Villes (réglables dans le tableau de bord : `data/otiyot/reglages/shabbat.villes`)
-Israël : Jérusalem, Tel-Aviv, Netanya, Ashdod, Ashkelon, Haïfa, Bnei Brak, Raanana. France : Paris, Marseille, Lyon, Nice, Strasbourg, Toulouse, Bordeaux. Royaume-Uni : Londres, Manchester. Pour ajouter une ville : l'ajouter dans `VILLES` de `api/shabbat.js` avec son identifiant GeoNames, puis vérifier le `lieu` renvoyé.
+## Villes (5 par pays, choisies par Shai le 14 déc. 2026)
+Israël : Jérusalem, Tel-Aviv, Netanya, Raanana, Herzliya. France : Paris, Lyon, Marseille, Nice, Strasbourg. Amérique : New York, Miami, Los Angeles, Montréal, Boca Raton. Pour changer une ville : modifier `VILLES` dans `api/shabbat.js` (identifiant GeoNames) et vérifier le `lieu` renvoyé.
 
 ## Déroulé
 Jeudi : lire `/api/shabbat`, vérifier, générer les visuels avec le modèle validé, ranger le tout dans `data/otiyot/shabbat/<date du samedi>` (statut « À valider ») avec les horaires exacts, la méthode et la source. Shai valide dans le Studio (case Shabbat) → statut « Validé » → programmé vendredi 08:00. Historique conservé (une fiche par semaine).
 
 ## Visuel (modèle à valider avec Shai — il envoie des photos de référence)
-Vert forêt, crème, or discret, blanc ; lisible en quelques secondes. Carrousel recommandé : 1 couverture (OTIYOT 613 · SHABBAT SHALOM · paracha · dates civile et hébraïque), 2 Israël, 3 France, 4 Royaume-Uni. CTA : « Enregistre les horaires de cette semaine. » / « Partage avec ta famille avant Shabbat. » / « Shabbat Shalom de la part d'OTIYOT 613. » Une fois le modèle validé, ne plus le changer sans raison.
+Vert forêt, crème, or discret, blanc ; lisible en quelques secondes. Carrousel recommandé : 1 couverture (OTIYOT 613 · SHABBAT SHALOM · paracha · dates civile et hébraïque), 2 Israël, 3 France, 4 Amérique. CTA : « Enregistre les horaires de cette semaine. » / « Partage avec ta famille avant Shabbat. » / « Shabbat Shalom de la part d'OTIYOT 613. » Une fois le modèle validé, ne plus le changer sans raison.
 
 ## Calendrier
-Le vendredi, Shabbat est prioritaire (08:00). Proposition par défaut, en attendant les règles que Shai définira : pas de publication programmée pendant Shabbat pour les audiences concernées : Israël (comptes HE) entre l'allumage et la sortie de Jérusalem ; France / Royaume-Uni (comptes FR) selon Paris / Londres. Paramètres distincts par pays ; ne jamais appliquer les horaires israéliens aux comptes français.
+Le vendredi, Shabbat est prioritaire (08:00). Proposition par défaut, en attendant les règles que Shai définira : pas de publication programmée pendant Shabbat pour les audiences concernées : Israël (comptes HE) entre l'allumage et la sortie de Jérusalem ; France / Amérique (comptes FR) selon Paris / Londres. Paramètres distincts par pays ; ne jamais appliquer les horaires israéliens aux comptes français.

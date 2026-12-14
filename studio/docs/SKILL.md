@@ -24,6 +24,10 @@ Ancien pipeline cinématique (master commun + couche par langue) : `scripts/mast
 `upload_asset` des MP4 + miniatures, puis `data/otiyot/studio/<id>` : `titre, categorie (format), format, date, duree, ordre, production, sources[], phase, cta_type` et pour `fr` / `he` : `video, mini, statut, textes[], description, hashtags, cta`.
 Statuts d'une version : En attente (à voir) → Approuvée (pour plus tard) / Programmée (`prog` {jour, heure, creneau Matin|Après-midi|Soir|Heure précise, reseaux[]}) → Publiée (`publie_le`) ; À refaire (régénération demandée) ; Refusée. Créneaux par défaut 10:00 / 15:30 / 20:30, réglables (`data/otiyot/reglages/studio.creneaux`).
 
+## Production quotidienne
+Tâche programmée « Otiyot – vidéos du matin » (chaque jour 05:35, heure d'Israël) : ménage, puis « À refaire », puis `par_jour` nouveaux concepts, puis les demandes ; 8 concepts maximum par matin. Réglages dans le dashboard (case Vidéos) : préparer chaque matin, combien par jour, langues, style des phrases, formats, phase, part éducative, horaires.
+Ménage : les vidéos « Publiée » (dès le lendemain) et « Refusée » perdent leurs fichiers (delete_asset) ; seuls les textes restent. MP4 sous 5 Mo. Rien n'est stocké sur le téléphone ou l'ordinateur de Shai.
+
 ## Règles absolues
 - Rien n'est publié sans validation explicite de Shai ; la publication automatique est désactivée. La publication sur les réseaux n'est pas branchée : Shai poste lui-même (« Postée » dans le Studio).
 - Aucune dépense (crédits ElevenLabs, Higgsfield, abonnement, API payante, pub sponsorisée) sans annoncer le coût et attendre son accord.
