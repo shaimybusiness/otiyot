@@ -254,3 +254,38 @@ def _appliquer(s,img,t):
 Camera.appliquer=_appliquer
 def _camera_derive(s,t0,t1,amp=0.012): s.derives=getattr(s,'derives',[])+[(t0,t1,amp)];return s
 Camera.derive=_camera_derive
+# ================= style « tableau vert » (préféré de Shai) : fond vert forêt propre, lumière douce, poussière d'or =================
+def fond_vert():
+    """Vert forêt profond, dégradé doux + grain très fin (comme un tableau de qualité), sans carreaux."""
+    yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+    haut=np.array(bgr((24,62,49)),np.float32);bas=np.array(bgr((9,30,23)),np.float32)
+    t=(yy/H)[...,None];img=haut*(1-t)+bas*t
+    rng=np.random.default_rng(5);g=cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),1.2)*3.0+cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),60)*10
+    img+=g[...,None]*np.array([0.8,1.0,0.85],np.float32)
+    return np.clip(img*_vignette(0.5),0,255)
+_HALO=None
+def lumiere(img,t,force=1.0):
+    """Halo doré très doux qui se déplace lentement (respiration de la lumière)."""
+    global _HALO
+    if _HALO is None:
+        yy,xx=np.mgrid[0:H//4,0:W//4].astype(np.float32);_HALO=(xx,yy)
+    xx,yy=_HALO;cx=W/8+W/10*np.sin(t*0.35);cy=H/9+H/14*np.cos(t*0.27)
+    h=np.exp(-(((xx-cx)/(W/7))**2+((yy-cy)/(H/9))**2))*0.10*force
+    img+=cv2.resize(h,(W,H))[...,None]*np.array(bgr(P['or_l']),np.float32)
+_POUSS=None
+def poussiere(img,t,n=55):
+    """Poussière d'or qui flotte lentement (très discrète)."""
+    global _POUSS
+    if _POUSS is None:
+        r=np.random.default_rng(11);_POUSS=(r.uniform(0,W,n),r.uniform(0,H,n),r.uniform(0.6,2.2,n),r.uniform(8,26,n),r.uniform(0,6.28,n))
+    x0,y0,s,v,ph=_POUSS
+    ys=(y0-t*v)%H;xs=x0+np.sin(t*0.5+ph)*14
+    for x,y,r,p in zip(xs,ys,s,ph):
+        a=0.35+0.35*np.sin(t*1.3+p)
+        cv2.circle(img,(int(x),int(y)),max(1,int(r)),tuple(float(c)*a for c in bgr(P['or_l'])),-1,cv2.LINE_AA)
+def balayage(sp,t,t0,d=1.2):
+    """LIGHT_SWEEP : reflet clair qui traverse un texte doré (renvoie un sprite modifié)."""
+    if not (t0<=t<t0+d): return sp
+    u=(t-t0)/d;w=sp.shape[1];x=np.arange(w,dtype=np.float32);c=(u*1.4-0.2)*w
+    m=np.exp(-((x-c)/(w*0.08))**2)[None,:,None]*0.6
+    out=sp.copy();out[...,:3]=np.minimum(out[...,3:4],out[...,:3]+m*out[...,3:4]);return out
