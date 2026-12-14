@@ -1,6 +1,6 @@
 {
  "id": "c014",
- "format": "Permis ou interdit ?",
+ "format": "Moutar ou Assour ?",
  "style": "FULL WHITE",
  "moment": "Matin",
  "titre": "Peut-on poser un Houmach sur un Sefer Torah ?",
@@ -15,13 +15,13 @@
  ],
  "fr": {
   "hook": "Tu connais vraiment la réponse ?",
-  "etiquette": "Permis ou interdit ?",
+  "etiquette": "Moutar ou Assour ?",
   "question": "Peut-on poser un Houmach sur un Sefer Torah ?",
   "choix": [
-   "PERMIS",
-   "INTERDIT"
+   "MOUTAR",
+   "ASSOUR"
   ],
-  "reponse": "Interdit.",
+  "reponse": "Assour.",
   "cartes": [
    "Les livres saints se rangent selon leur degré de sainteté.",
    "Le Sefer Torah est au sommet : on ne pose pas un Houmach sur lui.",

@@ -21,15 +21,15 @@ Références motion design analysées : `references/references-motion.md` (29 vi
 ## Les 3 styles du jour (rotation fixe)
 | Moment | Heure | Format | Univers | Script |
 |---|---|---|---|---|
-| Matin | 10:00 | Permis ou interdit ? | fond blanc | `scripts/formats/permis_interdit.py` |
+| Matin | 10:00 | Moutar ou Assour ? (ancien nom : Permis ou interdit ?) | fond blanc | `scripts/formats/permis_interdit.py` |
 | Après-midi | 15:30 | 3 secondes pour trouver | fond noir | `scripts/formats/trouve_lettre.py` |
 | Soir | 20:30 | L'erreur du Sofer | parchemin | `scripts/formats/erreur_sofer.py` |
 **Style validé par Shai (14 déc. soir) : « tableau vert »** — fond vert forêt propre (`fond_vert`), lumière dorée douce (`lumiere`), poussière d'or (`poussiere`), texte crème et or, lettres alignées bien lisibles ; PAS de grille ni de carreaux ; rythme posé (on doit pouvoir lire), motion design propre. Toujours : un vrai hook (0-3 s), une vraie morale (écran or, champ `morale`), un vrai CTA (partager / enregistrer + `cta2` « Prends ta lettre du Sefer Torah · otiyot613 »).
-**Une seule vidéo par concept, bilingue** : chaque texte en français en grand, l'hébreu juste en dessous en plus petit ; dans les cases de réponse (OUI/NON, PERMIS/INTERDIT), les deux langues dans le même carré. Le contenu JSON garde les clés `fr` et `he` ; le script produit une seule vidéo (`… <contenu.json> bi <sortie.mp4>`). Dans la base, la vidéo va dans la version `fr` (`langues:"FR + HE dessous"`), pas de version `he`.
+**Une seule vidéo par concept, bilingue** : chaque texte en français en grand, l'hébreu juste en dessous en plus petit ; dans les cases de réponse (OUI/NON, MOUTAR/ASSOUR), les deux langues dans le même carré. Le contenu JSON garde les clés `fr` et `he` ; le script produit une seule vidéo (`… <contenu.json> bi <sortie.mp4>`). Dans la base, la vidéo va dans la version `fr` (`langues:"FR + HE dessous"`), pas de version `he`.
 Rythme : un changement toutes les 1 à 3 s — titres plein écran qui claquent entre les niveaux (`slam`), fond qui défile (`grille_anim`), ondes à chaque seconde du chrono (`onde`), zoom calé sur le tempo (`Camera.beat`), dérive continue (`Camera.derive`), textes en balayage (`bi`, `ElW`). Contenus d'exemple : `scripts/contenus/c014_permis.json`, `c012_trouve.json`, `c013_sofer.json` (copier la structure, changer tout le contenu). Composants : `scripts/composants.py` (TEXT_REVEAL, chronomètres A/D/E, contour or, caméra push/choc/glissé, flash, progression, fonds, parchemin). Sons : `scripts/sons.py` (`whoosh, impact, montee, reussite, pulsation, mixer2`).
 Rendu : `OTIYOT_ROOT=<dépôt> python3 scripts/formats/<format>.py <contenu.json> bi <sortie.mp4>` (~1 min par vidéo, MP4 ~5 Mo). Le script écrit `<sortie>.json` (durée, et pour « 3 secondes » la position de chaque réponse). Contrôler 4-6 images (`ffmpeg -ss`) avant d'envoyer.
 Varier chaque jour : thème, lettres, nombre de niveaux (1 à 3), difficulté, hook, CTA, durée (12-50 s). Ne jamais refaire un sujet des 30 derniers jours (lire les titres dans `data/otiyot/studio`).
-Halakha (Permis ou interdit) : une seule question claire, réponse tirée d'une source vérifiée (Choulhan Aroukh, Mishna Beroura…), `sources[]` + `validation:"À faire relire par le rav"` ; si la réponse dépend des cas, choix « ÇA DÉPEND » (styles [0,1,2]). Jamais de sujet douteux.
+Halakha (Moutar ou Assour ?) : à l'écran, toujours écrit « MOUTAR » / « ASSOUR » (hébreu dessous מותר / אסור), étiquette « Moutar ou Assour ? » ; une seule question claire, réponse tirée d'une source vérifiée (Choulhan Aroukh, Mishna Beroura…), `sources[]` + `validation:"À faire relire par le rav"` ; si la réponse dépend des cas, choix « ÇA DÉPEND » (styles [0,1,2]). Jamais de sujet douteux.
 Sofer : uniquement des mots exacts de la Torah, sans Noms divins ; B = simulation pédagogique (le texte le dit à l'écran) ; paires de lettres proches (ד/ר, ה/ח, ו/ז, ב/כ, ג/נ, ם/ס, ט/ס…) ; l'explication de forme est relue par le rav.
 Voix : aucune voix gratuite installée pour l'instant (Piper/Kokoro demandent un téléchargement ; pas de voix hébraïque libre de qualité) → vidéos sans voix, textes à l'écran. ElevenLabs seulement avec l'accord de Shai sur le coût.
 Anciens formats (toujours utilisables) : `minute_halakha.py`, `trouve_erreur.py` ; pipeline cinématique `master.py`, `musique.py`, `langue.py`.
@@ -38,7 +38,7 @@ Anciens formats (toujours utilisables) : `minute_halakha.py`, `trouve_erreur.py`
 Écrite pour la portée : 1re ligne = hook + question, appel à commenter (« Réponds AVANT la fin 👇 »), 📌 enregistrer, ↗️ envoyer à quelqu'un, ligne en hébreu, source si Halakha (+ « demande à ton rav »), « Otiyot 613 : un Sefer Torah écrit pour nos soldats. Prends ta lettre → lien en bio », 6-8 hashtags FR + HE. 2200 caractères max.
 
 ## Publication Instagram automatique (@otiyot613)
-Tâches programmées « Otiyot – Reel 10:00 / 15:30 / 20:30 » : à l'heure du créneau, publient la vidéo « Programmée » de ce créneau ; si Shai n'en a choisi aucune, une vidéo du jour au hasard (jamais une « Permis ou interdit ? » non validée par le rav). Fichier hébergé publiquement via la branche GitHub `posts` (jsDelivr), puis Windsor.ai `execute_action` instagram `create_video_post` avec la `legende`. Réussite = identifiant renvoyé par Instagram ; alors statut « Publiée », `publie_le`, `ig_media_id`.
+Tâches programmées « Otiyot – Reel 10:00 / 15:30 / 20:30 » : à l'heure du créneau, publient la vidéo « Programmée » de ce créneau ; si Shai n'en a choisi aucune, une vidéo du jour au hasard (jamais une « Moutar ou Assour ? » / « Permis ou interdit ? » non validée par le rav). Fichier hébergé publiquement via la branche GitHub `posts` (jsDelivr), puis Windsor.ai `execute_action` instagram `create_video_post` avec la `legende`. Réussite = identifiant renvoyé par Instagram ; alors statut « Publiée », `publie_le`, `ig_media_id`.
 
 ## Ranger dans le tableau de bord
 `upload_asset` des MP4 + miniatures, puis `data/otiyot/studio/<id>` : `titre, categorie (format), format, date, duree, ordre, production, sources[], phase, cta_type` et pour `fr` / `he` : `video, mini, statut, textes[], description, hashtags, cta`.
@@ -47,6 +47,14 @@ Statuts d'une version : En attente (à voir) → Approuvée (pour plus tard) / P
 ## Production quotidienne
 Tâche programmée « Otiyot – vidéos du matin » (chaque jour 05:35, heure d'Israël) : ménage, puis « À refaire », puis les 3 concepts du jour (un par style, champ `moment` Matin/Après-midi/Soir), puis les demandes ; 8 concepts maximum par matin. Réglages dans le dashboard (case Vidéos) : préparer chaque matin, combien par jour, langues, style des phrases, formats, phase, part éducative, horaires.
 Ménage : les vidéos « Publiée » (dès le lendemain) et « Refusée » perdent leurs fichiers (delete_asset) ; seuls les textes restent. MP4 sous 5 Mo. Rien n'est stocké sur le téléphone ou l'ordinateur de Shai.
+
+
+## Exigence de fond (Shai, 14 déc.) : apprendre de vraies choses
+Chaque vidéo doit **apprendre une vraie chose** tirée de la Torah, de la Halakha, de la Mishna, du Talmud ou du Midrash — pas un simple divertissement. Des questions où l'on réfléchit et où l'on apprend, qui intéressent vraiment les gens.
+- **Moutar ou Assour ?** : une vraie question de Halakha concrète (Chabbat, brakhot, respect des livres saints, cacherout, fêtes, tefilin, mezouza…), réponse et explication tirées de la source exacte (Choulhan Aroukh, Michna Beroura, Rambam…), vérifiée dans au moins deux sources fiables ; relecture du rav avant publication.
+- **3 secondes pour trouver** : le jeu sert d'accroche, mais la vidéo se termine par un **vrai enseignement sourcé** sur la lettre ou le mot trouvé (ex. : pourquoi la Torah commence par un ב — Midrash Béréchit Rabba 1:10 ; ce que dit le Talmud sur les formes des lettres — Chabbat 104a), mis dans `morale` (fr/he) avec la source.
+- **L'erreur du Sofer** : la vraie règle de Halakha derrière (une seule lettre fausse ou manquante rend le Sefer Torah passoul — Rambam, Hilkhot Sefer Torah 7:11 ; Choulhan Aroukh Yoré Déa 275:6 ; כתיבה תמה), avec la source dans `morale`.
+- Jamais d'enseignement inventé ou approximatif : si la source n'est pas sûre, changer de sujet.
 
 ## Règles absolues
 
