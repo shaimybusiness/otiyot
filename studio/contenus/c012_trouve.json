@@ -8,5 +8,5 @@
   {"cible":"ז","leurre":"ו","n":150,"duree":6}
  ],
  "fr":{"hook1":"Ton œil est","hook2":"assez rapide ?","consigne":"Une seule lettre est différente. Trouve-la avant la fin !","consigne_court":"Trouve le {c}","niveau":"Niveau {n}","dernier":"Niveau 3 — impossible ?","fin1":"Tu as fait 3/3 ?","cta":"Défie un ami !"},
- "he":{"hook1":"העין שלך","hook2":"מספיק מהירה?","consigne":"רק אות אחת שונה. מצאו אותה לפני הסוף!","consigne_court":"מצאו את ה{c}","niveau":"שלב {n}","dernier":"שלב 3 — בלתי אפשרי?","fin1":"הצלחתם 3 מתוך 3?","cta":"אתגרו חבר!"}
+ "he":{"hook1":"העין שלך","hook2":"מספיק מהירה?","consigne":"רק אות אחת שונה. מצאו אותה לפני הסוף!","consigne_court":"מצאו את האות {c}","niveau":"שלב {n}","dernier":"שלב 3 — בלתי אפשרי?","fin1":"הצלחתם 3 מתוך 3?","cta":"אתגרו חבר!"}
 }
