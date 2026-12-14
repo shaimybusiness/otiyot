@@ -13,19 +13,31 @@ Otiyot 613 : un Sefer Torah écrit en l'honneur des soldats israéliens ; chaque
 3. Les vidéos « À refaire » de `data/otiyot/studio/*` : lire `demande` (type Régénérer / texte facultatif) et ne refaire que ce qui est demandé.
 4. Le jeudi : préparer la publication Shabbat (`references/shabbat.md`).
 
-## Formats (le concept compte plus que le design)
-Moteur motion design gratuit : `scripts/moteur.py` (textes RTL corrects, calques animés, minuteur, cercle, soulignement) + `scripts/sons.py` (tic, toc, ding, souffle, pop, craie, nappe, mixage). Un format = un script data-driven :
-- `scripts/formats/minute_halakha.py` + `scripts/contenus/c002_halakha.json` : question, OUI/NON, minuteur 5 s, réponse, cartes d'explication, nuance, « demande à ton rav ».
-- `scripts/formats/trouve_erreur.py` + `scripts/contenus/c003_erreur.json` : tableau noir, deux mots lettre par lettre, minuteur, cercle doré sur la lettre qui change, explication, morale.
-Rendu : `OTIYOT_ROOT=<dépôt> python3 scripts/formats/<format>.py <contenu.json> fr|he <sortie.mp4>` (~1 min par vidéo sur 2 cœurs). Vérifier quelques images avant d'envoyer. Formats à créer ensuite : Le détail que personne ne remarque, Décode ce mot hébreu, Que se passe-t-il si…, Vrai ou faux, 3 choses, Une lettre une histoire, Question du jour, Défi 5 secondes.
-Ancien pipeline cinématique (master commun + couche par langue) : `scripts/master.py`, `musique.py`, `langue.py`, `concept1.json`.
+## Master skill (fait foi) et mémoire du studio
+Le texte complet de Shai est dans `references/master-skill.md` (dépôt : `studio/docs/master-skill.md`). Le lire avant toute production. Résumé : coût externe 0 ₪, palette noir #080A09 / blanc / vert forêt #102D24 / or #C6A15B–#E0BF77 / parchemin #E8D5B0 (pas de rouge, bleu, violet, rose), structure hook → question → tension → révélation → CTA, 12 à 50 s, Halakha sourcée et relue par le rav, lettres posées par le code.
+Mémoire visible dans le dashboard (Studio › Réglages › Mémoire du studio) : `data/otiyot/studio_memoire/*` (skill, rotation, composants, références, apprentissages). **Chaque matin, ajouter 1 apprentissage** : `data/otiyot/studio_memoire/app_<AAAAMMJJ>` {type:'apprentissage', date, texte} — une phrase tirée des vidéos de la veille (refus, « À refaire », Postées) ou d'un contrôle qualité. Ne jamais inventer de statistique.
+Références motion design analysées : `references/references-motion.md` (29 vidéos, composants extraits).
+
+## Les 3 styles du jour (rotation fixe)
+| Moment | Heure | Format | Univers | Script |
+|---|---|---|---|---|
+| Matin | 10:00 | Permis ou interdit ? | fond blanc | `scripts/formats/permis_interdit.py` |
+| Après-midi | 15:30 | 3 secondes pour trouver | fond noir | `scripts/formats/trouve_lettre.py` |
+| Soir | 20:30 | L'erreur du Sofer | parchemin | `scripts/formats/erreur_sofer.py` |
+Chaque concept existe en FR et HE. Contenus d'exemple : `scripts/contenus/c014_permis.json`, `c012_trouve.json`, `c013_sofer.json` (copier la structure, changer tout le contenu). Composants : `scripts/composants.py` (TEXT_REVEAL, chronomètres A/D/E, contour or, caméra push/choc/glissé, flash, progression, fonds, parchemin). Sons : `scripts/sons.py` (`whoosh, impact, montee, reussite, pulsation, mixer2`).
+Rendu : `OTIYOT_ROOT=<dépôt> python3 scripts/formats/<format>.py <contenu.json> fr|he <sortie.mp4>` (~1 min par vidéo). Le script écrit `<sortie>.json` (durée, et pour « 3 secondes » la position de chaque réponse). Contrôler 4-6 images (`ffmpeg -ss`) avant d'envoyer.
+Varier chaque jour : thème, lettres, nombre de niveaux (1 à 3), difficulté, hook, CTA, durée (12-50 s). Ne jamais refaire un sujet des 30 derniers jours (lire les titres dans `data/otiyot/studio`).
+Halakha (Permis ou interdit) : une seule question claire, réponse tirée d'une source vérifiée (Choulhan Aroukh, Mishna Beroura…), `sources[]` + `validation:"À faire relire par le rav"` ; si la réponse dépend des cas, choix « ÇA DÉPEND » (styles [0,1,2]). Jamais de sujet douteux.
+Sofer : uniquement des mots exacts de la Torah, sans Noms divins ; B = simulation pédagogique (le texte le dit à l'écran) ; paires de lettres proches (ד/ר, ה/ח, ו/ז, ב/כ, ג/נ, ם/ס, ט/ס…) ; l'explication de forme est relue par le rav.
+Voix : aucune voix gratuite installée pour l'instant (Piper/Kokoro demandent un téléchargement ; pas de voix hébraïque libre de qualité) → vidéos sans voix, textes à l'écran. ElevenLabs seulement avec l'accord de Shai sur le coût.
+Anciens formats (toujours utilisables) : `minute_halakha.py`, `trouve_erreur.py` ; pipeline cinématique `master.py`, `musique.py`, `langue.py`.
 
 ## Ranger dans le tableau de bord
 `upload_asset` des MP4 + miniatures, puis `data/otiyot/studio/<id>` : `titre, categorie (format), format, date, duree, ordre, production, sources[], phase, cta_type` et pour `fr` / `he` : `video, mini, statut, textes[], description, hashtags, cta`.
 Statuts d'une version : En attente (à voir) → Approuvée (pour plus tard) / Programmée (`prog` {jour, heure, creneau Matin|Après-midi|Soir|Heure précise, reseaux[]}) → Publiée (`publie_le`) ; À refaire (régénération demandée) ; Refusée. Créneaux par défaut 10:00 / 15:30 / 20:30, réglables (`data/otiyot/reglages/studio.creneaux`).
 
 ## Production quotidienne
-Tâche programmée « Otiyot – vidéos du matin » (chaque jour 05:35, heure d'Israël) : ménage, puis « À refaire », puis `par_jour` nouveaux concepts, puis les demandes ; 8 concepts maximum par matin. Réglages dans le dashboard (case Vidéos) : préparer chaque matin, combien par jour, langues, style des phrases, formats, phase, part éducative, horaires.
+Tâche programmée « Otiyot – vidéos du matin » (chaque jour 05:35, heure d'Israël) : ménage, puis « À refaire », puis les 3 concepts du jour (un par style, champ `moment` Matin/Après-midi/Soir), puis les demandes ; 8 concepts maximum par matin. Réglages dans le dashboard (case Vidéos) : préparer chaque matin, combien par jour, langues, style des phrases, formats, phase, part éducative, horaires.
 Ménage : les vidéos « Publiée » (dès le lendemain) et « Refusée » perdent leurs fichiers (delete_asset) ; seuls les textes restent. MP4 sous 5 Mo. Rien n'est stocké sur le téléphone ou l'ordinateur de Shai.
 
 ## Règles absolues

@@ -34,8 +34,8 @@ def gold_fill(mask):
                 a=(u-st[k])/(st[k+1]-st[k]);grad.putpixel((0,i),tuple(int(DEG[k][j]+(DEG[k+1][j]-DEG[k][j])*a) for j in range(3)));break
     g=Image.new('RGB',(w,h),DEG[1]);g.paste(grad.resize((w,max(1,bb[3]-bb[1]))),(0,bb[1]))
     out=Image.new('RGBA',(w,h));out.paste(g,(0,0),mask);return out
-def text_sprite(text,size=80,key=None,color=IVOIRE,maxw=900,wght=500,gold=False,shadow=True,align='center',lh=1.22,glow=False,panneau=False):
-    rtl=is_he(text);direction='rtl' if rtl else 'ltr'
+def text_sprite(text,size=80,key=None,color=IVOIRE,maxw=900,wght=500,gold=False,shadow=True,align='center',lh=1.22,glow=False,panneau=False,rtl=None):
+    rtl=is_he(text) if rtl is None else rtl;direction='rtl' if rtl else 'ltr'
     key=key or ('serif_he' if rtl else 'serif_fr')
     f=font(key,size,wght);tmp=ImageDraw.Draw(Image.new('L',(1,1)))
     lines=[]

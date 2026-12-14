@@ -1,0 +1,14 @@
+{
+ "id":"c013","format":"L'erreur du Sofer","style":"PARCHEMIN","moment":"Soir",
+ "titre":"L'erreur du Sofer : 3 niveaux (ר/ד, ה/ח, ו/ז)",
+ "sources":["Bereshit 1:1 (בראשית ברא)","Bereshit 1:5 (ויהי ערב ויהי בקר)","Bereshit 1:4 (בין האור ובין החשך)","Formes des lettres : Choulhan Aroukh Orah Haïm 32 et Mishna Beroura (ד/ר, ה/ח, ו/ז)"],
+ "validation":"Textes exacts ; descriptions des formes à faire relire par le rav.",
+ "lettre_hook":"א",
+ "niveaux":[
+  {"mots":["בראשית","ברא"],"changer":[1,1],"par":"ד","duree":5,"fr":"ר ou ד : un coin arrondi ou un angle droit.","he":"ר או ד: פינה עגולה או זווית ישרה."},
+  {"mots":["ויהי","ערב","ויהי","בקר"],"changer":[2,2],"par":"ח","duree":5,"fr":"ה ou ח : le pied gauche du ה ne touche pas le toit.","he":"ה או ח: הרגל השמאלית של ה׳ לא נוגעת בגג."},
+  {"mots":["בין","האור","ובין","החשך"],"changer":[2,0],"par":"ז","duree":6,"fr":"ו ou ז : la tête du ז dépasse des deux côtés.","he":"ו או ז: הראש של ז׳ בולט לשני הצדדים."}
+ ],
+ "fr":{"hook1":"Une seule lettre a changé.","hook2":"Tu vas la trouver ?","niveaux":["Niveau 1","Niveau 2","Dernier niveau !"],"simulation":"Simulation pédagogique — B contient une erreur volontaire","fin1":"3/3 ?","cta":"Envoie ce défi à un ami."},
+ "he":{"hook1":"רק אות אחת השתנתה.","hook2":"תמצאו אותה?","niveaux":["שלב 1","שלב 2","שלב אחרון!"],"simulation":"הדמיה לימודית — בשורה B יש טעות מכוונת","fin1":"3 מתוך 3?","cta":"שלחו את האתגר לחבר."}
+}

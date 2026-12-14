@@ -1,0 +1,13 @@
+{
+ "id":"c014","format":"Permis ou interdit ?","style":"FULL WHITE","moment":"Matin",
+ "titre":"Peut-on poser un Houmach sur un Sefer Torah ?",
+ "sources":["Choulhan Aroukh, Yoré Déa 282:19"],
+ "validation":"À faire relire par le rav avant publication.",
+ "reponse_index":1,"styles":[0,1],
+ "fr":{"hook":"Tu connais vraiment la réponse ?","etiquette":"Permis ou interdit ?","question":"Peut-on poser un Houmach sur un Sefer Torah ?","choix":["PERMIS","INTERDIT"],"reponse":"Interdit.",
+  "cartes":["Les livres saints se rangent selon leur degré de sainteté.","Le Sefer Torah est au sommet : on ne pose pas un Houmach sur lui.","L'inverse est permis : un Sefer Torah sur des Houmachim."],"durees":[3.6,4.0,3.8],
+  "source":"Choulhan Aroukh, Yoré Déa 282:19","cta":"Tu savais ? Envoie-la à quelqu'un.","rav":"Pour un cas précis, demande à ton rav."},
+ "he":{"hook":"אתם באמת יודעים את התשובה?","etiquette":"מותר או אסור?","question":"מותר להניח חומש על ספר תורה?","choix":["מותר","אסור"],"reponse":"אסור.",
+  "cartes":["ספרי קודש מסדרים לפי דרגת הקדושה שלהם.","ספר התורה הוא הקדוש ביותר: לא מניחים עליו חומש.","ההפך מותר: ספר תורה על גבי חומשים."],"durees":[3.6,4.0,3.8],
+  "source":"שולחן ערוך, יורה דעה רפב, יט","cta":"ידעתם? שלחו למישהו.","rav":"במקרה מסוים — שאלו את הרב."}
+}
