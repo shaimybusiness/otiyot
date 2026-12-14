@@ -49,6 +49,8 @@ Tâche programmée « Otiyot – vidéos du matin » (chaque jour 05:35, heure d
 Ménage : les vidéos « Publiée » (dès le lendemain) et « Refusée » perdent leurs fichiers (delete_asset) ; seuls les textes restent. MP4 sous 5 Mo. Rien n'est stocké sur le téléphone ou l'ordinateur de Shai.
 
 ## Règles absolues
+
+- **Confidentialité des chiffres (règle de Shai) : ne jamais mentionner le nombre total de lettres du Sefer Torah (304 805 ou tout autre total), ni le nombre de lettres prises ou restantes, ni un montant récolté, un objectif ou un palier en ₪** — ni dans la vidéo, ni dans la légende, la description, les hashtags, en français comme en hébreu. Seuls les prix (26 ₪ la lettre, 613 ₪ la ligne) peuvent apparaître. Une vidéo qui affiche un de ces chiffres n'est jamais publiée.
 - Rien n'est publié sans validation explicite de Shai ; la publication automatique est désactivée. La publication sur les réseaux n'est pas branchée : Shai poste lui-même (« Postée » dans le Studio).
 - Aucune dépense (crédits ElevenLabs, Higgsfield, abonnement, API payante, pub sponsorisée) sans annoncer le coût et attendre son accord.
 - Contenu religieux exact et sourcé ; ne jamais inventer une Halakha, un horaire, une statistique, un témoignage, un soldat ou une histoire.

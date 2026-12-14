@@ -4,7 +4,7 @@
  "titre": "Une lettre peut porter ton nom",
  "fr": {
   "textes": [
-   {"de":0.9,"a":3.25,"t":"304 850 lettres.","style":"accroche"},
+   {"de":0.9,"a":3.25,"t":"Un Sefer Torah.","style":"accroche"},
    {"de":1.7,"a":3.25,"t":"Une seule peut porter ton nom.","style":"sous-accroche"},
    {"de":3.7,"a":6.3,"t":"Un Sefer Torah s’écrit à la main,","style":"texte"},
    {"de":6.3,"a":8.85,"t":"lettre après lettre.","style":"texte"},
@@ -16,13 +16,13 @@
    {"de":28.2,"a":33.6,"t":"Prends ta lettre · 26 ₪","style":"cta"},
    {"de":28.6,"a":33.6,"t":"otiyot613.vercel.app","style":"cta-lien"}
   ],
-  "description":"304 850 lettres dans un Sefer Torah, écrit à la main en l’honneur de nos soldats. Il suffit d’une lettre qui manque pour qu’il ne soit pas complet. Prends la tienne, à ton nom ou au nom d’un proche. 🔗 otiyot613.vercel.app",
+  "description":"Un Sefer Torah écrit à la main en l’honneur de nos soldats. Il suffit d’une lettre qui manque pour qu’il ne soit pas complet. Prends la tienne, à ton nom ou au nom d’un proche. 🔗 otiyot613.vercel.app",
   "hashtags":"#SeferTorah #Otiyot #Tsahal #Mitsva #Torah #Israel",
   "cta":"Prends ta lettre · 26 ₪"
  },
  "he": {
   "textes": [
-   {"de":0.9,"a":3.25,"t":"304,850 אותיות.","style":"accroche"},
+   {"de":0.9,"a":3.25,"t":"ספר תורה אחד.","style":"accroche"},
    {"de":1.7,"a":3.25,"t":"אחת מהן יכולה לשאת את שמך.","style":"sous-accroche"},
    {"de":3.7,"a":6.3,"t":"ספר תורה נכתב ביד,","style":"texte"},
    {"de":6.3,"a":8.85,"t":"אות אחר אות.","style":"texte"},
@@ -34,7 +34,7 @@
    {"de":28.2,"a":33.6,"t":"קחו את האות שלכם · 26 ₪","style":"cta"},
    {"de":28.6,"a":33.6,"t":"otiyot613.vercel.app","style":"cta-lien"}
   ],
-  "description":"304,850 אותיות בספר תורה, שנכתב ביד לכבוד החיילים שלנו. מספיק שתחסר אות אחת וספר התורה אינו שלם. קחו את האות שלכם, על שמכם או על שם אדם יקר. 🔗 otiyot613.vercel.app",
+  "description":"ספר תורה שנכתב ביד לכבוד החיילים שלנו. מספיק שתחסר אות אחת וספר התורה אינו שלם. קחו את האות שלכם, על שמכם או על שם אדם יקר. 🔗 otiyot613.vercel.app",
   "hashtags":"#ספר_תורה #אותיות #צהל #מצווה #תורה #ישראל",
   "cta":"קחו את האות שלכם · 26 ₪"
  }
