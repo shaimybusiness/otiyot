@@ -4,8 +4,10 @@ import os, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ROOT=os.environ.get('OTIYOT_ROOT','/home/claude/otiyot')
 W,H,FPS=1080,1920,30
-FONTS={'serif_fr':'/root/.fonts/CormorantGaramond[wght].ttf','serif_he':'/root/.fonts/FrankRuhlLibre[wght].ttf',
-       'sans':'/root/.fonts/Heebo[wght].ttf','david':'/root/.fonts/DavidLibre-Bold.ttf','stam':ROOT+'/fonts/StamAshkenazCLM.ttf'}
+_FD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts')
+def _f(n): p='/root/.fonts/'+n; return p if os.path.exists(p) else os.path.join(_FD,n)
+FONTS={'serif_fr':_f('CormorantGaramond[wght].ttf'),'serif_he':_f('FrankRuhlLibre[wght].ttf'),
+       'sans':_f('Heebo[wght].ttf'),'david':_f('DavidLibre-Bold.ttf'),'stam':ROOT+'/fonts/StamAshkenazCLM.ttf'}
 VERT=(13,48,40);OR=(200,155,82);OR_C=(230,201,126);IVOIRE=(248,245,237);CREME=(234,219,195);NOIR=(10,10,10)
 DEG=[(247,233,190),(230,201,126),(200,155,82),(138,102,41)]
 def font(key,size,wght=None):
