@@ -1,6 +1,8 @@
-# Format « 3 secondes pour trouver » (catégorie 3 du master skill) — univers FULL BLACK.
-# Hook → consigne → 1 à 3 niveaux (grilles de lettres Stam, chronomètre à segments, révélation : contour or + zoom) → CTA.
-# La lettre différente est placée au hasard (jamais au centre) ; sa position est écrite dans les métadonnées (.json).
+# Format « 3 secondes pour trouver » (catégorie 3 du master skill) — univers FULL BLACK, UNE vidéo bilingue
+# (français en grand, hébreu juste en dessous plus petit).
+# Rythme : hook qui claque → consigne → pour chaque niveau : titre plein écran (NIVEAU 2) → grille de lettres Stam,
+# chrono à segments, ondes à chaque seconde → révélation (assombrissement, contour or, zoom, choc) → CTA.
+# La lettre différente est placée au hasard (jamais au centre) ; sa position est écrite dans <sortie>.json.
 import sys, json, os
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from composants import *
@@ -9,58 +11,61 @@ GRILLES={20:(4,5),30:(5,6),48:(6,8),60:(6,10),96:(8,12),150:(10,15)}
 def grille(n,cible,leurre,rng,larg=940,haut=1060):
     cols,rows=GRILLES.get(n,(int(np.sqrt(n*0.66)),int(np.ceil(n/int(np.sqrt(n*0.66))))))
     cw,ch=larg/cols,haut/rows;size=int(min(cw,ch)*0.84)
-    # position de la cible : hors du tiers central
     cand=[(r,c) for r in range(rows) for c in range(cols) if not (rows*0.33<=r<rows*0.67 and cols*0.33<=c<cols*0.67)]
     rc=cand[rng.integers(len(cand))]
     im=Image.new('RGBA',(int(larg),int(haut)));d=ImageDraw.Draw(im);f=font('stam',size)
     for r in range(rows):
         for c in range(cols):
-            x=(c+0.5)*cw;y=(r+0.5)*ch
-            d.text((x,y),cible if (r,c)==rc else leurre,font=f,fill=(240,238,230,255),anchor='mm')
+            d.text(((c+0.5)*cw,(r+0.5)*ch),cible if (r,c)==rc else leurre,font=f,fill=(240,238,230,255),anchor='mm')
     return to_sprite(im),((rc[1]+0.5)*cw-larg/2,(rc[0]+0.5)*ch-haut/2),size,{'ligne':rc[0]+1,'colonne':rc[1]+1,'lignes':rows,'colonnes':cols}
 def produire(d,lang,out_mp4):
-    he=lang=='he';L=d[lang];rng=np.random.default_rng(d.get('graine',7));el=[];av=[];ap=[];cues=[];cam=Camera();meta=[]
-    fond_img=fond_noir_grille();GX,GY=W/2,1060
-    # HOOK (0-1,4 s)
-    el.append(El(texte(L['hook1'],112,wght=800,cle='sans',maxw=980),W/2,820,0.05,1.45,'pop'))
-    el.append(El(texte(L['hook2'],120,gold=True,wght=800,cle='sans',maxw=980,glow=True),W/2,960,0.35,1.45,'pop'))
-    cues+=[(0.0,sons.impact()),(0.35,sons.whoosh(0.3))];cam.push(0,1.4,1.06,1.0)
-    # CONSIGNE (1,4-2,9 s)
-    t=1.45
-    el.append(El(texte(L['consigne'],70,wght=700,cle='sans',maxw=960,rtl=he),W/2,700,t,t+1.5,'reveal'))
-    el.append(El(texte(d['niveaux'][0]['cible'],420,cle='stam',gold=True,glow=True),W/2,1050,t+0.25,t+1.5,'pop'))
-    cues+=[(t,sons.whoosh(0.3)),(t+0.25,sons.pop())]
-    t+=1.55;cam.glisse(t)
-    silences=[]
+    F=d['fr'];Hh=d['he'];rng=np.random.default_rng(d.get('graine',7));el=[];av=[];ap=[];cues=[];cam=Camera();meta=[];BPM=118
+    fond_img=fond_noir_grille()*0.6;GX,GY=W/2,1080
+    av.append(lambda img,t:grille_anim(img,t,70))
+    # HOOK (0-1,3 s) : deux coups
+    e,_=bi(F['hook1'],Hh['hook1'],W/2,H*0.42,0.0,1.3,120,ratio=0.6,wght=800,anim='pop',retard=0.05);el+=e
+    e,_=bi(F['hook2'],Hh['hook2'],W/2,H*0.56,0.35,1.3,124,ratio=0.6,gold=True,glow=True,wght=800,anim='pop',retard=0.05);el+=e
+    cues+=[(0.0,sons.impact()),(0.35,sons.impact())];cam.choc(0,10).choc(0.35,10).push(0,1.3,1.08,1.0)
+    t=1.3;cam.glisse(t)
+    # CONSIGNE
+    e,_=bi(F['consigne'],Hh['consigne'],W/2,640,t,t+1.3,68,ratio=0.68,wght=700);el+=e
+    el.append(El(texte(d['niveaux'][0]['cible'],420,cle='stam',gold=True,glow=True),W/2,1180,t+0.2,t+1.3,'pop'))
+    cues+=[(t,sons.whoosh(0.3)),(t+0.2,sons.pop())];t+=1.35
+    silences=[];n=len(d['niveaux'])
     for i,nv in enumerate(d['niveaux']):
+        # titre plein écran qui claque
+        lab_f=F['dernier'] if (i==n-1 and i>0) else F['niveau'].format(n=i+1)
+        lab_h=Hh['dernier'] if (i==n-1 and i>0) else Hh['niveau'].format(n=i+1)
+        el+=slam(lab_f,lab_h,t,0.6,140 if len(lab_f)<12 else 96);cues+=[(t,sons.impact())];cam.choc(t,8);t+=0.6
         sp,(ox,oy),size,pos=grille(nv['n'],nv['cible'],nv['leurre'],rng);meta.append(pos)
-        lab=L['dernier'] if (i==len(d['niveaux'])-1 and i>0) else L['niveau'].format(n=i+1)
-        t0=t;dur=nv['duree'];rev=t0+0.55+dur;fin=rev+1.5
-        el.append(El(texte(lab,54,cle='sans',wght=700,couleur=P['or_l']),W/2,250,t0,fin,'reveal'))
-        el.append(El(texte(L['consigne_court'].format(c=nv['cible']),48,cle='sans',wght=500,couleur=(200,200,192),rtl=he),W/2,335,t0+0.1,fin,'fade'))
-        el.append(El(sp,GX,GY,t0+0.1,fin,'pop',duree=0.35))
+        t0=t;dur=nv['duree'];go=t0+0.3;rev=go+dur;fin=rev+1.3
+        e,_=bi(F['consigne_court'].format(c=nv['cible']),Hh['consigne_court'].format(c=nv['cible']),W/2,330,t0,fin,52,ratio=0.75,couleur=P['or_l'],wght=700,anim='fade');el+=e
+        el.append(El(sp,GX,GY,t0,fin,'pop',duree=0.28))
         tx,ty=GX+ox,GY+oy
         ap.append(lambda img,tt,a=rev,b=fin:plein(img,tt,a,b-0.05,P['noir'],0.62))
-        el2=El(texte(nv['cible'],size,cle='stam',gold=True,glow=True),tx,ty,rev,fin,'fade',duree=0.15,pulse=(rev,))
+        el2=El(texte(nv['cible'],size,cle='stam',gold=True,glow=True),tx,ty,rev,fin,'fade',duree=0.12,pulse=(rev,))
         ap.append(lambda img,tt,e=el2:e.dessiner(img,tt))
-        ap.append(lambda img,tt,a=rev,b=fin,x=tx,y=ty,r=size*0.72:contour_or(img,tt,a,x,y,r,r*1.1,0.4,b))
-        av.append(lambda img,tt,a=t0+0.55,du=dur:chrono_e(img,tt,a,du,W/2,1700,84))
-        ap.append(lambda img,tt,a=t0,b=fin,k=i+1,n=len(d['niveaux']):progression(img,tt,a,b,n,k,W/2,1830))
-        ap.append(lambda img,tt,a=rev:flash_or(img,tt,a,0.4,0.25))
-        cam.push(rev,rev+1.2,1.0,1.18,tx,ty).push(fin-0.02,fin,1.0,1.0);cam.choc(rev,10)
-        cues+=[(t0+0.1,sons.whoosh(0.3)),(t0+0.55,sons.montee(dur))]
-        for k in range(int(dur)): cues.append((t0+0.55+k,sons.tic() if k%2==0 else sons.toc()))
-        cues+=[(rev,sons.impact()),(rev,sons.ding())];silences.append((t0+0.55,rev))
+        ap.append(lambda img,tt,a=rev,b=fin,x=tx,y=ty,r=size*0.72:contour_or(img,tt,a,x,y,r,r*1.1,0.3,b))
+        ap.append(lambda img,tt,a=rev,x=tx,y=ty:onde(img,tt,a,x,y,60,360,0.7))
+        av.append(lambda img,tt,a=go,du=dur:chrono_e(img,tt,a,du,W/2,1720,80))
+        for k in range(int(dur)): ap.append(lambda img,tt,a=go+k:onde(img,tt,a,W/2,1720,80,150,0.45,P['or'],2))
+        ap.append(lambda img,tt,a=t0,b=fin,k=i+1:progression(img,tt,a,b,n,k,W/2,1840))
+        ap.append(lambda img,tt,a=rev:flash_or(img,tt,a,0.35,0.28))
+        cam.push(rev,rev+0.9,1.0,1.2,tx,ty).push(fin-0.02,fin,1.0,1.0);cam.choc(rev,12)
+        cues+=[(t0,sons.whoosh(0.25)),(go,sons.montee(dur))]
+        for k in range(int(dur)): cues.append((go+k,sons.tic() if k%2==0 else sons.toc()))
+        cues+=[(rev,sons.impact()),(rev,sons.ding())];silences.append((go,rev))
         t=fin;cam.glisse(t)
     # CTA
-    el.append(El(texte(L['fin1'],92,wght=800,cle='sans',maxw=980),W/2,820,t+0.05,t+3.2,'pop'))
-    el.append(El(texte(L['cta'],78,gold=True,wght=800,cle='sans',maxw=980,glow=True),W/2,980,t+0.5,t+3.2,'reveal'))
-    el.append(El(texte('OTIYOT 613',34,cle='sans',wght=600,couleur=(150,150,142)),W/2,1700,t+0.9,t+3.2,'fade'))
-    cues+=[(t,sons.reussite()),(t+0.5,sons.pop())];total=t+3.2
+    e,_=bi(F['fin1'],Hh['fin1'],W/2,820,t,t+2.6,104,ratio=0.62,wght=800,anim='pop');el+=e
+    e,_=bi(F['cta'],Hh['cta'],W/2,1080,t+0.35,t+2.6,84,ratio=0.66,gold=True,glow=True,wght=800);el+=e
+    el.append(El(texte('OTIYOT 613',34,cle='sans',wght=700,couleur=(160,160,150)),W/2,1700,t+0.7,t+2.6,'fade'))
+    cues+=[(t,sons.reussite()),(t+0.35,sons.pop())];total=t+2.6
+    cam.beat(BPM,1.3,total,0.012).derive(0,total,0.01)
     vid=out_mp4+'.v.mp4';rendre(vid,total,fond_img,el,av,ap,cam)
-    wav=out_mp4+'.wav';sons.mixer2(total,cues,wav,bpm=108,vol_musique=0.08,silences=silences)
+    wav=out_mp4+'.wav';sons.mixer2(total,cues,wav,bpm=BPM,vol_musique=0.08,silences=silences)
     assembler(vid,wav,out_mp4);os.remove(vid);os.remove(wav)
-    json.dump({'duree':round(total,2),'reponses':meta},open(out_mp4+'.json','w'),ensure_ascii=False)
+    json.dump({'duree':round(total,2),'langues':'FR + HE dessous','reponses':meta},open(out_mp4+'.json','w'),ensure_ascii=False)
     return total
 if __name__=='__main__':
-    d=json.load(open(sys.argv[1]));print(produire(d,sys.argv[2],sys.argv[3]))
+    d=json.load(open(sys.argv[1]));print(produire(d,'bi',sys.argv[-1]))

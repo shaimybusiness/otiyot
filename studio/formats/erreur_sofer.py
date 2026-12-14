@@ -1,73 +1,71 @@
-# Format « L'erreur du Sofer » (catégorie 2 du master skill) — univers PARCHEMIN sur fond noir.
-# Hook (lettre d'or) → 1 à 3 niveaux : deux bandes de parchemin A/B (B = simulation pédagogique avec UNE lettre changée),
-# chronomètre à chiffres géants, révélation (contour or + zoom + explication) → CTA.
-# Les lettres sont posées une à une par le code (police Stam) : la différence est exacte et vérifiable.
+# Format « L'erreur du Sofer » (catégorie 2 du master skill) — univers PARCHEMIN sur noir, UNE vidéo bilingue
+# (français en grand, hébreu juste en dessous plus petit).
+# Rythme : hook (lettre d'or qui claque) → pour chaque niveau : titre plein écran → deux bandes A/B qui arrivent
+# en sens opposés (B = simulation pédagogique, UNE lettre changée) → chiffres géants → révélation (contour or,
+# onde, zoom, choc) → explication → CTA. Les lettres sont posées une à une par le code (police Stam) : différence exacte.
 import sys, json, os
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from composants import *
 import sons
 ENCRE=(22,17,12,255)
 def bande(mots,taille,seed,changer=None,par=None,larg=980):
-    """Bande de parchemin avec les mots (ordre hébreu). changer=(i_mot,i_lettre) remplacé par `par`.
-    Renvoie (sprite, x,y de la lettre changée par rapport au centre, hauteur de lettre)."""
-    f=font('stam',taille);gap=taille*0.42;esp=taille*0.06
-    larg_l=lambda l:f.getlength(l)
-    tw=sum(sum(larg_l(l) for l in m)+esp*(len(m)-1) for m in mots)+gap*(len(mots)-1)
+    f=font('stam',taille);gap=taille*0.42;esp=taille*0.06;lg=lambda l:f.getlength(l)
+    tw=sum(sum(lg(l) for l in m)+esp*(len(m)-1) for m in mots)+gap*(len(mots)-1)
     k=min(1.0,(larg-90)/tw)
     if k<1: return bande(mots,int(taille*k),seed,changer,par,larg)
-    h=int(taille*1.9);im=parchemin(larg,h,seed);d=ImageDraw.Draw(im)
-    x=larg/2+tw/2;y=h/2;pos=None
+    h=int(taille*1.9);im=parchemin(larg,h,seed);d=ImageDraw.Draw(im);x=larg/2+tw/2;y=h/2;pos=None
     for i,m in enumerate(mots):
         for j,l in enumerate(m):
             if changer==(i,j): l=par
-            w=larg_l(l);cx=x-w/2;d.text((cx,y),l,font=f,fill=ENCRE,anchor='mm')
+            w=lg(l);cx=x-w/2;d.text((cx,y),l,font=f,fill=ENCRE,anchor='mm')
             if changer==(i,j): pos=(cx-larg/2,0)
             x-=w+esp
         x+=esp;x-=gap
-    im=im.filter(ImageFilter.GaussianBlur(0.6))
-    return to_sprite(im),pos,taille
+    return to_sprite(im.filter(ImageFilter.GaussianBlur(0.6))),pos,taille
 def produire(d,lang,out_mp4):
-    he=lang=='he';L=d[lang];el=[];av=[];ap=[];cues=[];cam=Camera();silences=[]
-    T=lambda s,*a,**k: texte(s,*a,rtl=he,**k)
-    fond_img=fond_noir_grille()*0.55
-    # HOOK : une lettre d'or + la phrase
-    el.append(El(texte(d.get('lettre_hook','א'),520,cle='stam',gold=True,glow=True),W/2,820,0.0,2.0,'pop',duree=0.6))
-    el.append(El(T(L['hook1'],84,wght=800,cle='sans',maxw=980),W/2,1260,0.35,2.0,'reveal'))
-    el.append(El(T(L['hook2'],76,gold=True,wght=800,cle='sans',maxw=980),W/2,1380,0.9,2.0,'reveal'))
-    cues+=[(0.0,sons.impact()),(0.35,sons.whoosh(0.35)),(0.9,sons.pop())];cam.push(0,2.0,1.08,1.0,W/2,820)
-    t=2.05;cam.glisse(t)
-    YA,YB=760,1180;n=len(d['niveaux'])
+    F=d['fr'];Hh=d['he'];el=[];av=[];ap=[];cues=[];cam=Camera();silences=[];BPM=100
+    fond_img=fond_noir_grille()*0.5
+    av.append(lambda img,t:grille_anim(img,t,40))
+    # HOOK
+    el.append(El(texte(d.get('lettre_hook','א'),560,cle='stam',gold=True,glow=True),W/2,780,0.0,1.9,'pop',duree=0.4))
+    e,_=bi(F['hook1'],Hh['hook1'],W/2,1240,0.3,1.9,74,ratio=0.66,wght=800,maxw=1000);el+=e
+    e,_=bi(F['hook2'],Hh['hook2'],W/2,1500,0.8,1.9,72,ratio=0.66,gold=True,wght=800);el+=e
+    cues+=[(0.0,sons.impact()),(0.3,sons.whoosh(0.3)),(0.8,sons.pop())];cam.choc(0,10).push(0,1.9,1.1,1.0,W/2,780)
+    t=1.9;cam.glisse(t)
+    YA,YB=780,1160;n=len(d['niveaux'])
     for i,nv in enumerate(d['niveaux']):
-        mots=nv['mots'];ch=(nv['changer'][0],nv['changer'][1]);par=nv['par'];seed=30+i
-        spA,_,tl=bande(mots,nv.get('taille',150),seed)
-        spB,pos,tl=bande(mots,nv.get('taille',150),seed,ch,par)
-        lab=L['niveaux'][i] if i<len(L['niveaux']) else L['niveaux'][-1]
-        t0=t;dur=nv['duree'];go=t0+0.7;rev=go+dur;fin=rev+3.2
-        el.append(El(T(lab,56,cle='sans',wght=700,couleur=P['or_l']),W/2,300,t0,fin,'reveal'))
-        el.append(El(spA,W/2,YA,t0+0.05,fin,'slide',dx=W*0.9,duree=0.5))
-        el.append(El(spB,W/2,YB,t0+0.2,fin,'slide',dx=-W*0.9,duree=0.5))
-        el.append(El(texte('A',40,cle='sans',wght=700,couleur=P['or']),W/2,YA-150,t0+0.4,fin,'fade'))
-        el.append(El(texte('B',40,cle='sans',wght=700,couleur=P['or']),W/2,YB-150,t0+0.55,fin,'fade'))
-        el.append(El(T(L['simulation'],28,cle='sans',wght=400,couleur=(140,138,128)),W/2,YB+140,t0+0.6,fin,'fade'))
-        av.append(lambda img,tt,a=go,du=dur:chrono_d(img,tt,a,du,W/2,1560,120))
+        lf=F['niveaux'][min(i,len(F['niveaux'])-1)];lh=Hh['niveaux'][min(i,len(Hh['niveaux'])-1)]
+        el+=slam(lf,lh,t,0.6,130 if len(lf)<12 else 100);cues.append((t,sons.impact()));cam.choc(t,8);t+=0.6
+        mots=nv['mots'];ch=(nv['changer'][0],nv['changer'][1]);seed=30+i
+        spA,_,tl=bande(mots,nv.get('taille',150),seed);spB,pos,tl=bande(mots,nv.get('taille',150),seed,ch,nv['par'])
+        t0=t;dur=nv['duree'];go=t0+0.45;rev=go+dur;fin=rev+2.6
+        e,_=bi(lf,lh,W/2,300,t0,fin,48,ratio=0.8,couleur=P['or_l'],wght=700,anim='fade');el+=e
+        el.append(El(spA,W/2,YA,t0,fin,'slide',dx=W*0.9,duree=0.35))
+        el.append(El(spB,W/2,YB,t0+0.1,fin,'slide',dx=-W*0.9,duree=0.35))
+        el.append(El(texte('A',40,cle='sans',wght=800,couleur=P['or']),W/2,YA-150,t0+0.3,fin,'fade'))
+        el.append(El(texte('B',40,cle='sans',wght=800,couleur=P['or']),W/2,YB-150,t0+0.4,fin,'fade'))
+        e,_=bi(F['simulation'],Hh['simulation'],W/2,YB+150,t0+0.45,fin,28,ratio=0.9,couleur=(150,148,138),wght=500,anim='fade');el+=e
+        av.append(lambda img,tt,a=go,du=dur:chrono_d(img,tt,a,du,W/2,1580,120))
         bx,by=W/2+pos[0],YB+pos[1]
-        ap.append(lambda img,tt,a=rev,b=fin,x=bx,y=by,r=tl*0.55:contour_or(img,tt,a,x,y,r,r*1.25,0.45,b,ep=9,glow=0.35,coul=P['or']))
-        ap.append(lambda img,tt,a=rev:flash_or(img,tt,a,0.4,0.22))
-        el.append(El(T(nv[lang],58,cle='sans',wght=700,maxw=940),W/2,1520,rev+0.5,fin,'reveal'))
-        ap.append(lambda img,tt,a=t0,b=fin,k=i+1:progression(img,tt,a,b,n,k,W/2,1830))
-        cam.push(rev,rev+1.0,1.0,1.12,bx,by).push(rev+2.3,rev+2.9,1.12,1.0,bx,by);cam.choc(rev,8)
-        cues+=[(t0,sons.whoosh(0.3)),(t0+0.2,sons.whoosh(0.3)),(go,sons.montee(dur))]
+        ap.append(lambda img,tt,a=rev,b=fin,x=bx,y=by,r=tl*0.55:contour_or(img,tt,a,x,y,r,r*1.25,0.35,b,ep=9,glow=0.35,coul=P['or']))
+        ap.append(lambda img,tt,a=rev,x=bx,y=by:onde(img,tt,a,x,y,60,380,0.7))
+        ap.append(lambda img,tt,a=rev:flash_or(img,tt,a,0.35,0.22))
+        e,_=bi(nv['fr'],nv['he'],W/2,1560,rev+0.35,fin,56,ratio=0.72,wght=700,maxw=940);el+=e
+        ap.append(lambda img,tt,a=t0,b=fin,k=i+1:progression(img,tt,a,b,n,k,W/2,1840))
+        cam.push(rev,rev+0.8,1.0,1.14,bx,by).push(rev+1.9,rev+2.4,1.14,1.0,bx,by);cam.choc(rev,10)
+        cues+=[(t0,sons.whoosh(0.25)),(t0+0.1,sons.whoosh(0.25)),(go,sons.montee(dur))]
         for k in range(int(dur)): cues.append((go+k,sons.tic() if k%2==0 else sons.toc()))
-        cues+=[(rev,sons.impact()),(rev,sons.ding()),(rev+0.5,sons.craie(0.4))];silences.append((go,rev))
+        cues+=[(rev,sons.impact()),(rev,sons.ding()),(rev+0.35,sons.craie(0.35))];silences.append((go,rev))
         t=fin;cam.glisse(t)
-    el.append(El(T(L['fin1'],88,wght=800,cle='sans',maxw=980),W/2,840,t+0.05,t+3.4,'pop'))
-    el.append(El(T(L['cta'],72,gold=True,wght=800,cle='sans',maxw=980,glow=True),W/2,1000,t+0.5,t+3.4,'reveal'))
-    el.append(El(texte('OTIYOT 613',34,cle='sans',wght=600,couleur=(150,150,142)),W/2,1700,t+0.9,t+3.4,'fade'))
-    cues+=[(t,sons.reussite())];total=t+3.4
+    e,_=bi(F['fin1'],Hh['fin1'],W/2,840,t,t+2.8,110,ratio=0.6,wght=800,anim='pop');el+=e
+    e,_=bi(F['cta'],Hh['cta'],W/2,1090,t+0.35,t+2.8,74,ratio=0.68,gold=True,glow=True,wght=800);el+=e
+    el.append(El(texte('OTIYOT 613',34,cle='sans',wght=700,couleur=(160,160,150)),W/2,1700,t+0.7,t+2.8,'fade'))
+    cues+=[(t,sons.reussite())];total=t+2.8
+    cam.beat(BPM,1.9,total,0.01).derive(0,total,0.01)
     vid=out_mp4+'.v.mp4';rendre(vid,total,fond_img,el,av,ap,cam)
-    wav=out_mp4+'.wav';sons.mixer2(total,cues,wav,bpm=92,vol_musique=0.07,silences=silences)
+    wav=out_mp4+'.wav';sons.mixer2(total,cues,wav,bpm=BPM,vol_musique=0.07,silences=silences)
     assembler(vid,wav,out_mp4);os.remove(vid);os.remove(wav)
-    json.dump({'duree':round(total,2)},open(out_mp4+'.json','w'))
+    json.dump({'duree':round(total,2),'langues':'FR + HE dessous'},open(out_mp4+'.json','w'))
     return total
 if __name__=='__main__':
-    d=json.load(open(sys.argv[1]));print(produire(d,sys.argv[2],sys.argv[3]))
+    d=json.load(open(sys.argv[1]));print(produire(d,'bi',sys.argv[-1]))

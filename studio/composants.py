@@ -160,17 +160,17 @@ class Camera:
         if flou>2: img=cv2.blur(img,(flou,1))
         return img
 # ---------------- rendu ----------------
-def rendre(out,total,fond_img,elements,dessins_avant=(),dessins_apres=(),camera=None,fondu_fin=0.4):
+def rendre(out,total,fond_img,elements,dessins_avant=(),dessins_apres=(),camera=None,fondu_fin=0.4,fondu_debut=0.2):
     """Compose chaque image : fond → dessins_avant → éléments → dessins_apres → caméra. Écrit un MP4 1080x1920 30 i/s."""
     tmp=out+'.part.mp4'
-    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',tmp],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','22','-maxrate','1100k','-bufsize','2200k','-pix_fmt','yuv420p',tmp],stdin=subprocess.PIPE)
     for f in range(int(round(total*FPS))):
         t=f/FPS;img=fond_img.copy()
         for d in dessins_avant: d(img,t)
         for e in elements: e.dessiner(img,t)
         for d in dessins_apres: d(img,t)
         if camera: img=camera.appliquer(img,t)
-        g=min(1,t/0.2,(total-t)/fondu_fin)
+        g=min(1,(t/fondu_debut) if fondu_debut>0 else 1,(total-t)/fondu_fin)
         p.stdin.write(np.clip(img*g,0,255).astype(np.uint8).tobytes())
     p.stdin.close();p.wait();os.replace(tmp,out)
 def assembler(video,wav,out):
@@ -179,3 +179,78 @@ def assembler(video,wav,out):
     os.replace(tmp,out)
 def miniature(mp4,t,out_jpg):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',str(t),'-i',mp4,'-frames:v','1','-vf','scale=360:-2','-q:v','4',out_jpg],check=True)
+# ================= ajouts : bilingue FR (grand) + HE (dessous, plus petit), rythme =================
+def _wipe(sp,u,rtl=False,bord=60):
+    """Révèle un sprite de gauche à droite (ou de droite à gauche pour l'hébreu) avec un bord doux."""
+    if u>=1: return sp
+    w=sp.shape[1];x=np.arange(w,dtype=np.float32)
+    if rtl: x=w-1-x
+    m=np.clip(((w+bord)*ease_out(u)-x)/bord,0,1)[None,:,None]
+    return sp*m
+class ElW(El):
+    """Texte qui se dévoile en balayage (sens de lecture) avec une légère montée."""
+    def __init__(s,sp,cx,cy,t0,t1,rtl=False,duree=0.5,dy=24,sortie=0.2):
+        El.__init__(s,sp,cx,cy,t0,t1,'fade',sortie=sortie,dy=dy,duree=duree);s.rtl=rtl
+    def dessiner(s,img,t):
+        if t<s.t0 or t>s.t1: return
+        u=(t-s.t0)/s.d;a=1.0
+        if s.so and t>s.t1-s.so: a=max(0,(s.t1-t)/s.so)
+        poser(img,_wipe(s.sp,u,s.rtl),s.cx,s.cy+s.dy*(1-ease_out(u)),a,1.0)
+def bi(fr,he,cx,cy,t0,t1,size=80,ratio=0.6,cle='sans',cle_he=None,couleur=None,couleur_he=None,gold=False,wght=700,maxw=940,anim='wipe',ecart=None,retard=0.18,glow=False):
+    """Deux éléments : le français en grand, l'hébreu juste en dessous en plus petit. Renvoie (liste d'éléments, y du bas)."""
+    cf=couleur or P['blanc'];ch=couleur_he or cf
+    a=texte(fr,size,couleur=cf,gold=gold,cle=cle,wght=wght,maxw=maxw,glow=glow,rtl=False)
+    kh=cle_he or ('serif_he' if cle in ('serif_fr',None) else cle)
+    b=texte(he,int(size*ratio),couleur=ch,gold=gold,cle=kh,wght=wght,maxw=maxw,rtl=True)
+    ha=a.shape[0]-120;hb=b.shape[0]-120;e=ecart if ecart is not None else size*0.28
+    ya=cy-(hb+e)/2;yb=ya+ha/2+e+hb/2
+    if anim=='wipe': els=[ElW(a,cx,ya,t0,t1),ElW(b,cx,yb,t0+retard,t1,rtl=True)]
+    else: els=[El(a,cx,ya,t0,t1,anim),El(b,cx,yb,t0+retard,t1,anim)]
+    return els,yb+hb/2
+def cadre_bi(fr,he,w,h,fond,bord=None,coul=(255,255,255),size=60,ratio=0.62,rayon=28,ep=3,pointille=False):
+    """Encadré de réponse bilingue : français en grand, hébreu en dessous plus petit, dans le même carré."""
+    k=2;im=Image.new('RGBA',(w*k+40,h*k+40));d=ImageDraw.Draw(im);box=[20,20,20+w*k,20+h*k]
+    if fond: d.rounded_rectangle(box,radius=rayon*k,fill=fond)
+    if bord:
+        if pointille:
+            x0,y0,x1,y1=box;st=18*k
+            for x in range(int(x0),int(x1),st): d.line([(x,y0),(min(x+st//2,x1),y0)],fill=bord,width=ep*k);d.line([(x,y1),(min(x+st//2,x1),y1)],fill=bord,width=ep*k)
+            for y in range(int(y0),int(y1),st): d.line([(x0,y),(x0,min(y+st//2,y1))],fill=bord,width=ep*k);d.line([(x1,y),(x1,min(y+st//2,y1))],fill=bord,width=ep*k)
+        else: d.rounded_rectangle(box,radius=rayon*k,outline=bord,width=ep*k)
+    f1=font('sans',size*k,800);f2=font('sans',int(size*ratio)*k,600)
+    d.text((20+w*k/2,20+h*k*0.40),fr,font=f1,fill=tuple(coul)+(255,),anchor='mm')
+    d.text((20+w*k/2,20+h*k*0.76),he,font=f2,fill=tuple(coul)+(215,),anchor='mm',direction='rtl')
+    im=im.resize((w+20,h+20),Image.LANCZOS);return to_sprite(im)
+def onde(img,t,t0,cx,cy,r0=80,r1=420,d=0.7,coul=None,ep=4):
+    """TAP_RIPPLE : anneau qui s'élargit et s'efface."""
+    if not (t0<=t<t0+d): return
+    u=(t-t0)/d;r=int(r0+(r1-r0)*ease_out(u));a=(1-u)**1.5
+    ov=img.copy();cv2.circle(ov,(int(cx),int(cy)),r,bgr(coul or P['or_l']),ep,cv2.LINE_AA);img[:]=img*(1-a)+ov*a
+def grille_anim(img,t,vitesse=60,clair=False):
+    """Grille en perspective qui défile vers le spectateur (fond vivant)."""
+    hz=int(H*0.64);c=(205,205,198) if clair else (52,58,46);vx=W/2
+    for i in range(-12,13): cv2.line(img,(int(vx),hz),(int(vx+i*190),H),c,1,cv2.LINE_AA)
+    ph=(t*vitesse/40)%1
+    for k in range(18):
+        z=(k+ph)/18;y=hz+(H-hz)*z**2.2
+        cv2.line(img,(0,int(y)),(W,int(y)),c,1,cv2.LINE_AA)
+def slam(fr,he,t0,d=0.7,size=150,coul=None,cle='sans'):
+    """Titre plein écran qui claque (NIVEAU 2…) : grossit puis s'efface très vite."""
+    els,_=bi(fr,he,W/2,H*0.47,t0,t0+d,size,ratio=0.5,cle=cle,couleur=coul or P['or_l'],anim='pop',retard=0.06)
+    for e in els: e.so=0.18;e.d=0.22
+    return els
+def _camera_beat(s,bpm,t0,t1,force=0.012): s.beats=getattr(s,'beats',[])+[(bpm,t0,t1,force)];return s
+Camera.beat=_camera_beat
+_app0=Camera.appliquer
+def _appliquer(s,img,t):
+    z=1.0
+    for bpm,t0,t1,f in getattr(s,'beats',[]):
+        if t0<=t<t1: ph=((t-t0)*bpm/60)%1;z+=f*max(0,1-ph/0.35)**2
+    for t0,t1,amp in getattr(s,'derives',[]):
+        if t0<=t<t1: z+=amp*np.sin((t-t0)*0.9)
+    if z!=1.0:
+        M=np.float32([[z,0,(1-z)*W/2],[0,z,(1-z)*H/2]]);img=cv2.warpAffine(img,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    return _app0(s,img,t)
+Camera.appliquer=_appliquer
+def _camera_derive(s,t0,t1,amp=0.012): s.derives=getattr(s,'derives',[])+[(t0,t1,amp)];return s
+Camera.derive=_camera_derive
