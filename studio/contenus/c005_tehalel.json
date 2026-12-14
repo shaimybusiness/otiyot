@@ -1,0 +1,78 @@
+{
+ "id": "c005",
+ "format": "Trouve l'erreur",
+ "titre": "Louer ou profaner : la lettre qui change tout",
+ "sources": [
+  "Midrash Tanhouma, Emor (« Ne profanez pas Mon saint Nom »)",
+  "Otsar HaMidrachim (Tehilim 150:6, תהלל / תחלל)"
+ ],
+ "mot1": [
+  "ת",
+  "ה",
+  "ל",
+  "ל"
+ ],
+ "mot2": [
+  "ת",
+  "ח",
+  "ל",
+  "ל"
+ ],
+ "index_lettre": 1,
+ "espacement": 195,
+ "taille": 220,
+ "lignes": [
+  780,
+  1220
+ ],
+ "temps": {
+  "minuteur": 3.6,
+  "revele": 8.8,
+  "cartes": 13.4,
+  "fin": 36.0
+ },
+ "fr": {
+  "etiquette": "Trouve l’erreur",
+  "accroche1": "Une seule lettre change.",
+  "accroche2": "Tu la vois ?",
+  "sens1": "Tehalel = Louer",
+  "sens2": "Tekhalel = Profaner",
+  "cartes": [
+   "Le hé et le het se ressemblent. Le hé a une petite ouverture en haut à gauche.",
+   "Le Midrash prend le verset : « Que toute âme loue D. »",
+   "Avec un het à la place du hé, il dirait « profane » au lieu de « loue »."
+  ],
+  "durees": [
+   4.8,
+   4.2,
+   4.6
+  ],
+  "morale": "Une ouverture minuscule. Un sens opposé.",
+  "morale2": "C’est pour ça que chaque lettre du Sefer Torah compte.",
+  "cta": "Tu l’avais trouvée ? Dis-le en commentaire.",
+  "description": "תהלל ou תחלל : une seule lettre, et « louer » devient « profaner ». Le Midrash en parle déjà. Sources : Midrash Tanhouma, Emor ; Otsar HaMidrachim.",
+  "hashtags": "#Hebreu #SeferTorah #Torah #Midrash #Otiyot"
+ },
+ "he": {
+  "etiquette": "מצא את ההבדל",
+  "accroche1": "רק אות אחת משתנה.",
+  "accroche2": "רואים אותה?",
+  "sens1": "תהלל = שבח",
+  "sens2": "תחלל = חילול",
+  "cartes": [
+   "ה׳ וח׳ דומות. לה׳ יש פתח קטן למעלה בצד שמאל.",
+   "המדרש מביא את הפסוק: ״כל הנשמה תהלל יה״.",
+   "אם כותבים ח׳ במקום ה׳ — ״תהלל״ הופך ל״תחלל״."
+  ],
+  "durees": [
+   4.8,
+   4.2,
+   4.6
+  ],
+  "morale": "פתח קטנטן. משמעות הפוכה.",
+  "morale2": "לכן כל אות בספר התורה חשובה.",
+  "cta": "מצאתם? כתבו בתגובות.",
+  "description": "תהלל או תחלל: אות אחת, ו״שבח״ הופך ל״חילול״. כבר המדרש עוסק בזה. מקורות: מדרש תנחומא, אמור; אוצר המדרשים.",
+  "hashtags": "#עברית #ספר_תורה #תורה #מדרש #אותיות"
+ }
+}

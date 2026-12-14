@@ -1,0 +1,69 @@
+{
+ "id": "c006",
+ "format": "La minute Halakha",
+ "titre": "Une seule lettre manque : le Sefer Torah est-il valable ?",
+ "sources": [
+  "Rambam, Hilkhot Téfilin, Mezouza ve-Sefer Torah 10:1",
+  "Michna Beroura 143:25-27",
+  "Rambam, Hilkhot Sefer Torah 7:1"
+ ],
+ "temps": {
+  "minuteur": 5.4,
+  "revele": 10.4,
+  "fin": 40.6
+ },
+ "fr": {
+  "etiquette": "La minute Halakha",
+  "question1": "Une lettre manque au Sefer Torah.",
+  "question2": "Est-il passoul ?",
+  "oui": "OUI",
+  "non": "NON",
+  "reponse": "Oui.",
+  "cartes": [
+   "Le Rambam liste 20 défauts qui rendent un Sefer Torah passoul.",
+   "L’un d’eux : une seule lettre qui manque.",
+   "Une lettre complètement effacée pose le même problème.",
+   "On ne fait pas la lecture publique comme d’habitude avec ce Sefer Torah.",
+   "Et vérifier une seule lettre, dit le Rambam, c’est comme écrire tout le Sefer Torah."
+  ],
+  "durees": [
+   4.4,
+   3.9,
+   4.2,
+   4.6,
+   4.9
+  ],
+  "morale": "Dans un Sefer Torah, chaque lettre compte.",
+  "rav": "Pour un cas précis, demande à ton rav.",
+  "cta": "Envoie ça à quelqu’un qui ne le savait pas.",
+  "description": "Une seule lettre manque dans un Sefer Torah : est-il encore valable ? La réponse du Rambam en 40 secondes. Sources : Rambam, Hilkhot Sefer Torah 10:1 et 7:1 ; Michna Beroura 143. Pour un cas précis, demande à ton rav.",
+  "hashtags": "#SeferTorah #Halakha #Torah #Sofer #Otiyot"
+ },
+ "he": {
+  "etiquette": "דקה של הלכה",
+  "question1": "חסרה אות אחת בספר תורה.",
+  "question2": "האם הוא פסול?",
+  "oui": "כן",
+  "non": "לא",
+  "reponse": "כן.",
+  "cartes": [
+   "הרמב״ם מונה 20 דברים שפוסלים ספר תורה.",
+   "אחד מהם: אות אחת שחסרה.",
+   "גם אות שנמחקה לגמרי — אותו דין.",
+   "בספר כזה לא קוראים בציבור כרגיל.",
+   "והרמב״ם כותב: המגיה אפילו אות אחת — כאילו כתב את כל הספר."
+  ],
+  "durees": [
+   4.4,
+   3.9,
+   4.2,
+   4.6,
+   4.9
+  ],
+  "morale": "בספר תורה, כל אות חשובה.",
+  "rav": "למקרה מסוים — שאל את הרב.",
+  "cta": "שלחו למישהו שלא ידע.",
+  "description": "חסרה אות אחת בספר תורה: האם הוא עדיין כשר? תשובת הרמב״ם ב־40 שניות. מקורות: רמב״ם הלכות ספר תורה י, א; ז, א; משנה ברורה קמג. למקרה מסוים — שאל את הרב.",
+  "hashtags": "#ספר_תורה #הלכה #תורה #סופר_סתם #אותיות"
+ }
+}

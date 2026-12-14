@@ -1,0 +1,70 @@
+{
+ "id": "c011",
+ "format": "La minute Halakha",
+ "titre": "Écrire un Sefer Torah : la 613e mitsva",
+ "sources": [
+  "Devarim 31:19",
+  "Talmud Sanhédrin 21b",
+  "Sefer HaHinoukh, mitsva 613",
+  "Rambam, Hilkhot Sefer Torah 7:1"
+ ],
+ "temps": {
+  "minuteur": 5.4,
+  "revele": 10.4,
+  "fin": 41.3
+ },
+ "fr": {
+  "etiquette": "La minute Halakha",
+  "question1": "Écrire un Sefer Torah…",
+  "question2": "Est-ce une mitsva ?",
+  "oui": "OUI",
+  "non": "NON",
+  "reponse": "Oui… la 613e.",
+  "cartes": [
+   "La source : « Et maintenant, écrivez pour vous ce cantique. » (Devarim 31:19)",
+   "Le Talmud l’explique dans le traité Sanhédrin, page 21b.",
+   "Dans le compte du Sefer HaHinoukh, c’est la 613e et dernière mitsva.",
+   "Le Rambam : celui qui l’écrit de sa main, c’est comme s’il l’avait reçu au Sinaï.",
+   "Et corriger une seule lettre, c’est comme l’avoir écrit en entier."
+  ],
+  "durees": [
+   4.7,
+   4.2,
+   4.5,
+   4.8,
+   4.5
+  ],
+  "morale": "La dernière mitsva… c’est la Torah elle-même.",
+  "rav": "Pour savoir comment l’accomplir, demande à ton rav.",
+  "cta": "Partage cette vidéo avec un ami.",
+  "description": "Savais-tu que la 613e mitsva, dans le compte du Sefer HaHinoukh, est d’écrire un Sefer Torah ? Sources : Devarim 31:19 ; Sanhédrin 21b ; Sefer HaHinoukh 613 ; Rambam, Hilkhot Sefer Torah 7:1.",
+  "hashtags": "#Mitsva #SeferTorah #613 #Torah #Otiyot"
+ },
+ "he": {
+  "etiquette": "דקה של הלכה",
+  "question1": "לכתוב ספר תורה…",
+  "question2": "זו מצווה?",
+  "oui": "כן",
+  "non": "לא",
+  "reponse": "כן… מצווה תרי״ג.",
+  "cartes": [
+   "המקור: ״ועתה כתבו לכם את השירה הזאת״ (דברים לא, יט).",
+   "הגמרא מבארת זאת במסכת סנהדרין, דף כא ע״ב.",
+   "במניין של ספר החינוך, זו המצווה האחרונה — תרי״ג.",
+   "הרמב״ם: הכותב בידו — כאילו קיבל אותה מהר סיני.",
+   "והמגיה אפילו אות אחת — כאילו כתב את כולה."
+  ],
+  "durees": [
+   4.7,
+   4.2,
+   4.5,
+   4.8,
+   4.5
+  ],
+  "morale": "המצווה האחרונה ברשימה… היא התורה עצמה.",
+  "rav": "איך לקיים אותה — שאל את הרב.",
+  "cta": "שתפו את הסרטון עם חבר.",
+  "description": "ידעתם שמצווה תרי״ג, במניין ספר החינוך, היא לכתוב ספר תורה? מקורות: דברים לא, יט; סנהדרין כא ע״ב; ספר החינוך תריג; רמב״ם הלכות ספר תורה ז, א.",
+  "hashtags": "#מצווה #ספר_תורה #תריג #תורה #אותיות"
+ }
+}

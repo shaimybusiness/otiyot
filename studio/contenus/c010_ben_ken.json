@@ -1,0 +1,69 @@
+{
+ "id": "c010",
+ "format": "Trouve l'erreur",
+ "titre": "Ben ou Ken : le beth et le khaf",
+ "sources": [
+  "Midrash Tanhouma, Emor (ב / כ : « Il n’y a pas de saint comme Hachem », Chmouel I 2:2)",
+  "Jérémie 5:12 et Chmouel I 2:2 (versets cités par le Midrash)"
+ ],
+ "mot1": [
+  "ב",
+  "ן"
+ ],
+ "mot2": [
+  "כ",
+  "ן"
+ ],
+ "index_lettre": 0,
+ "espacement": 300,
+ "temps": {
+  "minuteur": 3.6,
+  "revele": 8.8,
+  "cartes": 13.4,
+  "fin": 36.0
+ },
+ "fr": {
+  "etiquette": "Trouve l’erreur",
+  "accroche1": "Une seule lettre change.",
+  "accroche2": "Tu la vois ?",
+  "sens1": "Ben = Fils",
+  "sens2": "Ken = Oui",
+  "cartes": [
+   "Le beth a un petit coin en bas à droite. Le khaf est tout arrondi.",
+   "Le Midrash cite : « Il n’y a pas de saint comme Hachem. »",
+   "Avec un beth au lieu du khaf, on lirait : « Il n’y a rien de saint en Hachem. »"
+  ],
+  "durees": [
+   4.5,
+   4.3,
+   4.8
+  ],
+  "morale": "Un petit coin. Et le verset dit l’inverse.",
+  "morale2": "C’est pour ça que chaque lettre du Sefer Torah compte.",
+  "cta": "Tu connaissais cette différence ? Dis-le en commentaire.",
+  "description": "בן ou כן : un fils ou un oui. Le Midrash montre comment un beth à la place d’un khaf renverse un verset. Sources : Midrash Tanhouma, Emor ; Chmouel I 2:2.",
+  "hashtags": "#Hebreu #SeferTorah #Torah #Midrash #Otiyot"
+ },
+ "he": {
+  "etiquette": "מצא את ההבדל",
+  "accroche1": "רק אות אחת משתנה.",
+  "accroche2": "רואים אותה?",
+  "sens1": "בן = ילד",
+  "sens2": "כן = הסכמה",
+  "cartes": [
+   "לב׳ יש פינה קטנה למטה מימין. הכ׳ עגולה לגמרי.",
+   "המדרש מביא: ״אין קדוש כה׳״.",
+   "אם כותבים ב׳ במקום כ׳ — ״אין קדוש בה׳״. ההפך הגמור."
+  ],
+  "durees": [
+   4.5,
+   4.3,
+   4.8
+  ],
+  "morale": "פינה קטנה. והפסוק אומר את ההפך.",
+  "morale2": "לכן כל אות בספר התורה חשובה.",
+  "cta": "הכרתם את ההבדל? כתבו בתגובות.",
+  "description": "בן או כן: אות אחת. המדרש מראה איך ב׳ במקום כ׳ הופכת פסוק. מקורות: מדרש תנחומא, אמור; שמואל א ב, ב.",
+  "hashtags": "#עברית #ספר_תורה #תורה #מדרש #אותיות"
+ }
+}

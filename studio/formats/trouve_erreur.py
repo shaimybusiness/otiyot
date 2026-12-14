@@ -4,11 +4,11 @@ sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from moteur import *
 import sons
 CRAIE=(236,236,226)
-def mot(lettres,y,t0,t1,sp,cl,cues):
+def mot(lettres,y,t0,t1,sp,cl,cues,taille=300):
     # lettres dans l'ordre hébreu (droite -> gauche) ; renvoie les positions x
     n=len(lettres);xs=[W/2+((n-1)/2-i)*sp for i in range(n)]
     for i,(l,x) in enumerate(zip(lettres,xs)):
-        cl.append(Calque(text_sprite(l,300,key='stam',color=CRAIE,shadow=False),x,y,t0+0.18*i,t1,'fondu'))
+        cl.append(Calque(text_sprite(l,taille,key='stam',color=CRAIE,shadow=False),x,y,t0+0.18*i,t1,'fondu'))
         cues.append((t0+0.18*i,sons.craie(0.3)))
     return xs
 def produire(d,lang,out_mp4):
@@ -18,13 +18,13 @@ def produire(d,lang,out_mp4):
     cl.append(Calque(text_sprite(L['accroche1'],80 if not he else 74,wght=600,gold=True,glow=True,maxw=1000),W/2,330,0.4,T['cartes']-0.2,'pop'))
     cl.append(Calque(text_sprite(L['accroche2'],62,wght=500,maxw=1000),W/2,450,1.3,T['cartes']-0.2))
     cues+=[(0.4,sons.souffle(0.45)),(1.3,sons.pop())]
-    sp=d['espacement'];ya,yb=800,1140
-    xa=mot(d['mot1'],ya,2.0,T['cartes'],sp,cl,cues)
-    xb=mot(d['mot2'],yb,2.7,T['cartes'],sp,cl,cues)
+    sp=d['espacement'];tl=d.get('taille',300);ya,yb=d.get('lignes',[800,1140])
+    xa=mot(d['mot1'],ya,2.0,T['cartes'],sp,cl,cues,tl)
+    xb=mot(d['mot2'],yb,2.7,T['cartes'],sp,cl,cues,tl)
     k=d['index_lettre'];rev=T['revele']
     for (lt,x,y) in [(d['mot1'][k],xa[k],ya),(d['mot2'][k],xb[k],yb)]:
-        cl.append(Calque(text_sprite(lt,300,key='stam',gold=True,glow=True,shadow=False),x,y,rev,T['cartes'],'fondu',pulse=(rev,)))
-        dessins.append(lambda img,t,x=x,y=y:cercle(img,t,rev,x,y+10,112,150) if t<T['cartes']-0.3 else None)
+        cl.append(Calque(text_sprite(lt,tl,key='stam',gold=True,glow=True,shadow=False),x,y,rev,T['cartes'],'fondu',pulse=(rev,)))
+        dessins.append(lambda img,t,x=x,y=y:cercle(img,t,rev,x,y+10,int(112*tl/300),150) if t<T['cartes']-0.3 else None)
     cues+=[(rev,sons.ding()),(rev,sons.craie(0.6))]
     cl.append(Calque(text_sprite(L['sens1'],58,key='sans',wght=600,color=OR_C),W/2,ya+200,rev+0.9,T['cartes']-0.1))
     cl.append(Calque(text_sprite(L['sens2'],58,key='sans',wght=600,color=OR_C),W/2,yb+200,rev+1.3,T['cartes']-0.1))

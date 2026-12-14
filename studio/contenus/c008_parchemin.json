@@ -1,0 +1,69 @@
+{
+ "id": "c008",
+ "format": "La minute Halakha",
+ "titre": "Toucher le parchemin d’un Sefer Torah à mains nues ?",
+ "sources": [
+  "Talmud Chabbat 14a",
+  "Choulhan Aroukh, Orah Haïm 147:1 (et Rema)",
+  "Choulhan Aroukh, Yoré Déa 282:4"
+ ],
+ "temps": {
+  "minuteur": 5.4,
+  "revele": 10.4,
+  "fin": 39.5
+ },
+ "fr": {
+  "etiquette": "La minute Halakha",
+  "question1": "Toucher le parchemin du Sefer Torah…",
+  "question2": "Faut-il un tissu ?",
+  "oui": "OUI",
+  "non": "NON",
+  "reponse": "Oui.",
+  "cartes": [
+   "On ne tient pas le parchemin d’un Sefer Torah à main nue.",
+   "La source : le Talmud, traité Chabbat 14a.",
+   "Même avec des mains lavées, selon le Rema.",
+   "On passe par un tissu, par exemple le coin du talit.",
+   "Pendant la lecture, on suit le texte avec une yad, sans toucher les lettres."
+  ],
+  "durees": [
+   4.3,
+   3.9,
+   3.9,
+   4.1,
+   4.7
+  ],
+  "morale": "Un petit geste, et tout le respect de la Torah est là.",
+  "rav": "Pour ton cas précis, demande à ton rav.",
+  "cta": "Garde cette information pour plus tard.",
+  "description": "Peut-on toucher le parchemin d’un Sefer Torah à mains nues ? La règle en 40 secondes. Sources : Chabbat 14a ; Choulhan Aroukh, Orah Haïm 147:1 et Yoré Déa 282:4. Pour ton cas précis, demande à ton rav.",
+  "hashtags": "#Halakha #SeferTorah #Torah #Synagogue #Otiyot"
+ },
+ "he": {
+  "etiquette": "דקה של הלכה",
+  "question1": "אתה רוצה לגעת בקלף של ספר תורה.",
+  "question2": "צריך בד בין היד לקלף?",
+  "oui": "כן",
+  "non": "לא",
+  "reponse": "כן.",
+  "cartes": [
+   "לא אוחזים את הקלף של ספר תורה ביד חשופה.",
+   "המקור: הגמרא במסכת שבת, דף יד.",
+   "גם אחרי נטילת ידיים, לפי הרמ״א.",
+   "נוגעים דרך בד, למשל כנף הטלית.",
+   "בזמן הקריאה מראים את המקום עם יד, בלי לגעת באותיות."
+  ],
+  "durees": [
+   4.3,
+   3.9,
+   3.9,
+   4.1,
+   4.7
+  ],
+  "morale": "מעשה קטן, ובו כל הכבוד לתורה.",
+  "rav": "למקרה שלך — שאל את הרב.",
+  "cta": "שמרו את המידע הזה להמשך.",
+  "description": "מותר לגעת בקלף של ספר תורה ביד חשופה? ההלכה ב־40 שניות. מקורות: שבת יד ע״א; שולחן ערוך אורח חיים קמז, א; יורה דעה רפב, ד. למקרה שלך — שאל את הרב.",
+  "hashtags": "#הלכה #ספר_תורה #תורה #בית_כנסת #אותיות"
+ }
+}

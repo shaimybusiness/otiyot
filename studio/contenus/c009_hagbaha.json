@@ -1,0 +1,70 @@
+{
+ "id": "c009",
+ "format": "La minute Halakha",
+ "titre": "Hagbaha : faut-il vraiment regarder les lettres ?",
+ "sources": [
+  "Massekhet Soferim 14:14",
+  "Choulhan Aroukh, Orah Haïm 134:2",
+  "Michna Beroura 134:8-9",
+  "Pniné Halakha, Prière 22:4"
+ ],
+ "temps": {
+  "minuteur": 5.4,
+  "revele": 10.4,
+  "fin": 40.3
+ },
+ "fr": {
+  "etiquette": "La minute Halakha",
+  "question1": "Hagbaha : on lève le Sefer Torah.",
+  "question2": "Faut-il le regarder ?",
+  "oui": "OUI",
+  "non": "NON",
+  "reponse": "Oui.",
+  "cartes": [
+   "C’est une mitsva pour les hommes et les femmes de voir l’écriture.",
+   "On ouvre le Sefer Torah sur au moins trois colonnes.",
+   "Celui qui le lève tourne lentement, pour que tout le monde voie.",
+   "En voyant les lettres, on dit « Vezot haTorah ».",
+   "Les Séfarades le lèvent avant la lecture. La plupart des Ashkénazes, après."
+  ],
+  "durees": [
+   4.5,
+   4.1,
+   4.4,
+   4.0,
+   4.7
+  ],
+  "morale": "La Torah se lit… et se regarde.",
+  "rav": "Pour les coutumes de ta communauté, demande à ton rav.",
+  "cta": "Enregistre cette vidéo pour la prochaine fois.",
+  "description": "Pendant la hagbaha, faut-il vraiment regarder les lettres du Sefer Torah ? La règle en 40 secondes. Sources : Massekhet Soferim 14:14 ; Choulhan Aroukh, Orah Haïm 134:2 ; Michna Beroura 134. Pour les coutumes de ta communauté, demande à ton rav.",
+  "hashtags": "#Halakha #SeferTorah #Hagbaha #Synagogue #Otiyot"
+ },
+ "he": {
+  "etiquette": "דקה של הלכה",
+  "question1": "מגביהים את ספר התורה מול כולם.",
+  "question2": "באמת צריך להסתכל באותיות?",
+  "oui": "כן",
+  "non": "לא",
+  "reponse": "כן.",
+  "cartes": [
+   "מצווה על כל האנשים והנשים לראות את הכתב.",
+   "פותחים את הספר לפחות שלושה עמודים.",
+   "המגביה מסתובב לאט, כדי שכולם יראו.",
+   "כשרואים את האותיות אומרים ״וזאת התורה״.",
+   "הספרדים מגביהים לפני הקריאה. רוב האשכנזים — אחריה."
+  ],
+  "durees": [
+   4.5,
+   4.1,
+   4.4,
+   4.0,
+   4.7
+  ],
+  "morale": "את התורה לא רק שומעים. גם רואים.",
+  "rav": "למנהג הקהילה שלך — שאל את הרב.",
+  "cta": "שמרו את הסרטון לפעם הבאה.",
+  "description": "בהגבהה, באמת צריך להסתכל באותיות של ספר התורה? ההלכה ב־40 שניות. מקורות: מסכת סופרים יד, יד; שולחן ערוך אורח חיים קלד, ב; משנה ברורה קלד. למנהג הקהילה שלך — שאל את הרב.",
+  "hashtags": "#הלכה #ספר_תורה #הגבהה #בית_כנסת #אותיות"
+ }
+}

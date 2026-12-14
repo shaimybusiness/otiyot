@@ -1,0 +1,69 @@
+{
+ "id": "c004",
+ "format": "La minute Halakha",
+ "titre": "Se lever quand le Sefer Torah passe ?",
+ "sources": [
+  "Choulhan Aroukh, Yoré Déa 282:2",
+  "Michna Beroura 146:17",
+  "Aroukh HaChoulhan, Yoré Déa 282"
+ ],
+ "temps": {
+  "minuteur": 5.4,
+  "revele": 10.4,
+  "fin": 38.4
+ },
+ "fr": {
+  "etiquette": "La minute Halakha",
+  "question1": "On sort le Sefer Torah de l’arche.",
+  "question2": "Faut-il se lever ?",
+  "oui": "OUI",
+  "non": "NON",
+  "reponse": "Oui.",
+  "cartes": [
+   "Quand le Sefer Torah est porté, on se lève.",
+   "On reste debout jusqu’à ce qu’il soit posé sur la bima…",
+   "… ou jusqu’à ce qu’on ne le voie plus.",
+   "Une fois posé sur la bima, on peut s’asseoir.",
+   "C’est une marque de respect pour la Torah."
+  ],
+  "durees": [
+   3.9,
+   4.2,
+   3.8,
+   4.0,
+   3.9
+  ],
+  "morale": "On se lève devant la Torah, comme devant un roi.",
+  "rav": "Pour ton cas précis, demande à ton rav.",
+  "cta": "Enregistre cette vidéo pour t’en souvenir.",
+  "description": "Quand on sort le Sefer Torah, faut-il se lever ? Et jusqu’à quand ? La règle en 40 secondes. Sources : Choulhan Aroukh, Yoré Déa 282:2 ; Michna Beroura 146:17. Pour ton cas précis, demande à ton rav.",
+  "hashtags": "#Halakha #SeferTorah #Torah #Synagogue #Otiyot"
+ },
+ "he": {
+  "etiquette": "דקה של הלכה",
+  "question1": "מוציאים את ספר התורה מהארון.",
+  "question2": "צריך לעמוד?",
+  "oui": "כן",
+  "non": "לא",
+  "reponse": "כן.",
+  "cartes": [
+   "כשמוליכים את ספר התורה — עומדים.",
+   "נשארים לעמוד עד שמניחים אותו על הבימה…",
+   "… או עד שהוא נעלם מהעיניים.",
+   "כשהוא מונח על הבימה, אפשר לשבת.",
+   "זה כבוד לתורה."
+  ],
+  "durees": [
+   3.9,
+   4.2,
+   3.8,
+   4.0,
+   3.9
+  ],
+  "morale": "עומדים בפני התורה, כמו בפני מלך.",
+  "rav": "למקרה שלך — שאל את הרב.",
+  "cta": "שמרו את הסרטון כדי לזכור.",
+  "description": "מוציאים ספר תורה: צריך לעמוד? ועד מתי? ההלכה ב־40 שניות. מקורות: שולחן ערוך יורה דעה רפב, ב; משנה ברורה קמו, יז. למקרה שלך — שאל את הרב.",
+  "hashtags": "#הלכה #ספר_תורה #תורה #בית_כנסת #אותיות"
+ }
+}

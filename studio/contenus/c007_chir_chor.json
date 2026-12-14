@@ -1,0 +1,71 @@
+{
+ "id": "c007",
+ "format": "Trouve l'erreur",
+ "titre": "Chir ou Chor : le yod et le vav",
+ "sources": [
+  "Talmud Menahot 29b (le vav de ויהרג et l’enfant)",
+  "Choulhan Aroukh, Orah Haïm 32:16 (cheélat tinok)"
+ ],
+ "mot1": [
+  "ש",
+  "י",
+  "ר"
+ ],
+ "mot2": [
+  "ש",
+  "ו",
+  "ר"
+ ],
+ "index_lettre": 1,
+ "espacement": 275,
+ "temps": {
+  "minuteur": 3.6,
+  "revele": 8.8,
+  "cartes": 13.4,
+  "fin": 36.2
+ },
+ "fr": {
+  "etiquette": "Trouve l’erreur",
+  "accroche1": "Une seule lettre change.",
+  "accroche2": "Tu la vois ?",
+  "sens1": "Chir = Chant",
+  "sens2": "Chor = Bœuf",
+  "cartes": [
+   "Le yod et le vav ont la même tête. Seule la longueur change.",
+   "Dans le Talmud, un trou avait coupé le pied d’un vav : il ressemblait à un yod.",
+   "On a appelé un enfant, ni trop savant ni trop simple. Ce qu’il lit décide."
+  ],
+  "durees": [
+   4.3,
+   4.8,
+   4.7
+  ],
+  "morale": "Quelques millimètres d’encre font la différence.",
+  "morale2": "C’est pour ça que chaque lettre du Sefer Torah compte.",
+  "cta": "Tu aurais trouvé ? Dis-le en commentaire.",
+  "description": "שיר ou שור : un chant ou un bœuf, selon la longueur d’une seule lettre. Et l’histoire du Talmud où un enfant décide. Sources : Menahot 29b ; Choulhan Aroukh, Orah Haïm 32:16.",
+  "hashtags": "#Hebreu #SeferTorah #Torah #Talmud #Otiyot"
+ },
+ "he": {
+  "etiquette": "מצא את ההבדל",
+  "accroche1": "רק אות אחת משתנה.",
+  "accroche2": "רואים אותה?",
+  "sens1": "שיר = זמר",
+  "sens2": "שור = בהמה",
+  "cartes": [
+   "לי׳ ולו׳ יש אותו ראש. רק האורך שונה.",
+   "בגמרא, נקב חתך את הרגל של ו׳ — והיא נראתה כמו י׳.",
+   "הביאו תינוק, לא חכם ולא טיפש. מה שהוא קורא — קובע."
+  ],
+  "durees": [
+   4.3,
+   4.8,
+   4.7
+  ],
+  "morale": "כמה מילימטרים של דיו עושים את ההבדל.",
+  "morale2": "לכן כל אות בספר התורה חשובה.",
+  "cta": "הייתם מוצאים? כתבו בתגובות.",
+  "description": "שיר או שור: לפי האורך של אות אחת. והסיפור בגמרא שבו תינוק מכריע. מקורות: מנחות כט ע״ב; שולחן ערוך אורח חיים לב, טז.",
+  "hashtags": "#עברית #ספר_תורה #תורה #גמרא #אותיות"
+ }
+}
