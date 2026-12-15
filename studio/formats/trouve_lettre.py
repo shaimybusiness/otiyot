@@ -56,9 +56,11 @@ def produire(d,lang,out_mp4):
         for k in range(int(dur)): cues.append((go+k,sons.tic() if k%2==0 else sons.toc()))
         cues+=[(rev,sons.impact()),(rev,sons.ding())];silences.append((go,rev))
         t=fin;cam.glisse(t)
-    # MORALE
-    e,_=bi(F.get('morale','Un œil attentif : c’est le premier outil du Sofer.'),Hh.get('morale','עין חדה: הכלי הראשון של הסופר.'),W/2,H*0.44,t+0.1,t+3.4,80,ratio=0.66,cle='serif_fr',gold=True,glow=True,wght=700,maxw=960);el+=e
-    cues.append((t,sons.ding()));t+=3.5
+    # LEÇON SOURCÉE puis MORALE
+    tl=t;dm=d.get('duree_morale',3.4);e,ins,t=lecon(d,t);el+=e;cues+=[(x,sons.whoosh(0.3)) for x in ins]
+    el+=source_bas(d,tl+0.2,t+dm)
+    e,_=bi(F.get('morale','Un œil attentif : c’est le premier outil du Sofer.'),Hh.get('morale','עין חדה: הכלי הראשון של הסופר.'),W/2,H*0.44,t+0.1,t+dm,80,ratio=0.66,cle='serif_fr',gold=True,glow=True,wght=700,maxw=960);el+=e
+    cues.append((t,sons.ding()));t+=dm+0.1
     # CTA
     e,_=bi(F['fin1'],Hh['fin1'],W/2,760,t,t+3.6,100,ratio=0.62,wght=800,couleur=(246,240,225),anim='pop');el+=e
     e,_=bi(F['cta'],Hh['cta'],W/2,1010,t+0.4,t+3.6,80,ratio=0.66,gold=True,glow=True,wght=800);el+=e

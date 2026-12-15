@@ -52,13 +52,16 @@ def produire(d,lang,out_mp4):
         ap.append(lambda img,tt,a=rev:flash_or(img,tt,a,0.35,0.22))
         e,_=bi(nv['fr'],nv['he'],W/2,1560,rev+0.35,fin,56,ratio=0.72,wght=700,maxw=940);el+=e
         ap.append(lambda img,tt,a=t0,b=fin,k=i+1:progression(img,tt,a,b,n,k,W/2,1840))
-        cam.push(rev,rev+0.8,1.0,1.14,bx,by).push(rev+1.9,rev+2.4,1.14,1.0,bx,by);cam.choc(rev,10)
+        cam.push(rev,rev+0.8,1.0,1.04,bx,by).push(rev+1.9,rev+2.4,1.04,1.0,bx,by);cam.choc(rev,10)
         cues+=[(t0,sons.whoosh(0.25)),(t0+0.1,sons.whoosh(0.25)),(go,sons.montee(dur))]
         for k in range(int(dur)): cues.append((go+k,sons.tic() if k%2==0 else sons.toc()))
         cues+=[(rev,sons.impact()),(rev,sons.ding()),(rev+0.35,sons.craie(0.35))];silences.append((go,rev))
         t=fin;cam.glisse(t)
-    e,_=bi(F.get('morale','Une seule lettre change le sens : chaque lettre du Sefer Torah compte.'),Hh.get('morale','אות אחת משנה את המשמעות: כל אות בספר התורה חשובה.'),W/2,H*0.44,t+0.1,t+3.6,78,ratio=0.66,cle='serif_fr',gold=True,glow=True,wght=700,maxw=960);el+=e
-    cues.append((t,sons.ding()));t+=3.7
+    # LEÇON SOURCÉE puis MORALE
+    t1=t;dm=d.get('duree_morale',3.6);e,ins,t=lecon(d,t);el+=e;cues+=[(x,sons.whoosh(0.3)) for x in ins]
+    el+=source_bas(d,t1+0.2,t+dm)
+    e,_=bi(F.get('morale','Une seule lettre change le sens : chaque lettre du Sefer Torah compte.'),Hh.get('morale','אות אחת משנה את המשמעות: כל אות בספר התורה חשובה.'),W/2,H*0.44,t+0.1,t+dm,78,ratio=0.66,cle='serif_fr',gold=True,glow=True,wght=700,maxw=960);el+=e
+    cues.append((t,sons.ding()));t+=dm+0.1
     e,_=bi(F['fin1'],Hh['fin1'],W/2,760,t,t+3.6,100,ratio=0.6,wght=800,couleur=(246,240,225),anim='pop');el+=e
     e,_=bi(F['cta'],Hh['cta'],W/2,1010,t+0.4,t+3.6,72,ratio=0.68,gold=True,glow=True,wght=800);el+=e
     e,_=bi(F.get('cta2','Prends ta lettre du Sefer Torah · otiyot613'),Hh.get('cta2','קחו אות בספר התורה · otiyot613'),W/2,1230,t+0.9,t+3.6,46,ratio=0.75,couleur=P['or_l'],wght=700);el+=e

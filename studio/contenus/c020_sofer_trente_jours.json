@@ -1,0 +1,90 @@
+{
+ "id": "c020",
+ "format": "L'erreur du Sofer",
+ "style": "tableau vert",
+ "moment": "Soir",
+ "titre": "L'erreur du Sofer : 30 jours pour corriger (ת/ח, ך/ן)",
+ "sources": [
+  "Chemot 20:8 (זכור את יום השבת)",
+  "Vayikra 19:18 (ואהבת לרעך כמוך)",
+  "Choulhan Aroukh, Yoré Déa 279:1 et 275:6",
+  "Rambam, Hilkhot Sefer Torah 7:12",
+  "Talmud, Ketoubot 19b"
+ ],
+ "validation": "Textes exacts ; à faire relire par le rav avant publication.",
+ "lettre_hook": "ת",
+ "niveaux": [
+  {
+   "mots": [
+    "זכור",
+    "את",
+    "יום",
+    "השבת"
+   ],
+   "changer": [
+    3,
+    3
+   ],
+   "par": "ח",
+   "duree": 5,
+   "fr": "ת ou ח : le ת a un petit pied tourné vers la gauche.",
+   "he": "ת או ח: לת׳ יש רגל קטנה שפונה שמאלה."
+  },
+  {
+   "mots": [
+    "ואהבת",
+    "לרעך",
+    "כמוך"
+   ],
+   "changer": [
+    2,
+    3
+   ],
+   "par": "ן",
+   "duree": 6,
+   "fr": "ך ou ן : le ך a un toit large, le ן une tête étroite.",
+   "he": "ך או ן: לך׳ יש גג רחב, לן׳ ראש צר."
+  }
+ ],
+ "lecon": [
+  {
+   "fr": "Une lettre fausse rend le Sefer Torah passoul. Alors, on le laisse comme ça ?",
+   "he": "אות שגויה פוסלת את ספר התורה. אז משאירים אותו כך?",
+   "duree": 4.4
+  },
+  {
+   "fr": "Non : pas plus de 30 jours. On le corrige, ou on le met à la gueniza.",
+   "he": "לא: לא יותר משלושים יום. מתקנים אותו, או גונזים אותו.",
+   "duree": 4.8
+  }
+ ],
+ "duree_morale": 3.6,
+ "fr": {
+  "hook1": "Deux versets célèbres.",
+  "hook2": "Dans chacun, une lettre fausse.",
+  "niveaux": [
+   "Niveau 1",
+   "Dernier niveau !"
+  ],
+  "etiquette_lecon": "La règle",
+  "source": "Choulhan Aroukh, Yoré Déa 279:1",
+  "morale": "Une erreur, ça ne se garde pas : ça se répare.",
+  "fin1": "2 sur 2 ?",
+  "cta": "Enregistre et refais le test.",
+  "simulation": "Simulation pédagogique — B contient une erreur volontaire"
+ },
+ "he": {
+  "hook1": "שני פסוקים מפורסמים.",
+  "hook2": "בכל אחד — אות אחת שגויה.",
+  "niveaux": [
+   "שלב 1",
+   "שלב אחרון!"
+  ],
+  "etiquette_lecon": "ההלכה",
+  "source": "שולחן ערוך, יורה דעה רעט, א",
+  "morale": "טעות לא שומרים. מתקנים.",
+  "fin1": "2 מתוך 2?",
+  "cta": "שמרו ונסו שוב.",
+  "simulation": "הדמיה לימודית — בשורה B יש טעות מכוונת"
+ }
+}

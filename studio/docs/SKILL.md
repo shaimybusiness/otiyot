@@ -56,6 +56,8 @@ Chaque vidéo doit **apprendre une vraie chose** tirée de la Torah, de la Halak
 - **L'erreur du Sofer** : la vraie règle de Halakha derrière (une seule lettre fausse ou manquante rend le Sefer Torah passoul — Rambam, Hilkhot Sefer Torah 7:11 ; Choulhan Aroukh Yoré Déa 275:6 ; כתיבה תמה), avec la source dans `morale`.
 - Jamais d'enseignement inventé ou approximatif : si la source n'est pas sûre, changer de sujet.
 
+**Leçon à l'écran (15 déc.)** : les formats « 3 secondes » et « Sofer » acceptent `lecon` (1-2 écrans {fr, he, duree, lettre}), `duree_morale`, et `source` / `etiquette_lecon` dans fr et he ; « Moutar ou Assour ? » accepte `chrono` et `duree_morale`. Pas de lettre hébraïque dans un texte français en police serif (carré vide) : utiliser `lettre` ou le nom de la lettre. Exemples : c016, c017, c019, c020.
+
 ## Règles absolues
 
 - **Confidentialité des chiffres (règle de Shai) : ne jamais mentionner le nombre total de lettres du Sefer Torah (304 805 ou tout autre total), ni le nombre de lettres prises ou restantes, ni un montant récolté, un objectif ou un palier en ₪** — ni dans la vidéo, ni dans la légende, la description, les hashtags, en français comme en hébreu. Seuls les prix (26 ₪ la lettre, 613 ₪ la ligne) peuvent apparaître. Une vidéo qui affiche un de ces chiffres n'est jamais publiée.

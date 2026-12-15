@@ -1,0 +1,64 @@
+{
+ "id": "c018",
+ "format": "Moutar ou Assour ?",
+ "style": "tableau vert",
+ "moment": "Matin",
+ "titre": "Jeûne du 10 Tévet : peut-on porter des chaussures en cuir ?",
+ "sources": [
+  "Choulhan Aroukh, Orah Haïm 550:2",
+  "Michna Beroura 550:6",
+  "Pniné Halakha, Zmanim 7:2",
+  "Melakhim II 25:1 (début du siège de Jérusalem)"
+ ],
+ "validation": "À faire relire par le rav avant publication.",
+ "reponse_index": 0,
+ "styles": [
+  0,
+  1
+ ],
+ "chrono": 4,
+ "duree_morale": 3.6,
+ "durees_cartes": [
+  4.0,
+  4.2,
+  4.4
+ ],
+ "fr": {
+  "hook": "Le jeûne du 10 Tévet arrive.",
+  "etiquette": "Moutar ou Assour ?",
+  "question": "Le 10 Tévet, peut-on porter des chaussures en cuir ?",
+  "choix": [
+   "MOUTAR",
+   "ASSOUR"
+  ],
+  "reponse": "Moutar.",
+  "cartes": [
+   "L'interdit des chaussures en cuir, c'est à Ticha Béav et à Kippour.",
+   "Le 10 Tévet, on ne mange pas et on ne boit pas, de l'aube à la nuit.",
+   "Ce jour-là, le siège de Jérusalem a commencé. On s'arrête pour s'en souvenir."
+  ],
+  "source": "Choulhan Aroukh, Orah Haïm 550:2 · Michna Beroura 550:6",
+  "cta": "Envoie-la à quelqu'un avant le jeûne.",
+  "rav": "Pour un cas précis, demande à ton rav.",
+  "morale": "Un jeûne, c'est surtout un moment pour revenir à Hachem."
+ },
+ "he": {
+  "hook": "צום עשרה בטבת מתקרב.",
+  "etiquette": "מותר או אסור?",
+  "question": "בעשרה בטבת, מותר לנעול נעלי עור?",
+  "choix": [
+   "מותר",
+   "אסור"
+  ],
+  "reponse": "מותר.",
+  "cartes": [
+   "איסור נעלי עור הוא בתשעה באב וביום כיפור.",
+   "בעשרה בטבת לא אוכלים ולא שותים, מעלות השחר עד הלילה.",
+   "ביום הזה התחיל המצור על ירושלים. עוצרים כדי לזכור."
+  ],
+  "source": "שולחן ערוך, אורח חיים תקנ, ב · משנה ברורה תקנ, ו",
+  "cta": "שלחו למישהו לפני הצום.",
+  "rav": "במקרה מסוים — שאלו את הרב.",
+  "morale": "הצום הוא קודם כול זמן לחזור אל השם."
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "id": "c017",
+ "format": "L'erreur du Sofer",
+ "style": "tableau vert",
+ "moment": "Soir",
+ "titre": "L'erreur du Sofer : un travail du Ciel (ג/נ, ם/ס, ב/כ)",
+ "sources": [
+  "Bereshit 2:8 (גן בעדן מקדם)",
+  "Chemot 13:17 (ויהי בשלח פרעה את העם)",
+  "Bereshit 28:10 (ויצא יעקב מבאר שבע)",
+  "Rambam, Hilkhot Sefer Torah 7:11 et 10:1 ; Choulhan Aroukh, Yoré Déa 275:6",
+  "Talmud, Erouvin 13a (Rabbi Yichmaël et Rabbi Méïr)"
+ ],
+ "validation": "Textes exacts ; à faire relire par le rav avant publication.",
+ "lettre_hook": "ג",
+ "niveaux": [
+  {
+   "mots": [
+    "גן",
+    "בעדן",
+    "מקדם"
+   ],
+   "changer": [
+    0,
+    0
+   ],
+   "par": "נ",
+   "duree": 4,
+   "fr": "ג ou נ : le ג a deux pieds, le נ repose sur une base.",
+   "he": "ג או נ: לג׳ יש שתי רגליים, לנ׳ יש בסיס ישר.",
+   "taille": 118
+  },
+  {
+   "mots": [
+    "ויהי",
+    "בשלח",
+    "פרעה",
+    "את",
+    "העם"
+   ],
+   "changer": [
+    4,
+    2
+   ],
+   "par": "ס",
+   "duree": 5,
+   "fr": "ם ou ס : le ם est carré, le ס est arrondi en bas.",
+   "he": "ם או ס: הם׳ מרובעת, הס׳ עגולה למטה."
+  },
+  {
+   "mots": [
+    "ויצא",
+    "יעקב",
+    "מבאר",
+    "שבע"
+   ],
+   "changer": [
+    2,
+    1
+   ],
+   "par": "כ",
+   "duree": 5,
+   "fr": "ב ou כ : le ב a un coin en bas à droite, le כ est rond.",
+   "he": "ב או כ: לב׳ יש פינה למטה מימין, הכ׳ עגולה."
+  }
+ ],
+ "lecon": [
+  {
+   "fr": "Une seule lettre fausse, et le Sefer Torah est passoul jusqu'à sa correction.",
+   "he": "אות אחת שגויה — וספר התורה פסול עד שיתקנו אותו.",
+   "duree": 4.4
+  },
+  {
+   "fr": "Rabbi Yichmaël à Rabbi Méïr, qui était sofer : « Sois attentif : ton travail est celui du Ciel. »",
+   "he": "רבי ישמעאל לרבי מאיר הסופר: ״הוי זהיר במלאכתך, שמלאכתך מלאכת שמים היא״.",
+   "duree": 5.4
+  }
+ ],
+ "duree_morale": 3.4,
+ "fr": {
+  "hook1": "Le Sofer relit chaque mot.",
+  "hook2": "Et toi, tu vois l'erreur ?",
+  "niveaux": [
+   "Niveau 1",
+   "Niveau 2",
+   "Dernier niveau !"
+  ],
+  "etiquette_lecon": "La règle",
+  "source": "Choulhan Aroukh, Yoré Déa 275:6 · Talmud, Erouvin 13a",
+  "morale": "Une petite lettre, une immense responsabilité.",
+  "fin1": "3 sur 3 ?",
+  "cta": "Envoie ce défi à un ami.",
+  "simulation": "Simulation pédagogique — B contient une erreur volontaire"
+ },
+ "he": {
+  "hook1": "הסופר בודק כל מילה.",
+  "hook2": "ואתם, רואים את הטעות?",
+  "niveaux": [
+   "שלב 1",
+   "שלב 2",
+   "שלב אחרון!"
+  ],
+  "etiquette_lecon": "ההלכה",
+  "source": "שולחן ערוך, יורה דעה רעה, ו · עירובין יג ע״א",
+  "morale": "אות קטנה, אחריות עצומה.",
+  "fin1": "3 מתוך 3?",
+  "cta": "שלחו את האתגר לחבר.",
+  "simulation": "הדמיה לימודית — בשורה B יש טעות מכוונת"
+ }
+}

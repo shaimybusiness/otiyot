@@ -1,0 +1,73 @@
+{
+ "id": "c019",
+ "format": "3 secondes pour trouver",
+ "style": "tableau vert",
+ "moment": "Après-midi",
+ "titre": "Trouve le ה : pourquoi cette lettre a une ouverture",
+ "sources": [
+  "Talmud, Menahot 29b"
+ ],
+ "validation": "À faire relire par le rav avant publication.",
+ "graine": 1913,
+ "niveaux": [
+  {
+   "cible": "ה",
+   "leurre": "ר",
+   "n": 30,
+   "duree": 3
+  },
+  {
+   "cible": "ה",
+   "leurre": "ת",
+   "n": 60,
+   "duree": 4
+  },
+  {
+   "cible": "ה",
+   "leurre": "ח",
+   "n": 96,
+   "duree": 6
+  }
+ ],
+ "lecon": [
+  {
+   "fr": "Le Hé est ouvert en bas : chacun est libre de partir.",
+   "he": "ה׳ פתוחה למטה: מי שרוצה לצאת, יוצא.",
+   "duree": 4.0,
+   "lettre": "ה"
+  },
+  {
+   "fr": "Et la petite ouverture en haut ? C'est pour celui qui revient.",
+   "he": "והפתח הקטן למעלה? הוא בשביל מי שחוזר בתשובה.",
+   "duree": 4.4,
+   "lettre": "ה"
+  }
+ ],
+ "duree_morale": 3.8,
+ "fr": {
+  "hook1": "Cette lettre",
+  "hook2": "cache une porte.",
+  "consigne": "Trouve le ה à chaque niveau. Puis découvre sa porte !",
+  "consigne_court": "Trouve le {c}",
+  "niveau": "Niveau {n}",
+  "dernier": "Dernier niveau !",
+  "etiquette_lecon": "Le Talmud enseigne",
+  "source": "Talmud, Menahot 29b",
+  "morale": "Il y a toujours une porte pour revenir.",
+  "fin1": "Tu l'avais vue ?",
+  "cta": "Envoie-la à un ami."
+ },
+ "he": {
+  "hook1": "האות הזאת",
+  "hook2": "מסתירה דלת.",
+  "consigne": "מצאו את ה׳ בכל שלב. ואז גלו את הדלת שלה!",
+  "consigne_court": "מצאו את האות {c}",
+  "niveau": "שלב {n}",
+  "dernier": "שלב אחרון!",
+  "etiquette_lecon": "התלמוד מלמד",
+  "source": "תלמוד בבלי, מנחות כט ע״ב",
+  "morale": "תמיד יש דלת לחזור דרכה.",
+  "fin1": "ראיתם אותה?",
+  "cta": "שלחו לחבר."
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "c016",
+ "format": "3 secondes pour trouver",
+ "style": "tableau vert",
+ "moment": "Après-midi",
+ "titre": "Trouve le ג puis le ד : pourquoi le Guimel court vers le Dalet",
+ "sources": [
+  "Talmud, Chabbat 104a"
+ ],
+ "validation": "À faire relire par le rav avant publication.",
+ "graine": 1612,
+ "niveaux": [
+  {
+   "cible": "ג",
+   "leurre": "נ",
+   "n": 48,
+   "duree": 4
+  },
+  {
+   "cible": "ד",
+   "leurre": "ר",
+   "n": 96,
+   "duree": 6
+  }
+ ],
+ "lecon": [
+  {
+   "fr": "Guimel, Dalet : « Gmol Dalim ». Donne à celui qui est dans le besoin.",
+   "he": "ג, ד: ״גמול דלים״. תן למי שצריך.",
+   "duree": 4.6,
+   "lettre": "גד"
+  },
+  {
+   "fr": "Pourquoi le pied du Guimel va-t-il vers le Dalet ? Celui qui donne court après celui qui a besoin.",
+   "he": "למה הרגל של ג׳ פונה אל ד׳? כך דרכו של גומל חסדים: לרוץ אחרי הדלים.",
+   "duree": 5.8,
+   "lettre": "גד"
+  }
+ ],
+ "duree_morale": 3.8,
+ "fr": {
+  "hook1": "Deux lettres,",
+  "hook2": "un secret.",
+  "consigne": "Trouve le ג, puis le ד. Le Talmud les relie !",
+  "consigne_court": "Trouve le {c}",
+  "niveau": "Niveau {n}",
+  "dernier": "Niveau 2 : plus dur !",
+  "etiquette_lecon": "Le Talmud enseigne",
+  "source": "Talmud, Chabbat 104a",
+  "morale": "N'attends pas qu'on te demande. Fais le premier pas.",
+  "fin1": "2 sur 2 ?",
+  "cta": "Partage ce secret !"
+ },
+ "he": {
+  "hook1": "שתי אותיות,",
+  "hook2": "סוד אחד.",
+  "consigne": "מצאו את ג׳, ואז את ד׳. התלמוד מחבר ביניהן!",
+  "consigne_court": "מצאו את האות {c}",
+  "niveau": "שלב {n}",
+  "dernier": "שלב 2: יותר קשה!",
+  "etiquette_lecon": "התלמוד מלמד",
+  "source": "תלמוד בבלי, שבת קד ע״א",
+  "morale": "אל תחכו שיבקשו מכם. עשו את הצעד הראשון.",
+  "fin1": "2 מתוך 2?",
+  "cta": "שתפו את הסוד!"
+ }
+}

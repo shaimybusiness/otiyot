@@ -1,0 +1,64 @@
+{
+ "id": "c015",
+ "format": "Moutar ou Assour ?",
+ "style": "tableau vert",
+ "moment": "Matin",
+ "titre": "Chabbat : peut-on sentir une fleur encore plantée ?",
+ "sources": [
+  "Choulhan Aroukh, Orah Haïm 336:10",
+  "Talmud, Soucca 37b",
+  "Orchot Shabbat 18:62 et Shemirat Shabbat K'hilchatah 26:22 (fleurs), cités par l'Orthodox Union",
+  "Pniné Halakha, Chabbat (plantes)"
+ ],
+ "validation": "À faire relire par le rav avant publication.",
+ "reponse_index": 0,
+ "styles": [
+  0,
+  1
+ ],
+ "chrono": 5,
+ "duree_morale": 3.8,
+ "durees_cartes": [
+  4.4,
+  3.8,
+  4.2
+ ],
+ "fr": {
+  "hook": "Attention : cette question est un piège.",
+  "etiquette": "Moutar ou Assour ?",
+  "question": "Chabbat, au jardin : peut-on sentir une fleur encore plantée ?",
+  "choix": [
+   "MOUTAR",
+   "ASSOUR"
+  ],
+  "reponse": "Moutar.",
+  "cartes": [
+   "Une fleur ne se mange pas. On la sent sur place, sans la cueillir.",
+   "Mais une pomme encore sur l'arbre… interdit de la sentir !",
+   "Pourquoi ? On risque de la cueillir pour la manger."
+  ],
+  "source": "Choulhan Aroukh, Orah Haïm 336:10",
+  "cta": "Enregistre-la avant Chabbat.",
+  "rav": "Pour un cas précis, demande à ton rav.",
+  "morale": "Nos Sages nous arrêtent un pas avant la faute."
+ },
+ "he": {
+  "hook": "זהירות: השאלה הזאת היא מלכודת.",
+  "etiquette": "מותר או אסור?",
+  "question": "שבת בגינה: מותר להריח פרח מחובר?",
+  "choix": [
+   "מותר",
+   "אסור"
+  ],
+  "reponse": "מותר.",
+  "cartes": [
+   "פרח לא אוכלים. מריחים אותו במקום, בלי לקטוף.",
+   "אבל תפוח שעדיין על העץ… אסור להריח!",
+   "למה? שמא יקטוף אותו כדי לאכול."
+  ],
+  "source": "שולחן ערוך, אורח חיים שלו, י",
+  "cta": "שמרו את הסרטון לפני שבת.",
+  "rav": "במקרה מסוים — שאלו את הרב.",
+  "morale": "חכמים עוצרים אותנו צעד אחד לפני הטעות."
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "c021",
+ "format": "Moutar ou Assour ?",
+ "style": "tableau vert",
+ "moment": "Matin",
+ "titre": "S'endormir cinq minutes avec ses tefilin ?",
+ "sources": [
+  "Choulhan Aroukh, Orah Haïm 44:1",
+  "Choulhan Aroukh HaRav, Orah Haïm 44:1"
+ ],
+ "validation": "À faire relire par le rav avant publication.",
+ "reponse_index": 1,
+ "styles": [
+  0,
+  1
+ ],
+ "chrono": 5,
+ "duree_morale": 3.6,
+ "durees_cartes": [
+  4.0,
+  4.2,
+  4.4
+ ],
+ "fr": {
+  "hook": "Ça arrive à beaucoup de monde le matin…",
+  "etiquette": "Moutar ou Assour ?",
+  "question": "Peut-on faire une petite sieste avec ses tefilin ?",
+  "choix": [
+   "MOUTAR",
+   "ASSOUR"
+  ],
+  "reponse": "Assour.",
+  "cartes": [
+   "Même quelques minutes : tant qu'ils sont sur la tête et le bras, on ne dort pas.",
+   "Pourquoi ? Dormir avec ses tefilin, c'est leur manquer de respect.",
+   "Fatigué ? On les retire d'abord. Les rares exceptions se demandent au rav."
+  ],
+  "source": "Choulhan Aroukh, Orah Haïm 44:1",
+  "cta": "Envoie-la à un ami qui met les tefilin.",
+  "rav": "Pour un cas précis, demande à ton rav.",
+  "morale": "Porter les tefilin, c'est être présent."
+ },
+ "he": {
+  "hook": "זה קורה לא מעט בבוקר…",
+  "etiquette": "מותר או אסור?",
+  "question": "מותר לנמנם קצת עם התפילין?",
+  "choix": [
+   "מותר",
+   "אסור"
+  ],
+  "reponse": "אסור.",
+  "cartes": [
+   "אפילו כמה דקות: כל עוד הן על הראש והזרוע, לא ישנים.",
+   "למה? לישון עם תפילין זה זלזול בכבודן.",
+   "עייפים? קודם חולצים אותן. על המקרים החריגים שואלים את הרב."
+  ],
+  "source": "שולחן ערוך, אורח חיים מד, א",
+  "cta": "שלחו לחבר שמניח תפילין.",
+  "rav": "במקרה מסוים — שאלו את הרב.",
+  "morale": "להניח תפילין זה להיות נוכח."
+ }
+}

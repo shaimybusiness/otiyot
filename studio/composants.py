@@ -289,3 +289,24 @@ def balayage(sp,t,t0,d=1.2):
     u=(t-t0)/d;w=sp.shape[1];x=np.arange(w,dtype=np.float32);c=(u*1.4-0.2)*w
     m=np.exp(-((x-c)/(w*0.08))**2)[None,:,None]*0.6
     out=sp.copy();out[...,:3]=np.minimum(out[...,3:4],out[...,:3]+m*out[...,3:4]);return out
+# ================= leçon sourcée (exigence de fond) =================
+def lecon(d,t,size=70):
+    """Écrans d'enseignement avant la morale. d['lecon'] = [{fr,he,duree,lettre?}], facultatif (pas de lettre hébraïque dans fr : la police serif ne l'a pas ; utiliser lettre) ; d['fr'|'he']['source'] en bas.
+    Renvoie (éléments, instants d'apparition, nouvel instant t)."""
+    els=[];inst=[]
+    L=d.get('lecon',[])
+    if not L: return els,inst,t
+    t0=t
+    for e in L:
+        du=e.get('duree',4.2)
+        x,_=bi(e['fr'],e['he'],W/2,H*(0.53 if e.get('lettre') else 0.46),t+0.1,t+du,size,ratio=0.7,cle='serif_fr',couleur=(246,240,225),wght=600,maxw=900)
+        els+=x;inst.append(t)
+        if e.get('lettre'): els.append(El(texte(e['lettre'],260,cle='stam',gold=True,glow=True),W/2,590,t+0.1,t+du,'pop'))
+        t+=du
+    if d['fr'].get('etiquette_lecon'):
+        x,_=bi(d['fr']['etiquette_lecon'],d['he']['etiquette_lecon'],W/2,330,t0,t,44,ratio=0.8,couleur=P['or_l'],wght=700,anim='fade');els+=x
+    return els,inst,t
+def source_bas(d,t0,t1):
+    """Source de l'enseignement, petite, sous la leçon et la morale."""
+    if not d['fr'].get('source'): return []
+    return bi(d['fr']['source'],d['he']['source'],W/2,1470,t0,t1,32,ratio=0.9,couleur=(176,190,180),wght=500,anim='fade')[0]

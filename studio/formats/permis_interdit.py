@@ -20,7 +20,7 @@ def produire(d,lang,out_mp4):
     cues+=[(t,sons.whoosh(0.35))]
     n=len(F['choix']);bonne=d['reponse_index'];tc=t+2.2
     bw=300 if n==3 else 420;bh=200;gap=26;tot=n*bw+(n-1)*gap;xs=[W/2-tot/2+bw/2+i*(bw+gap) for i in range(n)];Y=1120
-    go=tc+0.9;rev=go+5;fin_rev=rev+2.8
+    ch=d.get('chrono',5);dm=d.get('duree_morale',3.4);go=tc+0.9;rev=go+ch;fin_rev=rev+2.8
     for i in range(n):
         s=d.get('styles',[0,1,2])[i]
         if s==0: sp=cadre_bi(F['choix'][i],Hh['choix'][i],bw,bh,P['or']+(255,),None,P['vert_p'],size=58 if n==3 else 64,ratio=0.72)
@@ -32,9 +32,9 @@ def produire(d,lang,out_mp4):
             el.append(El(pale,xs[i],Y,rev,fin_rev,'fade',duree=0.25))
         else: bx=xs[i]
     silences.append((go,rev))
-    av.append(lambda img,tt:chrono_a(img,tt,go,5,W/2,1520,100,coul_chiffre=CREME,piste=(60,80,66)))
-    for k in range(5): cues.append((go+k,sons.tic() if k%2==0 else sons.toc()))
-    cues+=[(go,sons.montee(5)),(rev,sons.impact()),(rev,sons.ding())]
+    av.append(lambda img,tt:chrono_a(img,tt,go,ch,W/2,1520,100,coul_chiffre=CREME,piste=(60,80,66)))
+    for k in range(ch): cues.append((go+k,sons.tic() if k%2==0 else sons.toc()))
+    cues+=[(go,sons.montee(ch)),(rev,sons.impact()),(rev,sons.ding())]
     ap.append(lambda img,tt:contour_or(img,tt,rev,bx,Y,bw*0.62,bh*0.66,0.45,fin_rev,ep=6,glow=0.6))
     ap.append(lambda img,tt:onde(img,tt,rev,bx,Y,120,520,0.9))
     ap.append(lambda img,tt:flash_or(img,tt,rev,0.4,0.2))
@@ -53,8 +53,8 @@ def produire(d,lang,out_mp4):
     # MORALE
     for x in el:
         if x.t1==99: x.t1=t
-    e,_=bi(F['morale'],Hh['morale'],W/2,H*0.44,t+0.1,t+3.4,82,ratio=0.66,cle='serif_fr',gold=True,glow=True,wght=700,maxw=960);el+=e
-    cues.append((t,sons.ding()));cam.push(t,t+3.4,1.0,1.04);t+=3.5
+    e,_=bi(F['morale'],Hh['morale'],W/2,H*0.44,t+0.1,t+dm,82,ratio=0.66,cle='serif_fr',gold=True,glow=True,wght=700,maxw=960);el+=e
+    cues.append((t,sons.ding()));cam.push(t,t+dm,1.0,1.04);t+=dm+0.1
     # CTA
     e,_=bi(F['cta'],Hh['cta'],W/2,860,t,t+3.6,74,ratio=0.66,cle='sans',couleur=CREME,wght=800,anim='pop');el+=e
     e,_=bi(F.get('cta2','Prends ta lettre du Sefer Torah · otiyot613'),Hh.get('cta2','קחו אות בספר התורה · otiyot613'),W/2,1110,t+0.5,t+3.6,48,ratio=0.75,cle='sans',couleur=P['or_l'],wght=700);el+=e
