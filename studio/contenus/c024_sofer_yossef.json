@@ -1,0 +1,93 @@
+{
+ "id": "c024",
+ "format": "L'erreur du Sofer",
+ "style": "tableau vert",
+ "moment": "Soir",
+ "titre": "L'erreur du Sofer : Yossef et ses frères (ע/צ, י/ו)",
+ "sources": [
+  "Bereshit 45:3 (אני יוסף העוד אבי חי)",
+  "Bereshit 45:28 (עוד יוסף בני חי)",
+  "Talmud, Meguila 18b",
+  "Keset HaSofer 4:5-6",
+  "Choulhan Aroukh, Yoré Déa 275:6"
+ ],
+ "validation": "Textes exacts ; à faire relire par le rav avant publication.",
+ "lettre_hook": "א",
+ "niveaux": [
+  {
+   "mots": [
+    "אני",
+    "יוסף",
+    "העוד",
+    "אבי",
+    "חי"
+   ],
+   "changer": [
+    2,
+    1
+   ],
+   "par": "צ",
+   "duree": 5,
+   "fr": "ע ou צ : le ע descend en biais, le צ repose sur une base droite.",
+   "he": "ע או צ: הע׳ יורדת באלכסון, הצ׳ עומדת על בסיס ישר."
+  },
+  {
+   "mots": [
+    "עוד",
+    "יוסף",
+    "בני",
+    "חי"
+   ],
+   "changer": [
+    2,
+    2
+   ],
+   "par": "ו",
+   "taille": 116,
+   "duree": 6,
+   "fr": "י ou ו : le י reste en haut, le ו descend jusqu'en bas.",
+   "he": "י או ו: הי׳ נשארת למעלה, הו׳ יורדת עד למטה."
+  }
+ ],
+ "lecon": [
+  {
+   "fr": "Une lettre fausse rend le Sefer Torah passoul. Et si le Sofer connaît la Torah par cœur ?",
+   "he": "אות שגויה פוסלת את ספר התורה. ומה אם הסופר יודע את התורה בעל פה?",
+   "duree": 5.0
+  },
+  {
+   "fr": "Même lui n'écrit pas de mémoire. Il copie un texte vérifié, et dit chaque mot à voix haute avant de l'écrire.",
+   "he": "גם הוא לא כותב מהזיכרון. הוא מעתיק מספר מוגה, ואומר כל מילה בקול לפני שהוא כותב אותה.",
+   "duree": 6.0
+  }
+ ],
+ "duree_morale": 3.6,
+ "fr": {
+  "hook1": "« Je suis Yossef ! »",
+  "hook2": "Le verset est célèbre. L'erreur, bien cachée.",
+  "niveaux": [
+   "Niveau 1",
+   "Dernier niveau !"
+  ],
+  "etiquette_lecon": "La règle",
+  "source": "Talmud, Meguila 18b · Keset HaSofer 4:5-6",
+  "morale": "Même quand on sait, on vérifie.",
+  "fin1": "2 sur 2 ?",
+  "cta": "Envoie ce défi à ton frère.",
+  "simulation": "Simulation pédagogique — B contient une erreur volontaire"
+ },
+ "he": {
+  "hook1": "״אני יוסף!״",
+  "hook2": "הפסוק מפורסם. הטעות מוסתרת היטב.",
+  "niveaux": [
+   "שלב 1",
+   "שלב אחרון!"
+  ],
+  "etiquette_lecon": "ההלכה",
+  "source": "תלמוד בבלי, מגילה יח ע״ב · קסת הסופר ד, ה־ו",
+  "morale": "גם מי שיודע — בודק.",
+  "fin1": "2 מתוך 2?",
+  "cta": "שלחו את האתגר לאח שלכם.",
+  "simulation": "הדמיה לימודית — בשורה B יש טעות מכוונת"
+ }
+}

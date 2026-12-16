@@ -1,0 +1,64 @@
+{
+ "id": "c022",
+ "format": "Moutar ou Assour ?",
+ "style": "tableau vert",
+ "moment": "Matin",
+ "titre": "Prendre le talit d'un autre sans lui demander ?",
+ "sources": [
+  "Choulhan Aroukh, Orah Haïm 14:4",
+  "Michna Beroura 14:13-15",
+  "Choulhan Aroukh HaRav, Orah Haïm 14:9-10",
+  "Tour et Beit Yossef, Orah Haïm 14"
+ ],
+ "validation": "À faire relire par le rav avant publication.",
+ "reponse_index": 0,
+ "styles": [
+  0,
+  1
+ ],
+ "chrono": 6,
+ "duree_morale": 3.6,
+ "durees_cartes": [
+  4.4,
+  5.0,
+  4.0
+ ],
+ "fr": {
+  "hook": "Tu as oublié ton talit…",
+  "etiquette": "Moutar ou Assour ?",
+  "question": "À la synagogue, peut-on mettre le talit d'un autre sans lui demander ?",
+  "choix": [
+   "MOUTAR",
+   "ASSOUR"
+  ],
+  "reponse": "Moutar.",
+  "cartes": [
+   "On suppose que chacun est heureux qu'une mitsva se fasse avec ses affaires.",
+   "Mais seulement de temps en temps, et sur place. En semaine, on le replie comme on l'a trouvé.",
+   "Le propriétaire est là ? Alors on lui demande d'abord."
+  ],
+  "source": "Choulhan Aroukh, Orah Haïm 14:4 · Michna Beroura 14:13",
+  "cta": "Envoie-la à ton voisin de synagogue.",
+  "rav": "Pour un cas précis, demande à ton rav.",
+  "morale": "Une mitsva se fait aussi avec le respect de l'autre."
+ },
+ "he": {
+  "hook": "שכחתם את הטלית…",
+  "etiquette": "מותר או אסור?",
+  "question": "בבית הכנסת, מותר להתעטף בטלית של אחר בלי לשאול אותו?",
+  "choix": [
+   "מותר",
+   "אסור"
+  ],
+  "reponse": "מותר.",
+  "cartes": [
+   "מניחים שאדם שמח שעושים מצווה בחפציו.",
+   "אבל רק באקראי, ובמקום. ביום חול מקפלים אותה כמו שמצאנו.",
+   "בעל הטלית נמצא שם? קודם שואלים אותו."
+  ],
+  "source": "שולחן ערוך, אורח חיים יד, ד · משנה ברורה יד, יג",
+  "cta": "שלחו לשכן שלכם בבית הכנסת.",
+  "rav": "במקרה מסוים — שאלו את הרב.",
+  "morale": "מצווה עושים גם מתוך כבוד לזולת."
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "id": "c023",
+ "format": "3 secondes pour trouver",
+ "style": "tableau vert",
+ "moment": "Après-midi",
+ "titre": "Trouve les 3 lettres du mot « Emet » (vérité)",
+ "sources": [
+  "Talmud, Chabbat 104a"
+ ],
+ "validation": "À faire relire par le rav avant publication.",
+ "graine": 613,
+ "niveaux": [
+  {
+   "cible": "א",
+   "leurre": "צ",
+   "n": 48,
+   "duree": 3
+  },
+  {
+   "cible": "מ",
+   "leurre": "ס",
+   "n": 60,
+   "duree": 4
+  },
+  {
+   "cible": "ת",
+   "leurre": "ה",
+   "n": 96,
+   "duree": 6
+  }
+ ],
+ "lecon": [
+  {
+   "fr": "Emet, la vérité. Dans l'alphabet, ses 3 lettres sont loin l'une de l'autre.",
+   "he": "אמת: שלוש האותיות שלה רחוקות זו מזו באלף־בית.",
+   "duree": 4.8,
+   "lettre": "אמת"
+  },
+  {
+   "fr": "Chéker, le mensonge : ses lettres se suivent. Il est partout. La vérité, il faut la chercher.",
+   "he": "שקר: האותיות שלו צמודות. השקר מצוי, ואת האמת צריך לחפש.",
+   "duree": 5.4,
+   "lettre": "שקר"
+  }
+ ],
+ "duree_morale": 3.6,
+ "fr": {
+  "hook1": "3 lettres.",
+  "hook2": "1 mot secret.",
+  "consigne": "Trouve une lettre par niveau. Ensemble, elles forment un mot !",
+  "consigne_court": "Trouve le {c}",
+  "niveau": "Niveau {n}",
+  "dernier": "Dernier niveau !",
+  "etiquette_lecon": "Le Talmud enseigne",
+  "source": "Talmud, Chabbat 104a",
+  "morale": "La vérité tient debout. Le mensonge, non.",
+  "fin1": "Tu avais deviné ?",
+  "cta": "Défie un vrai ami."
+ },
+ "he": {
+  "hook1": "3 אותיות.",
+  "hook2": "מילה סודית אחת.",
+  "consigne": "מצאו אות אחת בכל שלב. יחד הן יוצרות מילה!",
+  "consigne_court": "מצאו את האות {c}",
+  "niveau": "שלב {n}",
+  "dernier": "שלב אחרון!",
+  "etiquette_lecon": "התלמוד מלמד",
+  "source": "תלמוד בבלי, שבת קד ע״א",
+  "morale": "האמת עומדת. השקר לא עומד.",
+  "fin1": "ניחשתם את המילה?",
+  "cta": "אתגרו חבר אמיתי."
+ }
+}
