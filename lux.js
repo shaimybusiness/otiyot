@@ -103,6 +103,32 @@ let NOM=null,NV3=null;
   q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();ferme()}else if(e.key==='Tab'){const F=[...q.querySelectorAll('button')],a=F[0],z=F[F.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
   addEventListener('ot:paracha',e=>{k=e.detail;bouton()});bouton()})();
 
+/* ---------------- le panier : un panneau à part, blanc et uni, et un seul bouton en haut de la page ---------------- */
+(function(){const hc=document.querySelector('header .hcta');if(!hc)return;
+  const T={p:['Panier','Basket','סל'],v:['Votre panier','Your basket','הסל שלכם'],a:['Ajouté à votre panier','Added to your basket','נוסף לסל שלכם'],vide:['Votre panier est vide.','Your basket is empty.','הסל שלכם ריק.'],
+    pay:['Passer au paiement','Go to payment','מעבר לתשלום'],re:['Choisir une autre lettre','Choose another letter','לבחור אות נוספת'],pour:['Pour %','For %','עבור %'],nom:['Un nom · % lettres','A name · % letters','שם · % אותיות'],lt:['% lettres','% letters','% אותיות'],
+    lg:['Une ligne entière','A whole line','שורה שלמה'],co:['Une colonne entière','A whole column','עמוד שלם'],ot:['Retirer','Remove','הסרה'],f:['Fermer','Close','סגירה']},X=(k,v)=>T[k][LI[lang]].replace('%',v);
+  const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l1 11.5h-15zM8.8 8.5V7a3.2 3.2 0 0 1 6.4 0v1.5"/></svg>',ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',cx='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const b=el('button','lxb'),q=el('div','lxk');b.type='button';b.setAttribute('aria-haspopup','dialog');hc.after(b);
+  q.innerHTML='<div class="lxk-f"></div><div class="lxk-b" role="dialog" aria-modal="true" aria-labelledby="lxkh" tabindex="-1"></div>';document.body.appendChild(q);const B=q.querySelector('.lxk-b');let neuf=0,rendu=null;
+  /* ce que contient chaque ligne du panier */
+  const quoi=x=>x.gift?['₪',t('gift'),'']:x.par!=null?[PS[x.par][2][0],t('ppar',lang==='he'?PS[x.par][2]:PS[x.par][1]),'']:x.col!=null?[LT(x.ids[0]),X('co'),'']:x.line?[LT(x.ids[0]),X('lg'),loc(x.ids[0])]:x.name?[LT(x.ids[0]),X('nom',x.ids.length),x.word]:x.ids.length>1?[LT(x.ids[0]),X('lt',x.ids.length),loc(x.ids[0])]:[LT(x.ids[0]),t('plet'),loc(x.ids[0])];
+  const maj=()=>{const n=cart.length;H.classList.toggle('lxplein',n>0);b.innerHTML=ic+'<span>'+X('p')+'</span><i>'+n+'</i>';b.setAttribute('aria-label',X('v')+' · '+n);if(q.classList.contains('on'))corps()};
+  const corps=()=>{const n=cart.length;B.innerHTML='<div class="lxk-t"><h3 id="lxkh">'+(neuf&&n?'<span>'+ck+'</span>':'')+X(neuf&&n?'a':'v')+'</h3><button type="button" class="lxk-x" aria-label="'+X('f')+'">'+cx+'</button></div>'+
+    (n?'<ul>'+cart.map((x,i)=>{const [g,a,c]=quoi(x);return `<li><b class="lxk-g" lang="he">${g}</b><div><strong>${a}</strong>${c?`<small${x.name?' class="he" lang="he"':''}>${c}</small>`:''}${x.who?`<small>${X('pour',esc(x.who))}</small>`:''}</div><div class="lxk-p"><span>${fP(x.price)} ₪</span><button type="button" data-r="${i}">${X('ot')}</button></div></li>`}).join('')+'</ul><div class="lxk-s"><span>'+t('total')+'</span><b>'+fP(tot())+' ₪</b></div><button type="button" class="lxk-1">'+X('pay')+'</button>':'<p>'+X('vide')+'</p>')+'<button type="button" class="lxk-2">'+X('re')+'</button>'};
+  const ouvre=k=>{neuf=k;rendu=document.activeElement;corps();q.classList.add('on');B.focus({preventScroll:true})},ferme=()=>{if(!q.classList.contains('on'))return;q.classList.remove('on');const r=rendu&&rendu.isConnected&&rendu.offsetParent?rendu:b;r.focus({preventScroll:true})};
+  b.onclick=()=>ouvre(0);
+  q.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){cart.splice(+r.dataset.r,1);neuf=0;updCart();B.focus({preventScroll:true})}else if(e.target.closest('.lxk-x,.lxk-f'))ferme();else if(e.target.closest('.lxk-1')){ferme();pay()}
+    else if(e.target.closest('.lxk-2')){ferme();const s=$('rouleau').getBoundingClientRect();if(s.top>innerHeight*.5||s.bottom<innerHeight*.5)jump('rouleau')}});
+  q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();ferme()}else if(e.key==='Tab'){const F=[...B.querySelectorAll('button')],a=F[0],z=F[F.length-1],d=document.activeElement;if(e.shiftKey&&(d===a||d===B)){e.preventDefault();z.focus()}else if(!e.shiftKey&&d===z){e.preventDefault();a.focus()}}});
+  /* le calcul du panier reste celui du site ; on ajoute seulement l'affichage */
+  const u0=updCart;updCart=function(){u0();maj()};
+  const p0=pay;pay=function(){maj();ferme();return p0.apply(this,arguments)};
+  const l0=addL;addL=function(i,now){l0(i,now);if(!now)ouvre(1)};
+  const r0=addRow;addRow=function(i){r0(i);if(!$('mask').classList.contains('on'))ouvre(1)};
+  const c0=addCol;addCol=function(k,now){c0(k,now);if(!now)ouvre(1)};
+  new MutationObserver(maj).observe(H,{attributes:true,attributeFilter:['lang']});maj()})();
+
 /* ---------------- langue : on réapplique tous les textes ---------------- */
 setLang(lang);
 

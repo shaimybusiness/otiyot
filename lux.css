@@ -253,3 +253,60 @@ html.lux .iph-ttl small{direction:ltr;unicode-bidi:isolate}
 .lxz0,.lxz0 *,.lxz0 *::before,.lxz0 *::after{animation-play-state:paused!important}
 @keyframes lxbrume{0%{opacity:0;transform:translate3d(0,0,0)}18%,70%{opacity:var(--o)}100%{opacity:0;transform:translate3d(var(--sx),calc(var(--vh,1vh)*-90),0)}}
 html.lux .lt{animation-name:lxbrume!important;text-shadow:none;filter:none;will-change:transform,opacity}
+
+/* ===== PANIER : un espace à part, blanc et uni, qui ne se mélange pas au site ===== */
+html.lux #cart{display:none!important}
+html.lux header .lxb{display:none}
+html.lux.lxplein header .hcta{display:none!important}
+html.lux.lxplein header .lxb{display:flex;align-items:center;gap:9px;min-height:40px;padding:0 8px 0 14px;border:0;border-radius:999px;background:#0D3028;color:#fff;font:500 14px/1 var(--f);cursor:pointer}
+html.lux[dir=rtl] header .lxb{padding:0 14px 0 8px}
+html.lux .lxb svg{width:18px;height:18px;flex:none}
+html.lux .lxb i{display:grid;place-items:center;min-width:24px;height:24px;border-radius:12px;padding:0 6px;box-sizing:border-box;background:#fff;color:#0D3028;font:600 13px/1 var(--f)}
+html.lux .lxk{position:fixed;inset:0;z-index:130;visibility:hidden;transition:visibility 0s .4s}
+html.lux .lxk.on{visibility:visible;transition:none}
+html.lux .lxk-f{position:absolute;inset:0;background:rgba(10,14,12,.6);opacity:0;transition:opacity .35s}
+html.lux .lxk.on .lxk-f{opacity:1}
+html.lux .lxk-b{position:absolute;inset-block:0;inset-inline-end:0;box-sizing:border-box;width:min(440px,100vw);display:flex;flex-direction:column;padding:28px 32px 32px;background:#fff;color:#141614;font:400 15px/1.45 var(--f);outline:0;transform:translateX(100%);transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+html.lux[dir=rtl] .lxk-b{transform:translateX(-100%)}
+html.lux .lxk.on .lxk-b{transform:none}
+html.lux .lxk-t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid #E4E5E2}
+html.lux .lxk-t h3{display:flex;align-items:center;gap:12px;margin:0;font:600 19px/1.25 var(--f)!important;letter-spacing:0;color:#141614!important}
+html.lux .lxk-t h3 span{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#0D3028;color:#fff}
+html.lux .lxk-t h3 svg{width:16px;height:16px}
+html.lux .lxk-x{flex:none;width:44px;height:44px;margin-inline-end:-10px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#141614;cursor:pointer}
+html.lux .lxk-x svg{width:20px;height:20px}
+html.lux .lxk ul{list-style:none;margin:0;padding:0;overflow:auto;overscroll-behavior:contain;flex:0 1 auto;min-height:92px}
+html.lux .lxk li{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;margin:0;padding:18px 0;border-bottom:1px solid #E4E5E2}
+html.lux .lxk-g{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#F2F2F0;font:400 27px/1 "Stam Otiyot","David Libre",serif;color:#141614}
+html.lux .lxk strong{display:block;font:600 15px/1.4 var(--f);color:#141614}
+html.lux .lxk small{display:block;font:400 13.5px/1.45 var(--f);letter-spacing:0;color:#5E635F;text-wrap:balance}
+html.lux .lxk small.he{font:400 18px/1.4 "Stam Otiyot","David Libre",serif;color:#141614}
+html.lux .lxk-p{display:flex;flex-direction:column;align-items:flex-end;font:600 15px/1.4 var(--f)}
+html.lux .lxk-p button{min-height:36px;padding:0;border:0;background:none;color:#5E635F;font:400 13.5px/1 var(--f);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html.lux .lxk-s{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0;font:400 15px/1 var(--f)}
+html.lux .lxk-s b{font:600 24px/1 var(--f);color:#141614}
+html.lux .lxk p{margin:28px 0;color:#5E635F}
+html.lux .lxk-1,html.lux .lxk-2{flex:none;width:100%;min-height:54px;border-radius:14px;font:600 15.5px/1.2 var(--f);cursor:pointer}
+html.lux .lxk-1{border:0;background:#0D3028;color:#fff}
+html.lux .lxk-2{margin-top:10px;border:1px solid #CDD0CC;background:#fff;color:#141614}
+html.lux .lxk button:focus-visible,html.lux .lxb:focus-visible{outline:2px solid #C89B52;outline-offset:2px}
+@media (max-width:700px){
+  html.lux.lxplein header .lxb{font-size:13px;min-height:36px;gap:7px;padding-inline-start:12px;padding-inline-end:6px}
+  html.lux .lxk-b,html.lux[dir=rtl] .lxk-b{inset:auto 0 0;width:100%;max-height:88vh;max-height:88svh;padding:16px 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;transform:translateY(100%)}
+}
+@media (prefers-reduced-motion:reduce){html.lux .lxk-b,html.lux .lxk-f{transition:none}}
+
+/* fenêtres « lettre » et « paiement » : même fond blanc uni, une action principale bien visible */
+html.lux.clair.prestige #modal.modal{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important}
+html.lux.clair .mask{background:rgba(10,14,12,.6)!important}
+html.lux.clair.prestige #modal .btn{font:600 15.5px/1.2 var(--f)!important;letter-spacing:0!important;text-transform:none!important;border-radius:14px!important;min-height:50px}
+html.lux.clair.prestige #modal .it span:last-child{white-space:nowrap}
+/* un prénom est écrit : « acheter tout le nom » devient l'action principale, la lettre seule passe en second */
+html.lux.clair.prestige #modal .nmz.on~#qadd{background:#fff!important;border:1px solid #CDD0CC!important;color:#141614!important;-webkit-text-fill-color:#141614!important;box-shadow:none!important}
+html.lux.clair.prestige #modal .btn.o{background:#fff!important;border:1px solid #CDD0CC!important;color:#141614!important;-webkit-text-fill-color:#141614!important}
+html.lux.clair.prestige #mask #modal #gfb.btn.o,html.lux.clair.prestige #mask #modal #gfb.btn.o:hover{background:transparent!important;box-shadow:none!important;filter:none!important;border:0!important;min-height:44px;color:#5E635F!important;-webkit-text-fill-color:#5E635F!important;font-weight:400!important;text-decoration:underline;text-underline-offset:3px}
+html.lux.clair.prestige #modal>.mu:first-of-type,html.lux.clair.prestige #modal #qf{font:400 14px/1.45 var(--f)!important;letter-spacing:0!important;text-transform:none!important;color:#5E635F!important;-webkit-text-fill-color:#5E635F!important}
+/* pas de remplissage vert au toucher sur les boutons blancs : leur texte reste toujours lisible */
+html.lux.clair.prestige #modal .btn.o::before,html.lux.clair.prestige #modal .btn.o::after,html.lux.clair.prestige #modal #qadd::before,html.lux.clair.prestige #modal #qadd::after{display:none!important}
+html.lux.clair.prestige #modal .btn.o:hover{filter:none!important;border-color:#141614!important}
+html.lux.clair.prestige #modal #gfb:hover{color:#141614!important;-webkit-text-fill-color:#141614!important}
