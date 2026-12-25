@@ -20,7 +20,7 @@ sortie.mkdir(parents=True)
 codes = "".join(f.read_text(encoding="utf-8") for f in (racine / "js").glob("*.js") if "three" not in f.name)
 for motif in ("img/*", "js/*.js", "fonts/*", "otiyot-pub*.mp4"):
     for f in racine.glob(motif):
-        utile = f.name in page or f.name in codes or re.fullmatch(r"g\d+(-s)?\.webp", f.name)
+        utile = f.name in page or f.name in codes or re.fullmatch(r"g\d+(-[smr])?\.webp", f.name)
         if f.is_file() and utile:
             cible = sortie / f.relative_to(racine)
             cible.parent.mkdir(exist_ok=True)
