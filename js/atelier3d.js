@@ -227,7 +227,7 @@ const OBJETS = {
 function nomVue(c, zone, scene) {
   const v = vue(c, zone, {z: 12, fov: 26, max: MOB ? 1.5 : 1.6, init: v => {
     v.s.fog = new THREE.Fog(0xe9e9e7, 11, 23); v.mots = new THREE.Group(); v.s.add(v.mots); v.L = []; v.fond = [];
-    const AB = 'אבגדהוזחטיכלמנסעפצקרשת', n = MOB ? 9 : 18;
+    const AB = 'אבגדהוזחטיכלמנסעפצקרשת', n = innerWidth <= 820 ? 0 : 18;
     for (let i = 0; i < n; i++) { const o = lettre(AB[(i * 7 + 3) % 22]), k = i / n, cote = i % 2 ? 1 : -1;
       o.userData = {x: cote * (MOB ? .25 + (i * .37 % 1) * .8 : .52 + (i * .618 % 1) * .62), y: ((i * .377 + .1) % 1) * 2 - 1, z: -1.5 - (i * .53 % 1) * 8, v: .1 + (i * .29 % 1) * .16, r: i};
       if (MOB) { o.userData.y = (i % 2 ? 1 : -1) * (.74 + (i * .29 % 1) * .3); o.userData.z -= 2.5; } o.scale.setScalar(MOB ? .8 + (i * .41 % 1) * .5 : 1.1 + (i * .41 % 1) * .9); v.fond.push(o); v.s.add(o); } }, f: (v, dt, w, h) => {

@@ -58,27 +58,47 @@ ft:['Un Sefer Torah écrit par tout un peuple, pour ses soldats.','A Sefer Torah
 const el=(tag,cls,html)=>{const e=document.createElement(tag);e.className=cls;if(html)e.innerHTML=html;return e};
 const toile=cls=>{const d=el('div','lxo '+(cls||''));d.setAttribute('aria-hidden','true');const c=document.createElement('canvas');d.appendChild(c);return d};
 const POSES=[];const pose=(type,hote,zone,o,cls,avant)=>{if(!hote)return;const d=toile(cls);hote.insertBefore(d,avant===undefined?hote.firstChild:avant);POSES.push([type,d.firstChild,zone||hote,o])};
-/* les quatre parts */
+/* les trois parts : la paracha complète n'est plus proposée */
+{const q=$('pmin');if(q)q.closest('.pbig').remove()}
 const parts=[...document.querySelectorAll('#lettres.pan>div:not(.pfree)')];
-['lettre','ligne','colonne','sefer'].forEach((k,i)=>pose(k,parts[i],parts[i],{l:'א'},'lxo-part'));
+['lettre','ligne','colonne'].forEach((k,i)=>pose(k,parts[i],parts[i],{l:'א'},'lxo-part'));
 [['p1d',0],['p2d',1]].forEach(([k,i])=>{const p=parts[i];if(!p||p.querySelector('.pdesc'))return;const s=el('span','pdesc');s.dataset.i=k;p.insertBefore(s,p.querySelector('.btn'))});
 /* le projet */
 [...document.querySelectorAll('#gcol .gpk')].forEach((c,i)=>pose(['rouleau','plaque','lettre'][i],c,c,{l:'ש'},'lxo-pj'));
-/* les trois gestes */
-[...document.querySelectorAll('#etapes .no.nl')].forEach((n,i)=>pose('lettre',n,n.closest('.col'),{l:'אבג'[i],or:1},'lxo-et'));
 /* une lettre, un nom */
 let NOM=null,NV3=null;
 (function(){const g=$('gcol'),t=g&&g.querySelector('.gct');if(!t)return;
   const z=el('div','lxz'),fond=toile('lxz-c'),sc=el('div','lxz-s'),f=el('form','lxz-f');sc.setAttribute('aria-hidden','true');
   f.innerHTML='<input id="lxn" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" data-p="lx_ph" data-al="lx_al"><button class="btn gf" type="submit"><span data-i="lx_b"></span></button>';
-  g.insertBefore(z,t);z.append(fond,t,sc,f);NOM={z,c:fond.firstChild,sc,f};
+  /* téléphone : les 22 lettres rangées au-dessus et au-dessous ; celles du nom se retournent, encrées */
+  let n=0;const rang=(cls,L)=>{const a=el('div','lxa '+cls,L.map(c=>c?`<span data-c="${c}" style="--i:${n++}"><i>${c}</i><i>${c}</i></span>`:'<span></span>').join(''));a.setAttribute('aria-hidden','true');return a};
+  const AB=[...'אבגדהוזחטיכלמנסעפצקרשת'],hautA=rang('h',AB.slice(0,12)),basA=rang('b',[...AB.slice(12,18),'',...AB.slice(18),'']);
+  const encre=L=>{const F={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'},S=new Set(L.map(c=>F[c]||c));z.querySelectorAll('.lxa [data-c]').forEach(e=>e.classList.toggle('on',S.has(e.dataset.c)))};
+  g.insertBefore(z,t);z.append(fond,hautA,t,sc,f,basA);NOM={z,c:fond.firstChild,sc,f};
   const repli=el('span','lxz-r he','אותיות');sc.appendChild(repli);
   const lettres=()=>{const L=heb($('lxn').value);return L.length?L.slice(0,16):[...'אותיות']};
-  let tm=0;$('lxn').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const L=lettres();repli.textContent=L.join('');if(NV3)NV3.ecrire(L)},130)});
+  let tm=0;$('lxn').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const L=lettres();repli.textContent=L.join('');encre(L);if(NV3)NV3.ecrire(L)},130)});
   f.addEventListener('submit',e=>{e.preventDefault();const v=$('lxn').value.trim();if(!v){$('lxn').focus();return}
     /* on ouvre la fenêtre d'achat habituelle, déjà remplie avec ce nom */
     let i,n=0;do{i=Math.floor(Math.random()*GT)}while((d[i]||inCart(i))&&++n<60);goTo(i);choose(i);const w=$('who');if(w){w.value=v;nmUp()}});
-  NOM.lettres=lettres})();
+  NOM.lettres=lettres;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();encre(lettres())}},{threshold:.4}).observe(sc)})();
+
+/* ---------------- choisir une paracha ---------------- */
+(function(){const sel=$('nSel');if(!sel)return;const T={t:['Choisir une paracha','Choose a parasha','בחרו פרשה'],f:['Fermer','Close','סגירה']},X=k=>T[k][LI[lang]];
+  const fl='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',cx='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const b=el('button','lxp'),q=el('div','lxq');b.type='button';b.setAttribute('aria-haspopup','dialog');sel.closest('.nv2').prepend(b);
+  q.innerHTML='<div class="lxq-f"></div><div class="lxq-b" role="dialog" aria-modal="true" aria-labelledby="lxqh"><div class="lxq-t"><h3 id="lxqh"></h3><button type="button">'+cx+'</button></div><div class="lxq-l" role="tablist"></div><div class="lxq-g"></div></div>';document.body.appendChild(q);
+  const L=q.querySelector('.lxq-l'),G=q.querySelector('.lxq-g'),bx=q.querySelector('.lxq-t button');let k=0,liv=0;
+  const livre=i=>BKS.findIndex((_,n)=>i<BKS[n+1]);
+  const bouton=()=>{b.innerHTML='<b lang="he">'+PS[k][2]+'</b>'+(lang==='he'?'':'<span>'+PS[k][1]+'</span>')+fl;b.setAttribute('aria-label',X('t')+' · '+pname(k))};
+  const liste=()=>{L.innerHTML=[0,1,2,3,4].map(n=>`<button type="button" role="tab" data-b="${n}" aria-selected="${n===liv}">${BK[n][LI[lang]].split(' — ')[0]}</button>`).join('');
+    let h='';for(let i=BKS[liv];i<BKS[liv+1];i++)h+=`<button type="button" data-k="${i}" aria-current="${i===k}"><b lang="he">${PS[i][2]}</b>${lang==='he'?'':'<span>'+PS[i][1]+'</span>'}</button>`;G.innerHTML=h;G.scrollTop=0};
+  const ouvre=()=>{liv=livre(k);$('lxqh').textContent=X('t');bx.setAttribute('aria-label',X('f'));liste();q.classList.add('on');bx.focus({preventScroll:true})},ferme=()=>{q.classList.remove('on');b.focus({preventScroll:true})};
+  b.onclick=ouvre;bx.onclick=ferme;q.querySelector('.lxq-f').onclick=ferme;
+  L.onclick=e=>{const c=e.target.closest('[data-b]');if(c){liv=+c.dataset.b;liste();L.children[liv].focus({preventScroll:true})}};
+  G.onclick=e=>{const c=e.target.closest('[data-k]');if(!c)return;ferme();glide(PC[+c.dataset.k]*STEP,1500)};
+  q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();ferme()}else if(e.key==='Tab'){const F=[...q.querySelectorAll('button')],a=F[0],z=F[F.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+  addEventListener('ot:paracha',e=>{k=e.detail;bouton()});bouton()})();
 
 /* ---------------- langue : on réapplique tous les textes ---------------- */
 setLang(lang);
@@ -88,6 +108,55 @@ window.LXL=0;
 if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){let but=0,af=0;const st=$('stick');
   const pas=()=>{af=0;const e=but-window.LXL;if(Math.abs(e)<.012)return;window.LXL+=e*.09;SCF=1;af=requestAnimationFrame(pas)};
   st.addEventListener('pointermove',e=>{but=e.clientX/innerWidth*2-1;if(!af&&scrollY<innerHeight*3)af=requestAnimationFrame(pas)},{passive:true})}
+
+/* ---------------- décor vivant : la flamme danse, les rayons respirent, le soldat se balance en priant ----------------
+   La photo reste la photo : un petit programme graphique la déforme très légèrement, zone par zone. */
+(function(){if(RM)return;const B=$('sbg'),im=B&&B.querySelector('img'),ST=$('stick');if(!im)return;const c=el('canvas','lxd');c.setAttribute('aria-hidden','true');
+  const g=c.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g)return;B.appendChild(c);
+  /* repères relevés sur chaque photo, en parts de sa largeur et de sa hauteur */
+  const LIEUX={large:{fl:[82/1100,411/619],fh:30/619,so:[973/1100,490/619],sh:366/619,sl:72/1100,ra:[0,-.03]},haut:{fl:[49/619,613/1100],fh:42/1100,so:[485/619,666/1100],sh:432/1100,sl:92/619,ra:[-.03,-.03]}};
+  const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+  const FS=`precision highp float;varying vec2 v;uniform sampler2D im;uniform vec4 cad;uniform float t,as;uniform vec2 fl,so,ra;uniform float fh,sh,sl;
+float h1(float x){return fract(sin(x*127.1)*43758.5);}float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
+float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+void main(){vec2 u=cad.xy+v*cad.zw,o=u;
+ /* le soldat : balancement de la prière et respiration */
+ float h=(so.y-u.y)/sh,dx=(u.x-so.x)/sl,m=(1.-smoothstep(1.05,1.75,abs(dx)))*smoothstep(.02,.2,h)*(1.-smoothstep(1.04,1.25,h));
+ float bal=sin(t*1.25)+.35*sin(t*.53+1.);o.x-=m*h*h*bal*sh*.0085/as;o.y-=m*h*(bal*.5+.5)*sh*.002;
+ float bu=smoothstep(.45,.62,h)*(1.-smoothstep(.78,.9,h));o.x-=m*bu*dx*sl*.012*sin(t*1.7);
+ float ta=smoothstep(.1,-.5,dx)*smoothstep(.25,.4,h)*(1.-smoothstep(.62,.8,h));o.x-=m*ta*sin(h*17.+t*1.6)*sl*.035;
+ /* la flamme */
+ vec2 f=vec2((u.x-fl.x)*as,fl.y-u.y)/fh;float fm=(1.-smoothstep(.5,1.05,abs(f.x)))*smoothstep(-.08,.12,f.y)*(1.-smoothstep(1.7,2.6,f.y));
+ float vif=n1(t*5.)*.6+n1(t*11.)*.4,cl=clamp(f.y,0.,1.6);
+ float dev=(n1(t*2.3-cl*1.4)-.5)*.62*cl*cl+(n1(t*7.-cl*3.)-.5)*.2*cl;o.x-=fm*dev*fh/as;o.y+=fm*cl*fh*(1.-1./(.86+.42*vif));
+ vec3 c=texture2D(im,clamp(o,.0005,.9995)).rgb;
+ /* sa lumière vacille autour d'elle */
+ float gl=exp(-dot(f-vec2(0.,.5),f-vec2(0.,.5))*.11);c+=vec3(1.,.62,.26)*gl*(vif-.45)*.34;
+ float lu=dot(c,vec3(.33));vec2 la=vec2(f.x,f.y*1.3);c*=1.+(vif-.5)*.28*exp(-dot(la,la)*.012)*smoothstep(.02,.4,lu);
+ /* les rayons du soleil */
+ vec2 r=vec2((u.x-ra.x)*as,u.y-ra.y);float d=length(r),a=atan(r.y,r.x);
+ float ry=n1(a*13.+t*.16)*.5+n1(a*29.-t*.23+7.)*.32+n1(a*6.-t*.09+3.)*.4-.6;
+ float ch=(1.-smoothstep(.12,.95,d))*(1.-smoothstep(so.y-.12,so.y,u.y));c+=vec3(1.,.95,.86)*ry*ch*.36*(.35+lu);
+ /* poussières dans la lumière */
+ vec2 q=vec2(u.x*as,u.y)*15.+vec2(t*.1,-t*.07);vec2 id=floor(q),w=fract(q)-.5;float z=h2(id);vec2 ps=vec2(sin(t*.4+z*40.),cos(t*.33+z*70.))*.28;
+ c+=vec3(1.,.95,.84)*step(.72,z)*smoothstep(.055,.0,length(w-ps))*(.5+.5*sin(t*(.7+z)+z*50.))*.55*ch;
+ gl_FragColor=vec4(c,1.);}`;
+  const mk=(ty,s)=>{const o=g.createShader(ty);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(o));return o};
+  let U={},ok=0,src='',vu=1,der=0,seul=0,W=0,HH=0;
+  const cad=()=>{W=B.clientWidth;HH=B.clientHeight;const dp=Math.min(devicePixelRatio||1,innerWidth<900?1.75:1.5);c.width=Math.round(W*dp);c.height=Math.round(HH*dp);g.viewport(0,0,c.width,c.height);
+    const iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(W/iw,HH/ih),op=getComputedStyle(im).objectPosition.split(' ').map(x=>parseFloat(x)/100),vw=W/(iw*s),vh=HH/(ih*s);
+    g.uniform4f(U.cad,(1-vw)*op[0],(1-vh)*op[1],vw,vh);const L=iw>ih?LIEUX.large:LIEUX.haut;g.uniform1f(U.as,iw/ih);['fl','so','ra'].forEach(k=>g.uniform2f(U[k],...L[k]));['fh','sh','sl'].forEach(k=>g.uniform1f(U[k],L[k]))};
+  const tex=()=>{src=im.currentSrc;g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);cad()};
+  const init=()=>{const P=g.createProgram();g.attachShader(P,mk(g.VERTEX_SHADER,VS));g.attachShader(P,mk(g.FRAGMENT_SHADER,FS));g.linkProgram(P);g.useProgram(P);
+    g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+    ['cad','t','as','fl','so','ra','fh','sh','sl'].forEach(k=>U[k]=g.getUniformLocation(P,k));g.bindTexture(g.TEXTURE_2D,g.createTexture());[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]].forEach(x=>g.texParameteri(g.TEXTURE_2D,x[0],x[1]));tex();ok=1;go()};
+  const go=()=>{if(ok&&vu&&!seul){seul=1;requestAnimationFrame(tour)}};
+  const tour=n=>{if(!ok||!vu||document.hidden){seul=0;return}requestAnimationFrame(tour);if(n-der<30)return;der=n;g.uniform1f(U.t,(n/1000)%3600);g.drawArrays(g.TRIANGLES,0,3);c.classList.add('on')};
+  new IntersectionObserver(e=>{vu=e[0].isIntersecting;go()}).observe(ST);document.addEventListener('visibilitychange',go);
+  c.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=0;c.classList.remove('on')});
+  const pret=()=>{try{ok?tex():init()}catch(e){console.warn('décor',e);c.remove()}};
+  im.addEventListener('load',()=>{if(!g.isContextLost()&&im.currentSrc!==src)pret()});if(im.complete&&im.naturalWidth)pret();
+  let rs=0;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(ok&&(B.clientWidth!==W||B.clientHeight!==HH))cad()},120)})})();
 
 /* ---------------- chargement de la 3D, après le texte et l'image d'ouverture ---------------- */
 const gl=(()=>{try{const c=document.createElement('canvas');return !!c.getContext('webgl2')}catch(e){return false}})();
