@@ -70,18 +70,21 @@ let NOM=null,NV3=null;
 (function(){const g=$('gcol'),t=g&&g.querySelector('.gct');if(!t)return;
   const z=el('div','lxz'),fond=toile('lxz-c'),sc=el('div','lxz-s'),f=el('form','lxz-f');sc.setAttribute('aria-hidden','true');
   f.innerHTML='<input id="lxn" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" data-p="lx_ph" data-al="lx_al"><button class="btn gf" type="submit"><span data-i="lx_b"></span></button>';
-  /* téléphone : les 22 lettres rangées au-dessus et au-dessous ; celles du nom se retournent, encrées */
-  let n=0;const rang=(cls,L)=>{const a=el('div','lxa '+cls,L.map(c=>c?`<span data-c="${c}" style="--i:${n++}"><i>${c}</i><i>${c}</i></span>`:'<span></span>').join(''));a.setAttribute('aria-hidden','true');return a};
-  const AB=[...'אבגדהוזחטיכלמנסעפצקרשת'],hautA=rang('h',AB.slice(0,12)),basA=rang('b',[...AB.slice(12,18),'',...AB.slice(18),'']);
-  const encre=L=>{const F={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'},S=new Set(L.map(c=>F[c]||c));z.querySelectorAll('.lxa [data-c]').forEach(e=>e.classList.toggle('on',S.has(e.dataset.c)))};
-  g.insertBefore(z,t);z.append(fond,hautA,t,sc,f,basA);NOM={z,c:fond.firstChild,sc,f};
+  /* les lettres au trait d'or : des colonnes qui glissent en sens contraire et mènent au titre */
+  const cols=el('div','lxa'),AB='אבגדהוזחטיכלמנסעפצקרשת',NC2=innerWidth<700?5:innerWidth<1100?6:8;cols.setAttribute('aria-hidden','true');
+  cols.innerHTML=Array.from({length:NC2},(_,c)=>'<div>'+Array.from({length:11},(_,i)=>`<span style="--i:${c+i}">${AB[(c*7+i*5+3)%22]}</span>`).join('')+'</div>').join('');
+  g.insertBefore(z,t);z.append(fond,cols,t,sc,f);NOM={z,c:fond.firstChild,sc,f};
   const repli=el('span','lxz-r he','אותיות');sc.appendChild(repli);
   const lettres=()=>{const L=heb($('lxn').value);return L.length?L.slice(0,16):[...'אותיות']};
-  let tm=0;$('lxn').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const L=lettres();repli.textContent=L.join('');encre(L);if(NV3)NV3.ecrire(L)},130)});
+  let tm=0;$('lxn').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const L=lettres();repli.textContent=L.join('');if(NV3)NV3.ecrire(L)},130)});
   f.addEventListener('submit',e=>{e.preventDefault();const v=$('lxn').value.trim();if(!v){$('lxn').focus();return}
     /* on ouvre la fenêtre d'achat habituelle, déjà remplie avec ce nom */
     let i,n=0;do{i=Math.floor(Math.random()*GT)}while((d[i]||inCart(i))&&++n<60);goTo(i);choose(i);const w=$('who');if(w){w.value=v;nmUp()}});
-  NOM.lettres=lettres;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();encre(lettres())}},{threshold:.4}).observe(sc)})();
+  NOM.lettres=lettres;
+  /* le défilement entraîne les colonnes, avec un peu d'inertie ; au repos elles respirent à peine */
+  let vu=0,k=null,der=0;const D=[...cols.children],pas=n=>{if(!vu)return;const dt=Math.min(.05,(n-der)/1000||.016);der=n;const r=cols.getBoundingClientRect(),but=(innerHeight-r.top)/(innerHeight+r.height)-.5;
+    k=k==null||RM?but:k+(but-k)*(1-Math.exp(-dt*7));D.forEach((e,i)=>{const s=i%2?-1:1;e.style.transform=`translate3d(0,${((s*k*.62*r.height)+(RM?0:Math.sin(n/2600+i*1.7)*7)).toFixed(2)}px,0)`});requestAnimationFrame(pas)};
+  new IntersectionObserver(es=>{const o=es[0].isIntersecting;if(o)cols.classList.add('on');if(o&&!vu){vu=1;requestAnimationFrame(pas)}else if(!o)vu=0}).observe(cols)})();
 
 /* ---------------- choisir une paracha ---------------- */
 (function(){const sel=$('nSel');if(!sel)return;const T={t:['Choisir une paracha','Choose a parasha','בחרו פרשה'],f:['Fermer','Close','סגירה']},X=k=>T[k][LI[lang]];

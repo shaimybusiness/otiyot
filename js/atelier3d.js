@@ -226,15 +226,8 @@ const OBJETS = {
 /* ---------- « Une lettre, un nom » : le nom saisi se compose en lettres 3D ---------- */
 function nomVue(c, zone, scene) {
   const v = vue(c, zone, {z: 12, fov: 26, max: MOB ? 1.5 : 1.6, init: v => {
-    v.s.fog = new THREE.Fog(0xe9e9e7, 11, 23); v.mots = new THREE.Group(); v.s.add(v.mots); v.L = []; v.fond = [];
-    const AB = 'אבגדהוזחטיכלמנסעפצקרשת', n = innerWidth <= 820 ? 0 : 18;
-    for (let i = 0; i < n; i++) { const o = lettre(AB[(i * 7 + 3) % 22]), k = i / n, cote = i % 2 ? 1 : -1;
-      o.userData = {x: cote * (MOB ? .25 + (i * .37 % 1) * .8 : .52 + (i * .618 % 1) * .62), y: ((i * .377 + .1) % 1) * 2 - 1, z: -1.5 - (i * .53 % 1) * 8, v: .1 + (i * .29 % 1) * .16, r: i};
-      if (MOB) { o.userData.y = (i % 2 ? 1 : -1) * (.74 + (i * .29 % 1) * .3); o.userData.z -= 2.5; } o.scale.setScalar(MOB ? .8 + (i * .41 % 1) * .5 : 1.1 + (i * .41 % 1) * .9); v.fond.push(o); v.s.add(o); } }, f: (v, dt, w, h) => {
+    v.s.fog = new THREE.Fog(0xe9e9e7, 11, 23); v.mots = new THREE.Group(); v.s.add(v.mots); v.L = []; }, f: (v, dt, w, h) => {
     const Hw = 2 * 12 * Math.tan(13 * Math.PI / 180), u = Hw / h, r = scene.getBoundingClientRect(), q = c.getBoundingClientRect();
-    /* lettres du fond : elles dérivent lentement et suivent le défilement */
-    const def = cl((innerHeight - q.top) / (innerHeight + q.height), 0, 1) - .5;
-    for (const o of v.fond) { const d = o.userData, pz = (12 - d.z) / 12, sy = Hw / 2 * pz, sx = sy * w / h; o.position.set(d.x * sx + v.px * -.25, d.y * sy + def * (3.4 + d.z * .22) * 1.2 + (RM ? 0 : Math.sin(v.t * .35 + d.r) * .12), d.z); o.rotation.set(Math.sin(v.t * .2 + d.r) * .16, RM ? d.r : v.t * d.v + d.r, Math.sin(d.r) * .14); }
     /* le nom, écrit de droite à gauche */
     const ec = .14; let tot = 0; const viv = v.L.filter(l => !l.fin); viv.forEach(l => { tot += (l.o ? l.o.userData.w : .34) + ec; }); tot -= ec;
     const px = Math.min(r.height * .74 / HREF.h, r.width * .94 / Math.max(tot, .5)); v.ech = v.ech ? lisse(v.ech, px * u, dt, 5) : px * u;

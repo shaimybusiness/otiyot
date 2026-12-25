@@ -192,7 +192,7 @@ function chUpd(){}
 /* ---------------- le film dans un iPhone, comme dans la galerie Photos ---------------- */
 function initPhone(){const v=$('vpub'),f=$('vfr'),pp=$('vpp'),st=$('vstrip'),ph=$('vph'),cur=$('vcur'),dur=$('vdur');if(!v||!st)return;
   const fmt=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
-  const D=()=>isFinite(v.duration)&&v.duration>0?v.duration:50;
+  const D=()=>isFinite(v.duration)&&v.duration>0?v.duration:80;
   const paint=()=>{const k=cl(v.currentTime/D(),0,1);ph.style.left=(k*100).toFixed(2)+'%';cur.textContent=fmt(v.currentTime);dur.textContent=fmt(D());st.setAttribute('aria-valuenow',Math.round(v.currentTime));st.setAttribute('aria-valuemax',Math.round(D()))};
   ['timeupdate','loadedmetadata','seeked'].forEach(e=>v.addEventListener(e,paint));
   const sync=()=>f.classList.toggle('pl',!v.paused);v.addEventListener('play',sync);v.addEventListener('pause',sync);
@@ -282,7 +282,7 @@ function initPhoneBar(){const f=$('vfr'),v=$('vpub');if(!f||!v)return;const bar=
     ms:'<svg viewBox="0 0 24 24"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.8 0 2.2 1.3 4.1 3.3 5.4L6 19.6l3.4-1.8c.8.2 1.7.3 2.6.3 4.7 0 8.5-3 8.5-6.8S16.7 4.5 12 4.5z" fill="#fff"/></svg>',
     ml:'<svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.2" fill="none" stroke="#fff" stroke-width="1.7"/><path d="m4.5 7.5 7.5 5.6 7.5-5.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>'};
   const fillSheet=()=>{const host=site().replace(/^https?:\/\//,'');
-    sh.innerHTML='<div class="sh-hd"><img src="img/pub-poster.jpg?v=1203" alt=""><div><b>'+T('v_sfilm')+'</b><small>'+host+'</small></div><button type="button" class="sh-x" aria-label="'+T('v_close')+'"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>'+
+    sh.innerHTML='<div class="sh-hd"><img src="img/pub-poster.jpg?v=20" alt=""><div><b>'+T('v_sfilm')+'</b><small>'+host+'</small></div><button type="button" class="sh-x" aria-label="'+T('v_close')+'"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>'+
     '<div class="sh-apps">'+[['wa','WhatsApp'],['ig','Instagram'],['fb','Facebook'],['ms',T('v_smsg')],['ml',T('v_smail')]].map(([k,n])=>'<button type="button" class="sh-app" data-a="'+k+'"><i class="sh-ic sh-'+k+'">'+ic[k]+'</i><span>'+n+'</span></button>').join('')+'</div>'+
     '<div class="sh-list"><button type="button" data-a="cp"><span>'+T('v_scopy')+'</span><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 15.5V7a2 2 0 0 1 2-2h8.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" data-a="more"><span>'+T('v_smore')+'</span><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></svg></button></div>'};
   function openSheet(){closeInfo();fillSheet();prep();sh.hidden=false;requestAnimationFrame(()=>sh.classList.add('on'))}
