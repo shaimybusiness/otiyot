@@ -163,6 +163,8 @@ async function initManteau() {
 const VUES = new Set(); let boucle = 0, dernier = 0, plafond = MOB ? 1.75 : 2, lent = 0, nb = 0;
 const oeil = new IntersectionObserver(es => { for (const e of es) { const v = e.target._vue; if (!v) continue; v.vis = e.isIntersecting; if (v.vis && !boucle) { dernier = 0; boucle = requestAnimationFrame(tour); } } }, {rootMargin: '80px'});
 function tour(now) {
+  /* écrans à 120 images par seconde : 60 suffisent */
+  if (dernier && now - dernier < 12) { boucle = requestAnimationFrame(tour); return; }
   boucle = 0; const brut = dernier ? (now - dernier) / 1000 : .016, dt = Math.min(.05, brut); dernier = now; let on = false;
   /* si l'appareil peine, on baisse un peu la finesse plutôt que la fluidité */
   if (brut < .3) { lent += brut; if (++nb === 45) { if (lent / 45 > .027 && plafond > 1) plafond = Math.max(1, plafond - .25); lent = nb = 0; } }

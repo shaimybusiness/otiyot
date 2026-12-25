@@ -112,7 +112,7 @@ if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){let but=0,af=0;c
   const pas=()=>{af=0;const e=but-window.LXL;if(Math.abs(e)<.012)return;window.LXL+=e*.09;SCF=1;af=requestAnimationFrame(pas)};
   st.addEventListener('pointermove',e=>{but=e.clientX/innerWidth*2-1;if(!af&&scrollY<innerHeight*3)af=requestAnimationFrame(pas)},{passive:true})}
 
-/* ---------------- décor vivant : la flamme danse, les rayons respirent, le soldat se balance en priant ----------------
+/* ---------------- décor vivant, très discret : la flamme et les rayons respirent lentement, le soldat se balance à peine ----------------
    La photo reste la photo : un petit programme graphique la déforme très légèrement, zone par zone. */
 (function(){if(RM)return;const B=$('sbg'),im=B&&B.querySelector('img'),ST=$('stick');if(!im)return;const c=el('canvas','lxd');c.setAttribute('aria-hidden','true');
   const g=c.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g)return;B.appendChild(c);
@@ -123,30 +123,25 @@ if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){let but=0,af=0;c
 float h1(float x){return fract(sin(x*127.1)*43758.5);}float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 void main(){vec2 u=cad.xy+v*cad.zw,o=u;
- /* le soldat : balancement de la prière et respiration */
+ /* le soldat : un balancement à peine sensible */
  float h=(so.y-u.y)/sh,dx=(u.x-so.x)/sl,m=(1.-smoothstep(1.05,1.75,abs(dx)))*smoothstep(.02,.2,h)*(1.-smoothstep(1.04,1.25,h));
- float bal=sin(t*1.25)+.35*sin(t*.53+1.);o.x-=m*h*h*bal*sh*.0085/as;o.y-=m*h*(bal*.5+.5)*sh*.002;
- float bu=smoothstep(.45,.62,h)*(1.-smoothstep(.78,.9,h));o.x-=m*bu*dx*sl*.012*sin(t*1.7);
- float ta=smoothstep(.1,-.5,dx)*smoothstep(.25,.4,h)*(1.-smoothstep(.62,.8,h));o.x-=m*ta*sin(h*17.+t*1.6)*sl*.035;
- /* la flamme */
+ float bal=sin(t*.9);o.x-=m*h*h*bal*sh*.0045/as;o.y-=m*h*(bal*.5+.5)*sh*.001;
+ /* la flamme : elle reste droite et respire lentement, sans vague ni sursaut */
  vec2 f=vec2((u.x-fl.x)*as,fl.y-u.y)/fh;float fm=(1.-smoothstep(.5,1.05,abs(f.x)))*smoothstep(-.08,.12,f.y)*(1.-smoothstep(1.7,2.6,f.y));
- float vif=n1(t*5.)*.6+n1(t*11.)*.4,cl=clamp(f.y,0.,1.6);
- float dev=(n1(t*2.3-cl*1.4)-.5)*.62*cl*cl+(n1(t*7.-cl*3.)-.5)*.2*cl;o.x-=fm*dev*fh/as;o.y+=fm*cl*fh*(1.-1./(.86+.42*vif));
+ float vif=.5+.3*sin(t*1.1)+.2*sin(t*1.73+2.),cl=clamp(f.y,0.,1.6);
+ o.x-=fm*sin(t*.6)*.035*cl*cl*fh/as;o.y+=fm*cl*fh*(vif-.5)*.07;
  vec3 c=texture2D(im,clamp(o,.0005,.9995)).rgb;
- /* sa lumière vacille autour d'elle */
- float gl=exp(-dot(f-vec2(0.,.5),f-vec2(0.,.5))*.11);c+=vec3(1.,.62,.26)*gl*(vif-.45)*.34;
- float lu=dot(c,vec3(.33));vec2 la=vec2(f.x,f.y*1.3);c*=1.+(vif-.5)*.28*exp(-dot(la,la)*.012)*smoothstep(.02,.4,lu);
+ /* sa lumière respire avec elle */
+ float gl=exp(-dot(f-vec2(0.,.5),f-vec2(0.,.5))*.11);c+=vec3(1.,.62,.26)*gl*(vif-.5)*.07;
+ float lu=dot(c,vec3(.33));vec2 la=vec2(f.x,f.y*1.3);c*=1.+(vif-.5)*.06*exp(-dot(la,la)*.012)*smoothstep(.02,.4,lu);
  /* les rayons du soleil */
  vec2 r=vec2((u.x-ra.x)*as,u.y-ra.y);float d=length(r),a=atan(r.y,r.x);
  float ry=n1(a*13.+t*.16)*.5+n1(a*29.-t*.23+7.)*.32+n1(a*6.-t*.09+3.)*.4-.6;
- float ch=(1.-smoothstep(.12,.95,d))*(1.-smoothstep(so.y-.12,so.y,u.y));c+=vec3(1.,.95,.86)*ry*ch*.36*(.35+lu);
- /* poussières dans la lumière */
- vec2 q=vec2(u.x*as,u.y)*15.+vec2(t*.1,-t*.07);vec2 id=floor(q),w=fract(q)-.5;float z=h2(id);vec2 ps=vec2(sin(t*.4+z*40.),cos(t*.33+z*70.))*.28;
- c+=vec3(1.,.95,.84)*step(.72,z)*smoothstep(.055,.0,length(w-ps))*(.5+.5*sin(t*(.7+z)+z*50.))*.55*ch;
+ float ch=(1.-smoothstep(.12,.95,d))*(1.-smoothstep(so.y-.12,so.y,u.y));c+=vec3(1.,.95,.86)*ry*ch*.24*(.35+lu);
  gl_FragColor=vec4(c,1.);}`;
   const mk=(ty,s)=>{const o=g.createShader(ty);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(o));return o};
   let U={},ok=0,src='',vu=1,der=0,seul=0,W=0,HH=0;
-  const cad=()=>{W=B.clientWidth;HH=B.clientHeight;const dp=Math.min(devicePixelRatio||1,innerWidth<900?1.75:1.5);c.width=Math.round(W*dp);c.height=Math.round(HH*dp);g.viewport(0,0,c.width,c.height);
+  const cad=()=>{W=B.clientWidth;HH=B.clientHeight;const dp=Math.min(devicePixelRatio||1,1.5);c.width=Math.round(W*dp);c.height=Math.round(HH*dp);g.viewport(0,0,c.width,c.height);
     const iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(W/iw,HH/ih),op=getComputedStyle(im).objectPosition.split(' ').map(x=>parseFloat(x)/100),vw=W/(iw*s),vh=HH/(ih*s);
     g.uniform4f(U.cad,(1-vw)*op[0],(1-vh)*op[1],vw,vh);const L=iw>ih?LIEUX.large:LIEUX.haut;g.uniform1f(U.as,iw/ih);['fl','so','ra'].forEach(k=>g.uniform2f(U[k],...L[k]));['fh','sh','sl'].forEach(k=>g.uniform1f(U[k],L[k]))};
   const tex=()=>{src=im.currentSrc;g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);cad()};
@@ -154,7 +149,7 @@ void main(){vec2 u=cad.xy+v*cad.zw,o=u;
     g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
     ['cad','t','as','fl','so','ra','fh','sh','sl'].forEach(k=>U[k]=g.getUniformLocation(P,k));g.bindTexture(g.TEXTURE_2D,g.createTexture());[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]].forEach(x=>g.texParameteri(g.TEXTURE_2D,x[0],x[1]));tex();ok=1;go()};
   const go=()=>{if(ok&&vu&&!seul){seul=1;requestAnimationFrame(tour)}};
-  const tour=n=>{if(!ok||!vu||document.hidden){seul=0;return}requestAnimationFrame(tour);if(n-der<30)return;der=n;g.uniform1f(U.t,(n/1000)%3600);g.drawArrays(g.TRIANGLES,0,3);c.classList.add('on')};
+  const tour=n=>{if(!ok||!vu||document.hidden){seul=0;return}requestAnimationFrame(tour);if(n-der<48)return;der=n;g.uniform1f(U.t,(n/1000)%3600);g.drawArrays(g.TRIANGLES,0,3);c.classList.add('on')};
   new IntersectionObserver(e=>{vu=e[0].isIntersecting;go()}).observe(ST);document.addEventListener('visibilitychange',go);
   c.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=0;c.classList.remove('on')});
   const pret=()=>{try{ok?tex():init()}catch(e){console.warn('décor',e);c.remove()}};
@@ -170,5 +165,14 @@ if(gl){addEventListener('lx:manteau',()=>{SCF=1});
     if(NOM){NV3=A.nom(NOM.c,NOM.z,NOM.sc);
       new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();NV3.ecrire(NOM.lettres())}},{threshold:.35}).observe(NOM.sc)}
   }).catch(e=>{H.classList.add('lxsans');console.warn('3D',e)});
-  if(document.readyState==='complete')setTimeout(go,60);else addEventListener('load',()=>setTimeout(go,60))}
+  /* la 3D attend que la page soit affichée : au premier geste, sinon après un court repos */
+  let parti=0;const gestes=['scroll','pointerdown','touchstart','wheel','keydown'],part=()=>{if(parti)return;parti=1;gestes.forEach(e=>removeEventListener(e,part));go()};
+  const arme=()=>{gestes.forEach(e=>addEventListener(e,part,{passive:true}));setTimeout(part,1600)};
+  if(document.readyState==='complete')arme();else addEventListener('load',arme)}
+
+/* ---------------- hors de l'écran, les animations se reposent ---------------- */
+(function(){const o=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lxz0',!e.isIntersecting)),{rootMargin:'240px 0px'});document.querySelectorAll('main>section,main>div').forEach(s=>o.observe(s))})();
+
+/* ---------------- le film ne se charge qu'à son approche ---------------- */
+(function(){const v=$('vpub');if(!v)return;const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();v.poster=v.dataset.poster;v.preload='metadata';if(v.paused&&!v.readyState)v.load()},{rootMargin:'1200px 0px'});o.observe(v.closest('section')||v)})();
 })();

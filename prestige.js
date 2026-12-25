@@ -159,7 +159,7 @@ function buildCh(){const w=$('chc');if(!w)return;const st=w.closest('.chs');let 
   /* ordinateur : un mur de photos courbe, trois rangées droites derrière le téléphone ; téléphone : une couronne de photos sous l'iPhone */
   const faire=()=>{const m=innerWidth<1000?'t':'o';if(m===mode)return;mode=m;const rows=m==='t'?1:3,cols=m==='t'?10:18,step=360/cols;let h='',k=0;
     for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const n=(c*(rows>1?3:1)+r*4)%10+1,nn=String(n).padStart(2,'0');
-      h+='<button class="chk" type="button" data-n="'+(n-1)+'" data-th="'+c*step+'" data-r="'+r+'" aria-label="Photo '+n+'/10" tabindex="'+(k<10?0:-1)+'"><img src="img/g'+nn+(m==='t'?'':'-s')+'.webp" alt="" loading="lazy" decoding="async" draggable="false"></button>';k++}
+      h+='<button class="chk" type="button" data-n="'+(n-1)+'" data-th="'+c*step+'" data-r="'+r+'" aria-label="Photo '+n+'/10" tabindex="'+(k<10?0:-1)+'"><img src="img/g'+nn+(m==='t'?'-m':'-s')+'.webp" alt="" loading="lazy" decoding="async" draggable="false"></button>';k++}
     w.innerHTML=h;CH.cards=[...w.children].map(el=>({el,th:+el.dataset.th,r:+el.dataset.r}))};
   faire();
   st.addEventListener('pointerdown',e=>{CH.drag={x:e.clientX,y:e.clientY,t:performance.now(),touch:e.pointerType!=='mouse',axis:null};CH.moved=0});
@@ -282,7 +282,7 @@ function initPhoneBar(){const f=$('vfr'),v=$('vpub');if(!f||!v)return;const bar=
     ms:'<svg viewBox="0 0 24 24"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.8 0 2.2 1.3 4.1 3.3 5.4L6 19.6l3.4-1.8c.8.2 1.7.3 2.6.3 4.7 0 8.5-3 8.5-6.8S16.7 4.5 12 4.5z" fill="#fff"/></svg>',
     ml:'<svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.2" fill="none" stroke="#fff" stroke-width="1.7"/><path d="m4.5 7.5 7.5 5.6 7.5-5.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>'};
   const fillSheet=()=>{const host=site().replace(/^https?:\/\//,'');
-    sh.innerHTML='<div class="sh-hd"><img src="img/pub-poster.jpg?v=20" alt=""><div><b>'+T('v_sfilm')+'</b><small>'+host+'</small></div><button type="button" class="sh-x" aria-label="'+T('v_close')+'"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>'+
+    sh.innerHTML='<div class="sh-hd"><img src="img/pub-poster.jpg?v=21" alt=""><div><b>'+T('v_sfilm')+'</b><small>'+host+'</small></div><button type="button" class="sh-x" aria-label="'+T('v_close')+'"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>'+
     '<div class="sh-apps">'+[['wa','WhatsApp'],['ig','Instagram'],['fb','Facebook'],['ms',T('v_smsg')],['ml',T('v_smail')]].map(([k,n])=>'<button type="button" class="sh-app" data-a="'+k+'"><i class="sh-ic sh-'+k+'">'+ic[k]+'</i><span>'+n+'</span></button>').join('')+'</div>'+
     '<div class="sh-list"><button type="button" data-a="cp"><span>'+T('v_scopy')+'</span><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 15.5V7a2 2 0 0 1 2-2h8.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" data-a="more"><span>'+T('v_smore')+'</span><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></svg></button></div>'};
   function openSheet(){closeInfo();fillSheet();prep();sh.hidden=false;requestAnimationFrame(()=>sh.classList.add('on'))}
@@ -368,7 +368,7 @@ function initSavInk(){const f=document.querySelector('.savi');if(!f)return;const
   const N=SAVLT.length/4,IW=851,IH=1203,RMv=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const ink=document.createElement('canvas'),gold=document.createElement('canvas');ink.className='savc savci';gold.className='savc savcg';
   f.insertBefore(gold,im.nextSibling);f.insertBefore(ink,gold);
-  const mask=new Image();mask.decoding='async';mask.src='img/sefer-encre.webp?v=4';
+  const mask=new Image();mask.decoding='async';new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();mask.src='img/sefer-encre.webp?v=4'}},{rootMargin:'1400px 0px'}).observe(f);
   let k=1,bm=null,gm=null,painted=0,target=0,anim=null,vis=false,sweep=null,ready=false;
   const tint=(fill)=>{const c=document.createElement('canvas');c.width=ink.width;c.height=ink.height;const x=c.getContext('2d');x.drawImage(mask,0,0,c.width,c.height);x.globalCompositeOperation='source-in';x.fillStyle=fill(x,c);x.fillRect(0,0,c.width,c.height);return c};
   const box=i=>{const j=i*4;return[(SAVLT[j]-1)*k,(SAVLT[j+1]-1)*k,(SAVLT[j+2]+2)*k,(SAVLT[j+3]+2)*k]};

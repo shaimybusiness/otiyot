@@ -248,3 +248,8 @@ html.lux.clair.prestige.zones.zones #quote .eb{background:none!important}html.lu
 @media (max-width:599px) and (max-height:700px) and (orientation:portrait){html.lux.clair.prestige.zones.zones .stick .cap h1,html.lux.clair.prestige.zones.zones .stick .cap h2{font-size:clamp(28px,8.6vw,34px)!important;line-height:1.08!important}html.lux.clair.prestige.zones.zones .stick .cap p{font-size:14.5px!important;line-height:1.5!important}}
 html.lux.clair.prestige.zones.zones main #lettres.pan>.pbig .disc{justify-self:start!important;width:max-content!important}
 html.lux .iph-ttl small{direction:ltr;unicode-bidi:isolate}
+
+/* ===== ALLÈGEMENT : ouverture calme, repos hors écran ===== */
+.lxz0,.lxz0 *,.lxz0 *::before,.lxz0 *::after{animation-play-state:paused!important}
+@keyframes lxbrume{0%{opacity:0;transform:translate3d(0,0,0)}18%,70%{opacity:var(--o)}100%{opacity:0;transform:translate3d(var(--sx),calc(var(--vh,1vh)*-90),0)}}
+html.lux .lt{animation-name:lxbrume!important;text-shadow:none;filter:none;will-change:transform,opacity}
