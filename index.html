@@ -4656,6 +4656,23 @@ let NOM=null,NV3=null;
   const c0=addCol;addCol=function(k,now){c0(k,now);if(!now)ouvre(1)};
   new MutationObserver(maj).observe(H,{attributes:true,attributeFilter:['lang']});maj()})();
 
+/* ---------------- menus : on arrive toujours sur le premier texte de la section, juste sous l'en-tête ----------------
+   L'arrivée est recalculée à chaque image : si une photo ou le film change la hauteur de la page en route, on arrive quand même juste. */
+(function(){const j0=jump,hd=document.querySelector('header');let garde=0;
+  const haut=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
+  const texte=s=>[...s.querySelectorAll('.eb,h1,h2,h3')].find(e=>e.offsetParent&&e.offsetHeight>2)||s;
+  const cible=e=>Math.max(0,Math.min(H.scrollHeight-innerHeight,Math.round(haut(e)-hd.offsetHeight-(innerWidth<900?28:44))));
+  const stop=()=>{if(!garde)return;garde=0;cancelAnimationFrame(TW);H.style.scrollBehavior='';tweening=0};
+  ['wheel','touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,stop,{passive:true,capture:true}));
+  const va=(s,net)=>{const e=texte(s),y0=scrollY,d=net?0:Math.min(1700,650+Math.abs(cible(e)-y0)*.12);let t0=0;
+    cancelAnimationFrame(TW);garde=1;tweening=1;H.style.scrollBehavior='auto';
+    const pas=n=>{if(!garde)return;t0=t0||n;const k=d?Math.min(1,(n-t0)/d):1,u=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,y=cible(e);
+      if(k<1)scrollTo(0,y0+(y-y0)*u);else if(Math.abs(scrollY-y)>1)scrollTo(0,y);
+      if(n-t0<d+1200)TW=requestAnimationFrame(pas);else stop()};TW=requestAnimationFrame(pas)};
+  jump=function(id){const s=$(id);if(id==='rouleau'||!s){stop();return j0(id)}menu(0);va(s,RM)};
+  /* lien direct vers une section, par exemple …/#contact */
+  const h=location.hash.slice(1),s=h&&/^[\w-]+$/.test(h)&&$(h);if(s){const go=()=>setTimeout(()=>h==='rouleau'?j0(h):va(s,1),80);document.readyState==='complete'?go():addEventListener('load',go,{once:true})}})();
+
 /* ---------------- langue : on réapplique tous les textes ---------------- */
 setLang(lang);
 
