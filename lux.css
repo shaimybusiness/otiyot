@@ -341,15 +341,18 @@ html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpjh{flex:none;ma
 html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpc{margin-block:auto!important}
 @media (min-width:901px){html.lux.clair.prestige.zones.zones.zones.zones main #apropos .lxo-pj{height:clamp(190px,calc(100vh - 610px),320px)}}
 /* nos Chayalim */
-html.lux.clair.prestige.zones.zones.zones.zones main #chayalim.lxpg{padding:var(--haut) 0 var(--bas)!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #chayalim.lxpg{padding:var(--haut) 0 18px!important}
 html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chs{row-gap:clamp(22px,3.4vh,40px)!important}
-@media (min-width:1000px){html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chc{--chh:clamp(440px,calc(var(--vue) - 130px),760px)}html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chv{--pw:calc(clamp(440px,calc(var(--vue) - 130px),760px)*.4884)}}
+@media (min-width:1000px){html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chc{--chh:clamp(440px,calc(var(--vue) - 92px),800px)}html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chv{--pw:calc(clamp(440px,calc(var(--vue) - 92px),800px)*.4884)}}
 @media (max-width:999px){html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chv{--pw:calc(clamp(360px,calc(var(--vue) - 284px),620px)*.4884)}html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chc{--chh:clamp(110px,15vh,190px)}}
 html.lux.clair.prestige.zones.zones.zones.zones main #chayalim #gal{display:none!important}
 /* la citation */
-html.lux.clair.prestige.zones.zones.zones.zones main #quote.lxpg{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
-html.lux.clair.prestige.zones.zones.zones.zones main #quote q{font-size:clamp(38px,5.4vw,84px)!important;line-height:1.14!important;max-width:15em!important;text-wrap:balance}
-html.lux.clair.prestige.zones.zones.zones.zones main #quote p{font-size:17px!important;line-height:1.65!important;max-width:460px!important;margin-top:34px!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote.lxpg{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;padding-inline:20px!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .eb{flex:none;margin:0 auto!important;align-self:center!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote q{flex:none;margin:auto!important;width:auto!important;max-width:8.6em!important;font-size:min(10.2vw,20vh)!important;line-height:1.08!important;letter-spacing:-.015em!important;text-align:center!important;text-wrap:balance}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote p{flex:none;font-size:clamp(16px,1.3vw,20px)!important;line-height:1.6!important;max-width:34em!important;margin:0 auto!important}
+@media (max-width:900px){html.lux.clair.prestige.zones.zones.zones.zones main #quote q{font-size:min(17.6vw,11vh)!important;line-height:1.18!important;max-width:5.6em!important}}
+html.lux.clair.prestige.zones.zones.zones.zones[lang=he] main #quote q{line-height:1.42!important}
 /* l'avancement : titre et mesure d'un côté, parchemin de l'autre ; l'un sous l'autre sur téléphone */
 html.lux.clair.prestige.zones.zones.zones.zones main #prog.lxpg{display:grid!important;align-items:center}
 @media (min-width:901px){
@@ -374,11 +377,6 @@ html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols{margin-block:
 }
 /* les noms : posés, lisibles, sans défiler */
 html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hallw{margin:auto!important;width:min(1080px,calc(100vw - 48px))!important;max-width:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
-html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:baseline;width:auto!important;gap:clamp(12px,2.6vh,30px) clamp(28px,4vw,64px)!important;animation:none!important;transform:none!important;white-space:normal!important}
-html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall2,html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:nth-child(n+16){display:none!important}
-@media (max-width:900px){html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:nth-child(n+11){display:none!important}}
-html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span{font:500 clamp(25px,2.9vw,42px)/1.15 "Cormorant Garamond","David Libre",serif!important;font-style:normal!important;color:#F4F1E8!important;-webkit-text-fill-color:#F4F1E8!important;opacity:1!important;margin:0!important;padding:0!important}
-html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:before,html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:after{display:none!important}
 html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hx{flex:none;margin:0 auto!important}
 /* contact et signature : une seule page */
 html.lux.clair.prestige.zones.zones.zones.zones main #contact{scroll-margin-top:0;box-sizing:border-box;min-height:46vh;padding:var(--haut) 0 24px!important}
@@ -449,7 +447,6 @@ html.lux.clair.prestige.zones.zones.zones.zones main .lxz .gct p{margin-top:14px
   html.lux.clair.prestige.zones.zones.zones.zones main #lettres .lxo-part{height:88px}
   html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div:not(.pfree){padding-block:8px 16px!important}
   html.lux.clair.prestige.zones.zones.zones.zones main #apropos .lxo-pj{height:clamp(130px,calc(100vh - 540px),220px)}
-  html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:nth-child(n+13){display:none!important}
   html.lux.clair.prestige.zones.zones .fzone #fin{padding-block:8px!important}
   html.lux.clair.prestige.zones.zones .fzone #fin .fe{height:64px!important}
   html.lux.clair.prestige.zones.zones .fzone #fin .fl{margin-top:4px!important;font-size:56px!important}
@@ -473,5 +470,14 @@ html.lux.clair.prestige.zones.zones.zones.zones main .lxz .gct p{margin-top:14px
   html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols{width:max-content!important;max-width:560px!important;margin-inline:auto!important;gap:44px!important}
   html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols .col h3{font-size:34px!important}
   html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols .col p{font-size:18px!important}
-  html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span{font-size:36px!important}
 }
+/* les noms : chacun sort du noir en or, devient blanc, repart en or, puis laisse sa place à un autre */
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;gap:clamp(14px,3vh,34px) 24px!important;animation:none!important;transform:none!important;justify-items:center}
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span{display:block!important;font:500 clamp(25px,2.9vw,42px)/1.15 "Cormorant Garamond","David Libre",serif!important;-webkit-text-fill-color:currentColor!important;margin:0!important;padding:0!important;white-space:nowrap}
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:before,html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:after{display:none!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall .lxnm{display:block;font-style:normal;color:#F4F1E8;-webkit-text-fill-color:currentColor;animation:lxnom 11s linear infinite paused!important;animation-delay:var(--d)!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer.vu .hall .lxnm{animation-play-state:running!important}
+@keyframes lxnom{0%,3%{opacity:0;color:#C89B52}16%{opacity:1;color:#C89B52}28%,68%{opacity:1;color:#F4F1E8}80%{opacity:1;color:#C89B52}94%,100%{opacity:0;color:#C89B52}}
+@media (max-width:900px){html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(14px,2.7vh,28px) 8px!important}html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span{font-size:min(6.3vw,36px)!important}html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hallw{width:min(640px,calc(100vw - 24px))!important}}
+/* la question, puis l'invitation en dessous */
+html.lux.clair.prestige.zones.zones.zones.zones main #contact .body{white-space:pre-line;max-width:none!important;text-wrap:balance}

@@ -48,7 +48,7 @@ s3p:['Validez votre don. Le nom apparaît sur le rouleau, et votre certificat es
 sf_h:['Des noms, côte à côte','Names, side by side','שמות, זה לצד זה'],
 sf_p:['Des familles qui ne se connaissent pas, réunies dans un même texte.','Families who have never met, brought together in one text.','משפחות שלא מכירות זו את זו, יחד בתוך טקסט אחד.'],
 ct_h:['Parlons-en','Let’s talk','בואו נדבר'],
-ct_na:['Une question, une dédicace particulière ? Écrivez-nous sur WhatsApp.','A question, a special dedication? Write to us on WhatsApp.','שאלה, הקדשה מיוחדת? כתבו לנו בוואטסאפ.'],
+ct_na:['Une question, une dédicace particulière ?\nÉcrivez-nous sur WhatsApp.','A question, a special dedication?\nWrite to us on WhatsApp.','שאלה, הקדשה מיוחדת?\nכתבו לנו בוואטסאפ.'],
 wa:['Écrire sur WhatsApp','Write on WhatsApp','לכתוב בוואטסאפ'],
 tag:['Une lettre. Un nom. Pour toujours.','One letter. One name. Forever.','אות אחת. שם אחד. לנצח.'],
 ft:['Un Sefer Torah écrit par tout un peuple, pour ses soldats.','A Sefer Torah written by an entire people, for its soldiers.','ספר תורה שנכתב על ידי עם שלם, למען חייליו.']
@@ -176,6 +176,15 @@ if(!RM)(function(){const der=$('contact');let doigt=0,tab=0,att=0,af=0,y0=scroll
   jump=function(id){const s=$(id);if(id==='rouleau'||!s){stop();return j0(id)}menu(0);va(s,RM)};
   /* lien direct vers une section, par exemple …/#contact */
   const h=location.hash.slice(1),s=h&&/^[\w-]+$/.test(h)&&$(h);if(s){const go=()=>setTimeout(()=>h==='rouleau'?j0(h):va(s,1),80);document.readyState==='complete'?go():addEventListener('load',go,{once:true})}})();
+
+/* ---------------- les noms : chaque place montre un nom, puis un autre, jamais deux fois le même en même temps ---------------- */
+(function(){const h=$('hall'),s=$('sefer');if(!h||!s)return;const mq=matchMedia('(max-width:900px)'),D=11;let file=[];
+  const pose=()=>{const n=[...new Set([...h.querySelectorAll('span')].map(e=>e.textContent))].concat(file).filter((v,i,a)=>a.indexOf(v)===i);
+    const k=Math.min(n.length,mq.matches?10:innerHeight<=800?12:15);file=n.slice(k);
+    h.innerHTML=n.slice(0,k).map((x,i)=>`<span><i class="${RM?'':'lxnm'}" style="font-style:normal;--d:${(-D*((i*7)%k)/k-.6).toFixed(2)}s">${esc(x)}</i></span>`).join('')};
+  h.addEventListener('animationiteration',e=>{if(!file.length)return;file.push(e.target.textContent);e.target.textContent=file.shift()});
+  const d0=draw;draw=function(){file=[];d0();pose()};mq.addEventListener('change',pose);
+  new IntersectionObserver(E=>s.classList.toggle('vu',E[0].isIntersecting)).observe(s)})();
 
 /* ---------------- langue : on réapplique tous les textes ---------------- */
 setLang(lang);
