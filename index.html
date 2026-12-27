@@ -1139,7 +1139,7 @@ header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 
 <footer>
 <div class="fgrid">
-<div><b>Otiyot</b><span data-i="ft">Un Sefer Torah écrit par tout un peuple, pour ses soldats.</span><span class="he">אותיות</span></div>
+<div class="fmq"><p class="fmn"><b>Otiyot</b><span class="he" lang="he">אותיות</span></p><span data-i="ft">Un Sefer Torah écrit par tout un peuple,<br>pour ses soldats.</span></div>
 <div><b data-i="f_nav">Navigation</b><a href="#apropos" data-i="n_ab">À propos</a><a href="#rouleau" data-i="n_buy">Acheter une lettre</a><a href="#chayalim" data-i="n_ch">Nos soldats</a><a href="#sefer" data-i="n_sf">Notre Sefer Torah</a></div>
 <div><b data-i="f_soc">Nous suivre</b><div id="soc"></div></div>
 </div>
@@ -1629,17 +1629,17 @@ let AT0=0;function storyP(){if(AUTO){if(!AT0)return 0;return Math.min(.95,(perfo
 function scene(p,now){
 const LS=LSq(),desk=innerWidth>900||LS,W=STK.clientWidth,Hs=STK.clientHeight;
 /* pose libre */
-const sm2=Hs<720;let Hpx=desk?Math.min(Hs*(LS?.66:.72),660):Math.min(Hs*(.42),370);
+const sm2=Hs<720;let Hpx=desk?(LS?Math.min(Hs*.66,660):Math.min(Hs*.5,620)):Math.min(Hs*(.42),370);
 const tab=!desk&&W>=600;if(tab)Hpx=Math.min(Hs*.45,560);
-const RTLD=desk&&!LS&&H.dir==='rtl';let X=W/2+(RTLD?-(.15*(1-sm(.33,.41,p))+.17*sm(.33,.41,p))*(1-sm(.53,.61,p))*W:desk?((LS?.2:.15)*(1-sm(.33,.41,p))-.17*sm(.33,.41,p)*(1-sm(.53,.61,p)))*W:tab?-.1*W*(1-sm(.53,.61,p)):0);
-let Y=Hs*(desk?(LS?.56:.57):tab?.565:sm2?.452:.428)+(RM||!desk?0:0*(1-sm(.6,.7,p)));
+let X=W/2+(LS&&desk?(.2*(1-sm(.33,.41,p))-.17*sm(.33,.41,p)*(1-sm(.53,.61,p)))*W:0);
+let Y=Hs*(desk?(LS?.56:.69):tab?.565:sm2?.452:.428)+(RM||!desk?0:0*(1-sm(.6,.7,p)));
 let S=Hpx,E=.1;
 /* alignement exact sur le rouleau interactif */
 const k=sm(.68,.82,p);
 let CYv=Y;
 if(k>0){const tx=W/2,ty=sc.offsetTop+T3.ITOP*GEO.S;
 X+=(tx-X)*k;CYv+=(ty-CYv)*k;S+=(GEO.S-S)*k;E*=1-k}
-const rot=lin(.16,.52,p)*Math.PI*2+(1-k)*cx*.3,lift=window.LXM?sm(.53,.7,p)*1.5:sm(.53,.63,p)*.9,fade=sm(.53,.62,p);
+const rot=lin(.16,.52,p)*Math.PI*2+(1-k)*cx*.3,lift=window.LXM?(desk&&!LS?sm(.52,.63,p):sm(.53,.7,p))*1.5:sm(.53,.63,p)*.9,fade=sm(.53,.62,p);
 const o=sm(.77,.915,p),hl=.124+(GEO.hl-.124)*o,hr=.124+(GEO.hr-.124)*o;
 const rr=.128*S,gl=(typeof pos==='number'?pos*PW:0)*S/GEO.S;
 const YC=CYv-cy*8*(1-k);T3.draw({S,cx:X,cy:YC,rot,elev:E,hl,hr,lift,fade,lx:window.LXL||0,sa:1-sm(.2,.6,o),rl:(gl+(hl-.124)*S)/rr,rr:(gl-(hr-.124)*S)/rr});
@@ -1652,7 +1652,7 @@ const nvo=sm(.875,.915,p);sc.style.pointerEvents=nvo>.5?'auto':'none';$('rail').
 const SB2=/scene2/.test(($('sbg').querySelector('img')||{}).getAttribute?$('sbg').querySelector('img').getAttribute('src'):'');$('sbg').style.cssText=`opacity:${(1-.3*sm(.7,.85,p)).toFixed(3)};transform:translateX(-50%) translate3d(${(desk?(X-W/2)*(SB2?0:.9)+cx*-10:cx*-8).toFixed(1)}px,${(p*24).toFixed(1)}px,0) scale(${(1.02+p*.06).toFixed(3)})`;
 $('bgw').style.transform=`translate(-50%,-50%) translate3d(${(-p*14+cx*-3).toFixed(2)}vw,${(cy*-2).toFixed(2)}vh,0) scale(${(1+p*.35).toFixed(3)})`;$('bgw').style.opacity=(1-sm(.7,.82,p)*.6).toFixed(2);
 $('glow').style.cssText=`--go:${(.55+.45*Math.sin(Math.min(p,.8)/.8*Math.PI)).toFixed(2)};transform:translate(-50%,-50%) translate(${(X-W/2)*.6|0}px,0) scale(${(1+p*.3).toFixed(2)})`;
-CAPS.forEach(([el,a,b],i)=>{if(!desk&&i===3){a=.53;b=.66}const o=i===0?1-sm(.06,.12,p):sm(a,a+.04,p)*(1-sm(b-.04,b,p));el.style.opacity=o.toFixed(3);el.style.transform=(desk?['translateY(-50%)','translateY(-50%)','translateY(-50%)','translateY(-50%)',''][i]:'')+` translateY(${((1-o)*(i===0?-30:40)).toFixed(1)}px)`;el.style.pointerEvents=o>.5?'auto':'none';el.style.visibility=o<.01?'hidden':'visible'});
+CAPS.forEach(([el,a,b],i)=>{if(!desk&&i===3){a=.53;b=.66}else if(!LS&&i===3){a=.62;b=.76}else if(desk&&!LS&&i===2)b=.525;const o=i===0?1-sm(.06,.12,p):sm(a,a+.04,p)*(1-sm(b-.04,b,p));el.style.opacity=o.toFixed(3);el.style.transform=(desk?['translateY(-50%)','translateY(-50%)','translateY(-50%)','translateY(-50%)',''][i]:'')+` translateY(${((1-o)*(i===0?-30:40)).toFixed(1)}px)`;el.style.pointerEvents=o>.5?'auto':'none';el.style.visibility=o<.01?'hidden':'visible'});
 $('hintc').style.opacity=1-sm(0,.04,p);
 $('sbar').style.transform=`scaleX(${p.toFixed(4)})`;
 const st=p<.16?0:p<.38?1:p<.56?2:3;RAIL.forEach((r,i)=>r.classList.toggle('on',i===st))}
@@ -4552,12 +4552,51 @@ html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chs{row-gap:clam
 @media (max-width:999px){html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chv{--pw:calc(clamp(360px,calc(var(--vue) - 284px),620px)*.4884)}html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chc{--chh:clamp(110px,15vh,190px)}}
 html.lux.clair.prestige.zones.zones.zones.zones main #chayalim #gal{display:none!important}
 /* la citation */
-html.lux.clair.prestige.zones.zones.zones.zones main #quote.lxpg{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;padding-inline:20px!important}
-html.lux.clair.prestige.zones.zones.zones.zones main #quote .eb{flex:none;margin:0 auto!important;align-self:center!important}
-html.lux.clair.prestige.zones.zones.zones.zones main #quote q{flex:none;margin:auto!important;width:auto!important;max-width:8.6em!important;font-size:min(10.2vw,20vh)!important;line-height:1.08!important;letter-spacing:-.015em!important;text-align:center!important;text-wrap:balance}
-html.lux.clair.prestige.zones.zones.zones.zones main #quote p{flex:none;font-size:clamp(16px,1.3vw,20px)!important;line-height:1.6!important;max-width:34em!important;margin:0 auto!important}
-@media (max-width:900px){html.lux.clair.prestige.zones.zones.zones.zones main #quote q{font-size:min(17.6vw,11vh)!important;line-height:1.18!important;max-width:5.6em!important}}
-html.lux.clair.prestige.zones.zones.zones.zones[lang=he] main #quote q{line-height:1.42!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote.lxpg{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:0!important;padding:var(--haut) 20px clamp(24px,5vh,52px)!important;position:relative!important;isolation:isolate;overflow:hidden!important}
+/* la vraie photo, posée dans le vert : elle naît sous l'en-tête et se fond sous le texte */
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-ph{position:absolute!important;z-index:-1!important;inset:0 0 auto 0;width:100%!important;max-width:none!important;margin:0!important;height:66%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 8%,#000 34%,#000 52%,transparent 97%);mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 8%,#000 34%,#000 52%,transparent 97%)}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-ph img{display:block;width:100%;height:112%;object-fit:cover;object-position:47% 30%;transform:translate3d(0,var(--qy,0px),0) scale(1.04);filter:saturate(.7) brightness(.8) contrast(1.05)!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-ph:after{content:"";position:absolute;inset:0;background:#0D3028;mix-blend-mode:color;opacity:.55}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote>.eb{position:absolute!important;top:var(--haut);left:0;right:0;margin:0 auto!important;width:max-content!important;max-width:90%!important;color:#E3BC79!important;-webkit-text-fill-color:#E3BC79!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-he{flex:none;margin:0 0 10px;font:500 clamp(20px,2vw,30px)/1.5 "David Libre",serif;color:#F4F1E8;direction:rtl;text-align:center}
+html.lux.clair.prestige.zones.zones.zones.zones[lang=he] main #quote .lxh-he{display:none}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote q{flex:none;margin:0!important;width:auto!important;max-width:15em!important;font-size:min(5.6vw,10.4vh)!important;line-height:1.08!important;letter-spacing:-.015em!important;text-align:center!important;text-wrap:balance}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote p{flex:none;font-size:16px!important;line-height:1.55!important;max-width:44em!important;margin:14px auto 0!important;color:rgba(244,241,232,.72)!important;-webkit-text-fill-color:currentColor!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote p:before,html.lux.clair.prestige.zones.zones.zones.zones main #quote p:after{display:none!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-d{flex:none;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(940px,100%);margin:clamp(18px,3.6vh,38px) 0 0;padding:0;border-block:1px solid rgba(200,155,82,.34)}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-d li{padding:clamp(12px,2vh,20px) 14px;text-align:center;font:500 clamp(19px,1.6vw,24px)/1.25 "Cormorant Garamond","David Libre",serif;color:#F4F1E8}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-d li+li{border-inline-start:1px solid rgba(200,155,82,.34)}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-b{flex:none;margin:clamp(16px,3.2vh,32px) auto 0!important;background:#F4F1E8!important;color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;border:0!important;box-shadow:none!important;min-height:50px}
+@media (max-width:900px){
+  html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-ph{height:58%}
+  html.lux.clair.prestige.zones.zones.zones.zones main #quote q{font-size:min(10.6vw,6vh,64px)!important;line-height:1.12!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #quote p{font-size:14.5px!important;margin-top:10px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-he{font-size:clamp(18px,5.2vw,28px);margin-bottom:6px}
+  html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-d li{padding:12px 6px;font-size:clamp(16px,4.5vw,24px);line-height:1.18}
+}
+/* ===== OUVERTURE CENTRÉE : textes et boutons au milieu, du premier écran au Sefer Torah ouvert ===== */
+html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap:not(.c4){left:0!important;right:0!important;margin-inline:auto!important;text-align:center!important;align-items:center!important}
+html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap:not(.c4) *{text-align:center!important}
+html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap:not(.c4) :is(.eb,.body,h1,h2){margin-inline:auto!important}
+@media (min-width:901px){html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap:not(.c4) :is(h1,h2){margin-block:0!important;padding-block:0!important}}
+html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap .eb{width:max-content!important;max-width:100%!important}
+html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap .faces{justify-content:center!important;margin-inline:auto!important}
+html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap .cta{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center!important;gap:12px!important}
+@media (min-width:901px){
+  html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap:not(.c4){top:25vh!important;bottom:auto!important;width:min(860px,58vw)!important;max-width:none!important;padding:0!important}
+  html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap:not(.c4) :is(h1,h2){font-size:min(4.2vw,6.6vh)!important;line-height:1.02!important}
+  html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap:not(.c4) .eb{margin-bottom:1.5vh!important}
+  html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap:not(.c4) .body{max-width:640px!important;text-wrap:balance;margin-top:1.8vh!important;margin-bottom:0!important;font-size:min(17px,2.2vh)!important;line-height:1.5!important}
+  html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap .cta{margin-top:2.4vh!important}
+  html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap .cta .btn{min-width:216px;justify-content:center}
+  html.lux.clair.prestige.zones.zones.zones.zones main .stick .rail{left:0!important;right:0!important;justify-content:center!important;bottom:12px!important}
+}
+@media (max-width:900px){
+  html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap:not(.c4){left:20px!important;right:20px!important;width:auto!important;max-width:none!important}
+  html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap .cta{gap:10px!important;width:100%!important;max-width:460px!important;margin-inline:auto!important}
+  html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap .cta .btn{flex:1 1 0!important;min-width:0!important;width:auto!important;min-height:50px!important;padding-inline:8px!important;font-size:11px!important;letter-spacing:.04em!important;white-space:nowrap;justify-content:center!important}
+  html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap .cta .btn:after{display:none!important}
+}
 /* l'avancement : titre et mesure d'un côté, parchemin de l'autre ; l'un sous l'autre sur téléphone */
 html.lux.clair.prestige.zones.zones.zones.zones main #prog.lxpg{display:grid!important;align-items:center}
 @media (min-width:901px){
@@ -4686,6 +4725,16 @@ html.lux.clair.prestige.zones.zones.zones.zones main #sefer.vu .hall .lxnm{anima
 @media (max-width:900px){html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(14px,2.7vh,28px) 8px!important}html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span{font-size:min(6.3vw,36px)!important}html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hallw{width:min(640px,calc(100vw - 24px))!important}}
 /* la question, puis l'invitation en dessous */
 html.lux.clair.prestige.zones.zones.zones.zones main #contact .body{white-space:pre-line;max-width:none!important;text-wrap:balance}
+/* tout en bas : le nom en français et en hébreu, même taille, même vert ; la phrase sur deux lignes */
+html.lux.clair.prestige.zones.zones.zones footer .fmn{display:flex!important;align-items:baseline;flex-wrap:wrap;gap:0 .5em;margin:0 0 16px!important;font-size:clamp(40px,3.6vw,54px)!important;line-height:1.1!important;max-width:none!important}
+html.lux.clair.prestige.zones.zones.zones footer .fmn :is(b,.he){display:inline-block!important;width:auto!important;margin:0!important;padding:0!important;font-size:1em!important;line-height:1.1!important;font-weight:500!important;letter-spacing:0!important;color:#2F8F68!important;-webkit-text-fill-color:#2F8F68!important;background:none!important;opacity:1!important}
+html.lux.clair.prestige.zones.zones.zones footer .fmn b{font-family:"Cormorant Garamond",serif!important}
+html.lux.clair.prestige.zones.zones.zones footer .fmn .he{font-family:"David Libre",serif!important}
+@media (min-width:901px){html.lux.clair.prestige.zones.zones.zones footer .fgrid{grid-template-columns:1.5fr 1fr 1fr!important}}
+@media (min-width:901px) and (max-height:800px){html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap.c0 .eb.g{display:none!important}}
+@media (max-width:599px){html.lux.clair.prestige.zones.zones.zones.zones[lang=en] main .stick .cap.c0 h1{font-size:min(9.3vw,40px)!important}}
+@media (max-width:379px){html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap .cta .btn{font-size:10px!important;letter-spacing:.02em!important;padding-inline:4px!important}}
+@media (min-width:901px){html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick#stick .cap.c0 .body{margin-top:2vh!important}}
 </style>
 <script id="lux-js">
 /* =====================================================================
@@ -4738,10 +4787,14 @@ s3p:['Validez votre don. Le nom apparaît sur le rouleau, et votre certificat es
 sf_h:['Des noms, côte à côte','Names, side by side','שמות, זה לצד זה'],
 sf_p:['Des familles qui ne se connaissent pas, réunies dans un même texte.','Families who have never met, brought together in one text.','משפחות שלא מכירות זו את זו, יחד בתוך טקסט אחד.'],
 ct_h:['Parlons-en','Let’s talk','בואו נדבר'],
+qd_1:['Pour ceux qui sont tombés','For those who fell','לזכר הנופלים'],
+qd_2:['Pour ceux qui tiennent','For those who stand guard','לחיזוק העומדים על המשמר'],
+qd_3:['Pour ceux qui les attendent','For those who wait for them','למען הממתינים להם בבית'],
+qd_b:['Écrire en leur honneur','Write in their honour','לכתוב לכבודם'],
 ct_na:['Une question, une dédicace particulière ?\nÉcrivez-nous sur WhatsApp.','A question, a special dedication?\nWrite to us on WhatsApp.','שאלה, הקדשה מיוחדת?\nכתבו לנו בוואטסאפ.'],
 wa:['Écrire sur WhatsApp','Write on WhatsApp','לכתוב בוואטסאפ'],
 tag:['Une lettre. Un nom. Pour toujours.','One letter. One name. Forever.','אות אחת. שם אחד. לנצח.'],
-ft:['Un Sefer Torah écrit par tout un peuple, pour ses soldats.','A Sefer Torah written by an entire people, for its soldiers.','ספר תורה שנכתב על ידי עם שלם, למען חייליו.']
+ft:['Un Sefer Torah écrit par tout un peuple,<br>pour ses soldats.','A Sefer Torah written by an entire people,<br>for its soldiers.','ספר תורה שנכתב על ידי עם שלם,<br>למען חייליו.']
 }/*FIN*/);
 
 /* ---------------- la page accueille les objets 3D ---------------- */
@@ -4866,6 +4919,15 @@ if(!RM)(function(){const der=$('contact');let doigt=0,tab=0,att=0,af=0,y0=scroll
   jump=function(id){const s=$(id);if(id==='rouleau'||!s){stop();return j0(id)}menu(0);va(s,RM)};
   /* lien direct vers une section, par exemple …/#contact */
   const h=location.hash.slice(1),s=h&&/^[\w-]+$/.test(h)&&$(h);if(s){const go=()=>setTimeout(()=>h==='rouleau'?j0(h):va(s,1),80);document.readyState==='complete'?go():addEventListener('load',go,{once:true})}})();
+
+/* ---------------- en leur honneur : une photo, le verset, trois dédicaces, un geste ---------------- */
+(function(){const s=$('quote'),q=$('qq');if(!s||!q)return;
+  const ph=el('div','lxh-ph');ph.innerHTML='<picture><source media="(max-width:700px)" srcset="img/g04-m.webp"><img src="img/g04.webp" alt="" loading="lazy" decoding="async"></picture>';s.prepend(ph);
+  const he=el('div','lxh-he');he.lang='he';he.textContent=D0.so_q[2].replace(/[״"”“]/g,'').trim();q.before(he);
+  const d=el('ul','lxh-d');d.innerHTML=[1,2,3].map(i=>`<li data-i="qd_${i}"></li>`).join('');
+  const b=el('button','btn lxh-b');b.type='button';b.dataset.i='qd_b';b.onclick=()=>jump('rouleau');s.append(d,b);
+  if(RM)return;let vu=0,af=0;const pas=()=>{af=0;if(!vu)return;const r=s.getBoundingClientRect();ph.style.setProperty('--qy',(Math.max(-1,Math.min(1,r.top/innerHeight))*-26).toFixed(1)+'px')};
+  new IntersectionObserver(E=>{vu=E[0].isIntersecting}).observe(s);addEventListener('scroll',()=>{if(vu&&!af)af=requestAnimationFrame(pas)},{passive:true})})();
 
 /* ---------------- les noms : chaque place montre un nom, puis un autre, jamais deux fois le même en même temps ---------------- */
 (function(){const h=$('hall'),s=$('sefer');if(!h||!s)return;const mq=matchMedia('(max-width:900px)'),D=11;let file=[];

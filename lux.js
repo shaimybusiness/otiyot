@@ -48,10 +48,14 @@ s3p:['Validez votre don. Le nom apparaît sur le rouleau, et votre certificat es
 sf_h:['Des noms, côte à côte','Names, side by side','שמות, זה לצד זה'],
 sf_p:['Des familles qui ne se connaissent pas, réunies dans un même texte.','Families who have never met, brought together in one text.','משפחות שלא מכירות זו את זו, יחד בתוך טקסט אחד.'],
 ct_h:['Parlons-en','Let’s talk','בואו נדבר'],
+qd_1:['Pour ceux qui sont tombés','For those who fell','לזכר הנופלים'],
+qd_2:['Pour ceux qui tiennent','For those who stand guard','לחיזוק העומדים על המשמר'],
+qd_3:['Pour ceux qui les attendent','For those who wait for them','למען הממתינים להם בבית'],
+qd_b:['Écrire en leur honneur','Write in their honour','לכתוב לכבודם'],
 ct_na:['Une question, une dédicace particulière ?\nÉcrivez-nous sur WhatsApp.','A question, a special dedication?\nWrite to us on WhatsApp.','שאלה, הקדשה מיוחדת?\nכתבו לנו בוואטסאפ.'],
 wa:['Écrire sur WhatsApp','Write on WhatsApp','לכתוב בוואטסאפ'],
 tag:['Une lettre. Un nom. Pour toujours.','One letter. One name. Forever.','אות אחת. שם אחד. לנצח.'],
-ft:['Un Sefer Torah écrit par tout un peuple, pour ses soldats.','A Sefer Torah written by an entire people, for its soldiers.','ספר תורה שנכתב על ידי עם שלם, למען חייליו.']
+ft:['Un Sefer Torah écrit par tout un peuple,<br>pour ses soldats.','A Sefer Torah written by an entire people,<br>for its soldiers.','ספר תורה שנכתב על ידי עם שלם,<br>למען חייליו.']
 }/*FIN*/);
 
 /* ---------------- la page accueille les objets 3D ---------------- */
@@ -176,6 +180,15 @@ if(!RM)(function(){const der=$('contact');let doigt=0,tab=0,att=0,af=0,y0=scroll
   jump=function(id){const s=$(id);if(id==='rouleau'||!s){stop();return j0(id)}menu(0);va(s,RM)};
   /* lien direct vers une section, par exemple …/#contact */
   const h=location.hash.slice(1),s=h&&/^[\w-]+$/.test(h)&&$(h);if(s){const go=()=>setTimeout(()=>h==='rouleau'?j0(h):va(s,1),80);document.readyState==='complete'?go():addEventListener('load',go,{once:true})}})();
+
+/* ---------------- en leur honneur : une photo, le verset, trois dédicaces, un geste ---------------- */
+(function(){const s=$('quote'),q=$('qq');if(!s||!q)return;
+  const ph=el('div','lxh-ph');ph.innerHTML='<picture><source media="(max-width:700px)" srcset="img/g04-m.webp"><img src="img/g04.webp" alt="" loading="lazy" decoding="async"></picture>';s.prepend(ph);
+  const he=el('div','lxh-he');he.lang='he';he.textContent=D0.so_q[2].replace(/[״"”“]/g,'').trim();q.before(he);
+  const d=el('ul','lxh-d');d.innerHTML=[1,2,3].map(i=>`<li data-i="qd_${i}"></li>`).join('');
+  const b=el('button','btn lxh-b');b.type='button';b.dataset.i='qd_b';b.onclick=()=>jump('rouleau');s.append(d,b);
+  if(RM)return;let vu=0,af=0;const pas=()=>{af=0;if(!vu)return;const r=s.getBoundingClientRect();ph.style.setProperty('--qy',(Math.max(-1,Math.min(1,r.top/innerHeight))*-26).toFixed(1)+'px')};
+  new IntersectionObserver(E=>{vu=E[0].isIntersecting}).observe(s);addEventListener('scroll',()=>{if(vu&&!af)af=requestAnimationFrame(pas)},{passive:true})})();
 
 /* ---------------- les noms : chaque place montre un nom, puis un autre, jamais deux fois le même en même temps ---------------- */
 (function(){const h=$('hall'),s=$('sefer');if(!h||!s)return;const mq=matchMedia('(max-width:900px)'),D=11;let file=[];
