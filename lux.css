@@ -349,8 +349,8 @@ html.lux.clair.prestige.zones.zones.zones.zones main #chayalim #gal{display:none
 /* la citation */
 html.lux.clair.prestige.zones.zones.zones.zones main #quote.lxpg{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:0!important;padding:var(--haut) 20px clamp(24px,5vh,52px)!important;position:relative!important;isolation:isolate;overflow:hidden!important}
 /* la vraie photo, posée dans le vert : elle naît sous l'en-tête et se fond sous le texte */
-html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-ph{position:absolute!important;z-index:-1!important;inset:0 0 auto 0;width:100%!important;max-width:none!important;margin:0!important;height:66%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 8%,#000 34%,#000 52%,transparent 97%);mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 8%,#000 34%,#000 52%,transparent 97%)}
-html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-ph img{display:block;width:100%;height:112%;object-fit:cover;object-position:47% 30%;transform:translate3d(0,var(--qy,0px),0) scale(1.04);filter:saturate(.7) brightness(.8) contrast(1.05)!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-ph{position:absolute!important;z-index:-1!important;inset:0 0 auto 0;width:100%!important;max-width:none!important;margin:0!important;height:66%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.03) 6%,rgba(0,0,0,.11) 12%,rgba(0,0,0,.26) 18%,rgba(0,0,0,.48) 24%,rgba(0,0,0,.72) 31%,rgba(0,0,0,.9) 38%,#000 46%,#000 54%,rgba(0,0,0,.86) 62%,rgba(0,0,0,.6) 71%,rgba(0,0,0,.3) 81%,rgba(0,0,0,.09) 91%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.03) 6%,rgba(0,0,0,.11) 12%,rgba(0,0,0,.26) 18%,rgba(0,0,0,.48) 24%,rgba(0,0,0,.72) 31%,rgba(0,0,0,.9) 38%,#000 46%,#000 54%,rgba(0,0,0,.86) 62%,rgba(0,0,0,.6) 71%,rgba(0,0,0,.3) 81%,rgba(0,0,0,.09) 91%,transparent 100%)}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-ph img{display:block;width:100%;height:112%;object-fit:cover;object-position:47% 22%;transform:translate3d(0,var(--qy,0px),0) scale(1.04);filter:saturate(.7) brightness(.8) contrast(1.05)!important}
 html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-ph:after{content:"";position:absolute;inset:0;background:#0D3028;mix-blend-mode:color;opacity:.55}
 html.lux.clair.prestige.zones.zones.zones.zones main #quote>.eb{position:absolute!important;top:var(--haut);left:0;right:0;margin:0 auto!important;width:max-content!important;max-width:90%!important;color:#E3BC79!important;-webkit-text-fill-color:#E3BC79!important}
 html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-he{flex:none;margin:0 0 10px;font:500 clamp(20px,2vw,30px)/1.5 "David Libre",serif;color:#F4F1E8;direction:rtl;text-align:center}
@@ -522,7 +522,7 @@ html.lux.clair.prestige.zones.zones.zones.zones main #sefer.vu .hall .lxnm{anima
 html.lux.clair.prestige.zones.zones.zones.zones main #contact .body{white-space:pre-line;max-width:none!important;text-wrap:balance}
 /* tout en bas : le nom en français et en hébreu, même taille, même vert ; la phrase sur deux lignes */
 html.lux.clair.prestige.zones.zones.zones footer .fmn{display:flex!important;align-items:baseline;flex-wrap:wrap;gap:0 .5em;margin:0 0 16px!important;font-size:clamp(40px,3.6vw,54px)!important;line-height:1.1!important;max-width:none!important}
-html.lux.clair.prestige.zones.zones.zones footer .fmn :is(b,.he){display:inline-block!important;width:auto!important;margin:0!important;padding:0!important;font-size:1em!important;line-height:1.1!important;font-weight:500!important;letter-spacing:0!important;color:#2F8F68!important;-webkit-text-fill-color:#2F8F68!important;background:none!important;opacity:1!important}
+html.lux.clair.prestige.zones.zones.zones footer .fmn :is(b,.he){display:inline-block!important;width:auto!important;margin:0!important;padding:0!important;font-size:1em!important;line-height:1.1!important;font-weight:500!important;letter-spacing:0!important;color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;background:none!important;opacity:1!important}
 html.lux.clair.prestige.zones.zones.zones footer .fmn b{font-family:"Cormorant Garamond",serif!important}
 html.lux.clair.prestige.zones.zones.zones footer .fmn .he{font-family:"David Libre",serif!important}
 @media (min-width:901px){html.lux.clair.prestige.zones.zones.zones footer .fgrid{grid-template-columns:1.5fr 1fr 1fr!important}}
@@ -530,3 +530,20 @@ html.lux.clair.prestige.zones.zones.zones footer .fmn .he{font-family:"David Lib
 @media (max-width:599px){html.lux.clair.prestige.zones.zones.zones.zones[lang=en] main .stick .cap.c0 h1{font-size:min(9.3vw,40px)!important}}
 @media (max-width:379px){html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick .cap .cta .btn{font-size:10px!important;letter-spacing:.02em!important;padding-inline:4px!important}}
 @media (min-width:901px){html.lux.clair.prestige.zones.zones.zones.zones:not(.ls) main .stick#stick .cap.c0 .body{margin-top:2vh!important}}
+/* le bouton reste clair et lisible : au toucher il passe à l'or, jamais au vert du fond */
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-b.btn:before{background-image:linear-gradient(#DDB676,#DDB676)!important;opacity:1!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote .lxh-b.btn:is(:hover,:focus-visible,:active,.vtap){background:#DDB676!important;color:#0D3028!important;-webkit-text-fill-color:#0D3028!important}
+/* réseaux : chacun sa couleur au toucher */
+html.lux footer #soc a{transition:color .25s,-webkit-text-fill-color .25s}
+html.lux.clair.prestige.zones.zones.zones.zones footer .fgrid #soc a.r-whatsapp:is(:hover,:active,:focus-visible){color:#1E9E58!important;-webkit-text-fill-color:#1E9E58!important}
+html.lux.clair.prestige.zones.zones.zones.zones footer .fgrid #soc a.r-instagram:is(:hover,:active,:focus-visible){color:#8A3AB9!important;-webkit-text-fill-color:#8A3AB9!important}
+html.lux.clair.prestige.zones.zones.zones.zones footer .fgrid #soc a.r-facebook:is(:hover,:active,:focus-visible){color:#1668D9!important;-webkit-text-fill-color:#1668D9!important}
+/* tout en bas : une carte claire, pour que le nom porte le vrai vert du site et reste bien lisible */
+html.lux.clair.prestige.zones.zones.zones.zones footer .fgrid{background:#EDEDEB!important;border-radius:28px!important;padding:clamp(28px,4vw,56px)!important;box-sizing:border-box;margin-inline:auto!important}
+html.lux.clair.prestige.zones.zones.zones.zones footer .fgrid :is(span,a,div>b):not(.he){color:#0A0A0A!important;-webkit-text-fill-color:#0A0A0A!important;opacity:1!important}
+html.lux.clair.prestige.zones.zones.zones.zones footer .fgrid>div:not(.fmq)>b{color:#0D3028!important;-webkit-text-fill-color:#0D3028!important}
+html.lux.clair.prestige.zones.zones.zones.zones footer .fgrid>div:not(.fmq):not(:last-child) a:is(:hover,:active,:focus-visible){color:#0D3028!important;-webkit-text-fill-color:#0D3028!important;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){html.lux.clair.prestige.zones.zones.zones.zones footer .fgrid{padding:28px 24px!important}}
+@media (max-width:900px){html.lux.clair.prestige.zones.zones.zones.zones footer .fmq span[data-i=ft]{font-size:min(3.75vw,17px)!important;white-space:nowrap}}
+/* l'ombre du téléphone s'éteint avant la page suivante */
+html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .iph{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 0 3px rgba(0,0,0,.35),0 8px 22px -12px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.4)!important}
