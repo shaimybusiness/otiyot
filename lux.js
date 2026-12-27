@@ -129,16 +129,47 @@ let NOM=null,NV3=null;
   const c0=addCol;addCol=function(k,now){c0(k,now);if(!now)ouvre(1)};
   new MutationObserver(maj).observe(H,{attributes:true,attributeFilter:['lang']});maj()})();
 
+/* ---------------- pages : dès que le geste est fini, la page la plus logique vient se poser, en douceur ---------------- */
+parts.forEach(p=>{const b=p.querySelector('.btn');if(b)b.dataset.i='buy'});
+const PAGES=['#rouleau','.lxz','#apropos','#chayalim','#quote','#prog','#etapes','#sefer'].map(s=>document.querySelector(s)).filter(Boolean);
+PAGES.forEach(e=>e.classList.add('lxpg'));
+/* pendant un trajet commandé (menu, rouleau) ou une saisie au clavier, rien ne retient la page */
+const LIBRE=new Set(),libre=(k,o)=>{o?LIBRE.add(k):LIBRE.delete(k)};
+if(!RM)(function(){const der=$('contact');let doigt=0,tab=0,att=0,af=0,y0=scrollY,sens=1,moi=0;
+  /* chaque arrêt : le haut d'une page, et ce qu'elle a de plus que l'écran (on peut le lire sans être ramené) */
+  const arrets=()=>{const h=innerHeight,max=H.scrollHeight-h,L=[...PAGES,der].filter(Boolean).map(e=>Math.round(e.getBoundingClientRect().top+scrollY));
+    const T=[Math.round(rollY()),...L,max].filter((v,i,a)=>!i||v>a[i-1]+h*.2);
+    return T.map((t,i)=>({t,z:i<T.length-1?Math.max(0,T[i+1]-t-h):0}))};
+  const fin=()=>{if(af){cancelAnimationFrame(af);af=0;moi=0;H.style.scrollBehavior=''}};
+  const glisse=y=>{const a=scrollY,e=y-a;if(Math.abs(e)<2)return;const d=Math.min(780,360+Math.abs(e)*.75);let t0=0;fin();moi=1;H.style.scrollBehavior='auto';
+    const pas=n=>{t0=t0||n;const k=Math.min(1,(n-t0)/d),u=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo(0,a+e*u);if(k<1)af=requestAnimationFrame(pas);else fin()};af=requestAnimationFrame(pas)};
+  const pose=()=>{if(doigt||tab||tweening||AUTO||LIBRE.size||$('mask').classList.contains('on')||(window.visualViewport&&visualViewport.scale>1.02))return;
+    const A=arrets(),y=scrollY;if(y<A[0].t-2)return;let i=0;while(i<A.length-1&&A[i+1].t<=y+2)i++;
+    const c=A[i],s=A[i+1],bas=c.t+c.z;if(!s||y<=bas+2)return;
+    const k=(y-bas)/(s.t-bas);
+    if(sens>0)glisse(k>.07?s.t:bas);else glisse(1-k>.07?(c.z<innerHeight*.2?c.t:bas):s.t)};
+  const arme=()=>{clearTimeout(att);att=setTimeout(pose,130)};
+  addEventListener('scroll',()=>{const y=scrollY;if(y!==y0){sens=y>y0?1:-1;y0=y}if(!moi)arme()},{passive:true});
+  addEventListener('touchstart',()=>{doigt=1;tab=0;fin();clearTimeout(att)},{passive:true,capture:true});
+  ['touchend','touchcancel'].forEach(k=>addEventListener(k,e=>{doigt=e.touches.length;if(!doigt)arme()},{passive:true,capture:true}));
+  addEventListener('wheel',e=>{tab=0;if(Math.abs(e.deltaY)>=4){fin();arme()}},{passive:true,capture:true});
+  addEventListener('pointerdown',e=>{tab=0;fin();if(e.pointerType==='mouse'){doigt=1;clearTimeout(att)}},{passive:true,capture:true});
+  ['pointerup','pointercancel','blur'].forEach(k=>addEventListener(k,e=>{if(e.pointerType==='mouse'||k==='blur'){doigt=0;if(k!=='blur')arme()}},{passive:true,capture:k!=='blur'}));
+  /* au clavier, la tabulation montre l'élément choisi : on ne le déplace pas */
+  addEventListener('keydown',e=>{fin();tab=e.key==='Tab'?1:0},{capture:true})})();
+(function(){const tw=window.tweenTo;let v=0;window.tweenTo=function(y,d){libre('trajet',1);cancelAnimationFrame(v);tw(y,d);const suit=()=>{v=requestAnimationFrame(()=>tweening?suit():libre('trajet',0))};suit()};
+  addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))libre('saisie',1)});addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))libre('saisie',0)},300))})();
+
 /* ---------------- menus : on arrive toujours sur le premier texte de la section, juste sous l'en-tête ----------------
    L'arrivée est recalculée à chaque image : si une photo ou le film change la hauteur de la page en route, on arrive quand même juste. */
 (function(){const j0=jump,hd=document.querySelector('header');let garde=0;
   const haut=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
-  const texte=s=>[...s.querySelectorAll('.eb,h1,h2,h3')].find(e=>e.offsetParent&&e.offsetHeight>2)||s;
-  const cible=e=>Math.max(0,Math.min(H.scrollHeight-innerHeight,Math.round(haut(e)-hd.offsetHeight-(innerWidth<900?28:44))));
-  const stop=()=>{if(!garde)return;garde=0;cancelAnimationFrame(TW);H.style.scrollBehavior='';tweening=0};
+  const texte=s=>s.classList.contains('lxpg')||s.id==='contact'?null:[...s.querySelectorAll('.eb,h1,h2,h3')].find(e=>e.offsetParent&&e.offsetHeight>2)||s;
+  const cible=e=>Math.max(0,Math.min(H.scrollHeight-innerHeight,e.classList.contains('lxpg')||e.id==='contact'?haut(e):Math.round(haut(e)-hd.offsetHeight-(innerWidth<900?28:44))));
+  const stop=()=>{if(!garde)return;garde=0;cancelAnimationFrame(TW);H.style.scrollBehavior='';tweening=0;libre('trajet',0)};
   ['wheel','touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,stop,{passive:true,capture:true}));
-  const va=(s,net)=>{const e=texte(s),y0=scrollY,d=net?0:Math.min(1700,650+Math.abs(cible(e)-y0)*.12);let t0=0;
-    cancelAnimationFrame(TW);garde=1;tweening=1;H.style.scrollBehavior='auto';
+  const va=(s,net)=>{const e=texte(s)||s,y0=scrollY,d=net?0:Math.min(1700,650+Math.abs(cible(e)-y0)*.12);let t0=0;
+    cancelAnimationFrame(TW);garde=1;tweening=1;libre('trajet',1);H.style.scrollBehavior='auto';
     const pas=n=>{if(!garde)return;t0=t0||n;const k=d?Math.min(1,(n-t0)/d):1,u=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,y=cible(e);
       if(k<1)scrollTo(0,y0+(y-y0)*u);else if(Math.abs(scrollY-y)>1)scrollTo(0,y);
       if(n-t0<d+1200)TW=requestAnimationFrame(pas);else stop()};TW=requestAnimationFrame(pas)};

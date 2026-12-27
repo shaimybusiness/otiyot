@@ -4065,18 +4065,9 @@ function initHid(){const st=document.querySelector('.stick');if(!st)return;let l
   addEventListener('scroll',f,{passive:true});setTimeout(f,600);setTimeout(f,1800)}
 
 
-/* ---------------- accueil : la première image tient l'écran un instant ; un deuxième geste lance le défilement ---------------- */
-function initHold(){if(RM)return;const H0=document.documentElement;if(H0.classList.contains('auto'))return;
-  let rel=false,acc=0,y0=null,away=false,rt=0;const THR=150,atTop=()=>scrollY<=2;
-  const hint=()=>{const s=document.querySelector('.stick');if(!s)return;s.classList.remove('hnud');void s.offsetWidth;s.classList.add('hnud')};
-  addEventListener('wheel',e=>{if(rel||!atTop()||e.deltaY<=0||e.ctrlKey)return;acc+=Math.min(60,e.deltaY);if(acc<THR){e.preventDefault();if(acc<=60)hint()}else rel=true},{passive:false});
-  addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
-  addEventListener('touchmove',e=>{if(rel||!atTop()||y0===null)return;const dy=y0-e.touches[0].clientY;if(dy<=0)return;if(dy<THR*.9){e.preventDefault()}else{rel=true}},{passive:false});
-  addEventListener('touchend',()=>{if(!rel&&atTop()&&y0!==null){acc+=1;if(acc>=2)rel=true;else hint()}y0=null},{passive:true});
-  addEventListener('keydown',e=>{if(rel||!atTop())return;if(['ArrowDown','PageDown',' ','Spacebar'].includes(e.key)){if(acc<THR){acc=THR;e.preventDefault();hint()}else rel=true}});
-  addEventListener('scroll',()=>{if(scrollY>60)away=true;clearTimeout(rt);if(away&&atTop())rt=setTimeout(()=>{if(atTop()){rel=false;acc=0;away=false}},500)},{passive:true});
-  /* plus de remontée automatique de la page ; l'aimantation vers le rouleau ouvert se fait en douceur */
-  const tw=window.tweenTo;if(typeof tw==='function'){window.tweenTo=function(y,d){if(d===600&&y<scrollY)return;if(d===700)d=1200;return tw(y,d)}}}
+/* ---------------- accueil : le premier geste fait tout de suite défiler la page ; l'aimantation vers le rouleau ouvert se fait en douceur ---------------- */
+function initHold(){const tw=window.tweenTo;if(RM||typeof tw!=='function')return;
+  window.tweenTo=function(y,d){if(d===600&&y<scrollY)return;if(d===700)d=1200;return tw(y,d)}}
 
 /* ---------------- avancement : le parchemin vivant (passage doré + barre d'encre + pourcentage) ---------------- */
 function initSav(){const pr=$('prog'),f=document.querySelector('.savi');if(!pr||!f)return;const qd=new URLSearchParams(location.search).get('avance'),QD=(qd!==null&&qd!==''&&!isNaN(+qd))?Math.max(0,Math.min(100,+qd)):null;
@@ -4523,6 +4514,171 @@ html.lux.clair.prestige #modal>.mu:first-of-type,html.lux.clair.prestige #modal 
 html.lux.clair.prestige #modal .btn.o::before,html.lux.clair.prestige #modal .btn.o::after,html.lux.clair.prestige #modal #qadd::before,html.lux.clair.prestige #modal #qadd::after{display:none!important}
 html.lux.clair.prestige #modal .btn.o:hover{filter:none!important;border-color:#141614!important}
 html.lux.clair.prestige #modal #gfb:hover{color:#141614!important;-webkit-text-fill-color:#141614!important}
+
+/* =====================  PAGES : chaque partie tient l'écran, commence à la même hauteur et se pose toute seule  ===================== */
+html.lux{--haut:102px;--bas:56px;--vue:calc(100vh - var(--haut) - var(--bas))}
+@supports (height:100svh){html.lux{--vue:calc(100svh - var(--haut) - var(--bas))}}
+@media (max-width:900px){html.lux{--haut:93px;--bas:28px}}
+html.lux.clair.prestige.zones.zones.zones.zones main .lxpg{scroll-margin-top:0;box-sizing:border-box;height:auto!important;min-height:100vh!important}
+@supports (height:100lvh){html.lux.clair.prestige.zones.zones.zones.zones main .lxpg{min-height:100lvh!important}}
+html.lux.clair.prestige.zones.zones.zones.zones main .lxpg:not(.lxz):not(#chayalim){padding-top:var(--haut)!important;padding-bottom:var(--bas)!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #rouleau.lxpg,html.lux.clair.prestige.zones.zones.zones.zones main #apropos.lxpg,html.lux.clair.prestige.zones.zones.zones.zones main #etapes.lxpg,html.lux.clair.prestige.zones.zones.zones.zones main #sefer.lxpg{display:flex!important;flex-direction:column!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #gcol.gcol{padding-bottom:0!important}
+
+/* les parts */
+html.lux.clair.prestige.zones.zones.zones.zones main #rouleau .hd{flex:none;margin-bottom:clamp(20px,3.4vh,34px)!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #rouleau #lettres.pan{margin-block:auto!important}
+@media (min-width:901px){
+  html.lux.clair.prestige.zones.zones.zones.zones main #rouleau #lettres.pan{width:min(1180px,calc(100vw - 2*var(--lx-m)))!important;max-width:none!important;margin-inline:auto!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres .lxo-part{height:clamp(84px,calc(100vh - 798px),230px)}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div:not(.pfree){padding-block:14px 20px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree{max-width:none!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree{padding-block:20px!important}
+}
+/* une lettre, un nom */
+html.lux.clair.prestige.zones.zones.zones.zones main .lxz.lxpg{--lh:calc(100vh - 500px);--lh:calc(100svh - 500px);padding:calc(max(var(--lh),220px)*.86 + 40px) 24px var(--bas);justify-content:space-evenly;gap:12px}
+html.lux.clair.prestige.zones.zones.zones.zones main .lxz .lxa{height:max(calc(var(--lh) + 90px),300px)}
+html.lux.clair.prestige.zones.zones.zones.zones main .lxz .lxz-s{height:clamp(110px,19vh,200px)}
+html.lux.clair.prestige.zones.zones.zones.zones main .lxz .lxz-f{margin-top:0}
+/* le projet */
+html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpjh{flex:none;margin:0 auto!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpc{margin-block:auto!important}
+@media (min-width:901px){html.lux.clair.prestige.zones.zones.zones.zones main #apropos .lxo-pj{height:clamp(190px,calc(100vh - 610px),320px)}}
+/* nos Chayalim */
+html.lux.clair.prestige.zones.zones.zones.zones main #chayalim.lxpg{padding:var(--haut) 0 var(--bas)!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chs{row-gap:clamp(22px,3.4vh,40px)!important}
+@media (min-width:1000px){html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chc{--chh:clamp(440px,calc(var(--vue) - 130px),760px)}html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chv{--pw:calc(clamp(440px,calc(var(--vue) - 130px),760px)*.4884)}}
+@media (max-width:999px){html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chv{--pw:calc(clamp(360px,calc(var(--vue) - 284px),620px)*.4884)}html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chc{--chh:clamp(110px,15vh,190px)}}
+html.lux.clair.prestige.zones.zones.zones.zones main #chayalim #gal{display:none!important}
+/* la citation */
+html.lux.clair.prestige.zones.zones.zones.zones main #quote.lxpg{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote q{font-size:clamp(38px,5.4vw,84px)!important;line-height:1.14!important;max-width:15em!important;text-wrap:balance}
+html.lux.clair.prestige.zones.zones.zones.zones main #quote p{font-size:17px!important;line-height:1.65!important;max-width:460px!important;margin-top:34px!important}
+/* l'avancement : titre et mesure d'un côté, parchemin de l'autre ; l'un sous l'autre sur téléphone */
+html.lux.clair.prestige.zones.zones.zones.zones main #prog.lxpg{display:grid!important;align-items:center}
+@media (min-width:901px){
+  html.lux.clair.prestige.zones.zones.zones.zones main #prog .sav{display:grid!important;grid-template-columns:minmax(0,440px) auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(60px,8vw,140px);justify-content:center;align-items:center;width:auto!important;max-width:none!important;margin:0 auto!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #prog .savt{grid-area:1/1;align-self:end;text-align:start!important;align-items:flex-start!important;margin:0 0 34px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #prog .savt *{text-align:start!important;margin-inline:0!important;align-self:flex-start!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #prog .savm{align-items:flex-start!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #prog .savm{grid-area:2/1;width:100%!important;max-width:none!important;margin:0!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #prog .savx{grid-area:3/1;width:100%!important;max-width:none!important;margin:22px 0 0!important}html.lux.clair.prestige.zones.zones.zones.zones main #prog .savx p{text-align:start!important;margin-inline:0!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #prog .savi{grid-area:1/2/5/3;margin:0!important;width:calc(var(--vue)*.7074)!important;max-width:42vw!important}
+}
+@media (max-width:900px){
+  html.lux.clair.prestige.zones.zones.zones.zones main #prog .savt{margin-bottom:18px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #prog .savi{width:min(calc(100vw - 48px),calc((var(--vue) - 350px)*.7074))!important;min-width:178px;margin-inline:auto!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #prog .savm{margin-top:14px!important}html.lux.clair.prestige.zones.zones.zones.zones main #prog .savx{margin-top:12px!important}
+}
+/* les trois gestes */
+html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols{margin-block:auto!important}
+@media (min-width:901px){
+  html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols .col h3{font-size:36px!important;margin-top:28px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols .col p{font-size:17px!important;max-width:320px!important;margin-top:12px!important}
+}
+/* les noms : posés, lisibles, sans défiler */
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hallw{margin:auto!important;width:min(1080px,calc(100vw - 48px))!important;max-width:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:baseline;width:auto!important;gap:clamp(12px,2.6vh,30px) clamp(28px,4vw,64px)!important;animation:none!important;transform:none!important;white-space:normal!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall2,html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:nth-child(n+16){display:none!important}
+@media (max-width:900px){html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:nth-child(n+11){display:none!important}}
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span{font:500 clamp(25px,2.9vw,42px)/1.15 "Cormorant Garamond","David Libre",serif!important;font-style:normal!important;color:#F4F1E8!important;-webkit-text-fill-color:#F4F1E8!important;opacity:1!important;margin:0!important;padding:0!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:before,html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:after{display:none!important}
+html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hx{flex:none;margin:0 auto!important}
+/* contact et signature : une seule page */
+html.lux.clair.prestige.zones.zones.zones.zones main #contact{scroll-margin-top:0;box-sizing:border-box;min-height:46vh;padding:var(--haut) 0 24px!important}
+html.lux.clair.prestige.zones.zones .fzone #fin{box-sizing:border-box;min-height:54vh!important;padding-block:24px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+html.lux.clair.prestige.zones.zones .fzone #fin .fe{height:clamp(76px,13vh,150px)!important;width:auto!important}
+@media (max-width:900px){html.lux.clair.prestige.zones.zones .fzone #fin{padding-block:12px!important}html.lux.clair.prestige.zones.zones .fzone #fin .fl{margin-top:10px!important}html.lux.clair.prestige.zones.zones .fzone #fin .ftag{margin-top:14px!important;letter-spacing:.12em!important;white-space:nowrap}html.lux.clair.prestige.zones.zones .fzone #fin .orn{margin-block:12px 16px!important}}
+
+@media (max-width:900px){
+  /* les parts : quatre lignes nettes, tout se voit d'un coup */
+  html.lux.clair.prestige.zones.zones.zones.zones main #rouleau .hd h2,html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpjh h2{font-size:clamp(32px,9vw,38px)!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #rouleau .ofh p{font-size:15px!important;line-height:1.5!important;margin-top:12px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan{gap:10px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div:not(.pfree){display:grid!important;grid-template-columns:66px minmax(0,1fr) auto!important;column-gap:14px!important;row-gap:2px!important;align-items:center!important;padding:13px 14px!important;min-height:0!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div:not(.pfree)>:not(.lxo):not(.btn){grid-column:2!important;margin:0!important;justify-self:start}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan .lxo-part{grid-column:1!important;grid-row:1/span 4!important;width:66px;height:78px;margin:0!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan .n{font-size:27px!important;line-height:1.1!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan .pdesc{font-size:13.5px!important;line-height:1.35!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div:not(.pfree) .btn{grid-column:3!important;grid-row:1/span 4!important;width:auto!important;margin:0!important;min-height:44px!important;padding:0 16px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div.pbig .disc{position:static!important;margin-top:4px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:2px 14px!important;padding:12px 14px 12px 18px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones[dir=rtl] main #lettres.pan>.pfree{padding:12px 18px 12px 14px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree .eb{grid-area:1/1!important;justify-self:start}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree .amt{grid-area:2/1!important;width:100%!important;max-width:none!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree .btn{grid-area:1/2/3/3!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div.vtc,html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div:hover{transform:none!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree>*{margin:0!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree .btn{width:auto!important;min-height:44px!important;padding:0 16px!important}
+  /* le projet : l'objet d'un côté, le texte de l'autre */
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpc{display:grid!important;gap:10px!important;width:100%}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk{display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;column-gap:14px!important;align-items:center!important;align-content:center!important;padding:14px 16px 14px 10px!important;min-height:0!important}
+  html.lux.clair.prestige.zones.zones.zones.zones[dir=rtl] main #apropos .gpk{padding:14px 10px 14px 16px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk .lxo-pj{grid-column:1;grid-row:1/span 2;height:112px!important;margin:0!important;padding:0!important;-webkit-mask-image:none;mask-image:none}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk h3,html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk p{grid-column:2;margin:0!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk h3{font-size:23px!important;align-self:end}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk p{font-size:14px!important;line-height:1.45!important;margin-top:4px!important;align-self:start}
+  html.lux.clair.prestige.zones.zones.zones.zones main .lxz.lxpg{--lh:calc(100vh - 530px);--lh:calc(100svh - 530px);padding-inline:16px}
+  html.lux.clair.prestige.zones.zones.zones.zones main #etapes .hd{margin-bottom:20px!important}
+}
+@media (max-width:900px) and (max-height:720px){
+  html.lux.clair.prestige.zones.zones.zones.zones main #rouleau .ofh p{display:none!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk .lxo-pj{height:92px!important}
+}
+@media (min-width:600px) and (max-width:900px){html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan,html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpc{max-width:620px;margin-inline:auto!important}}
+
+/* aux bords, les colonnes de lettres laissent le titre respirer */
+html.lux.clair.prestige.zones.zones.zones.zones main .lxz .gct p{margin-top:14px!important}
+@media (max-width:900px){html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols .col:last-child:after{display:none!important}}
+@media (max-width:900px) and (max-height:760px){
+  html.lux.clair.prestige.zones.zones.zones.zones main #etapes .hd h2{font-size:32px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols{gap:14px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk{padding-block:9px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk p{font-size:13.5px!important;line-height:1.4!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk .lxo-pj{height:84px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div:not(.pfree){padding-block:8px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan .pdesc{font-size:13px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chs{row-gap:16px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #chayalim .chc{--chh:92px!important}
+}
+@media (max-width:900px) and (max-height:700px){html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan .pdesc{display:none!important}}
+/* ordinateurs portables peu hauts */
+@media (min-width:901px) and (max-height:800px){
+  html.lux{--haut:88px;--bas:28px}
+  html.lux.clair.prestige.zones.zones.zones.zones main #rouleau .hd h2,html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpjh h2,html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hx h2,html.lux.clair.prestige.zones.zones.zones.zones main #etapes .hd h2,html.lux.clair.prestige.zones.zones.zones.zones main #contact h2{font-size:46px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #rouleau .hd{margin-bottom:14px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #rouleau .ofh p{margin-top:8px!important;max-width:none!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;column-gap:28px!important;padding-block:12px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree>*{margin:0!important;grid-area:auto!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres .lxo-part{height:88px}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div:not(.pfree){padding-block:8px 16px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .lxo-pj{height:clamp(130px,calc(100vh - 540px),220px)}
+  html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span:nth-child(n+13){display:none!important}
+  html.lux.clair.prestige.zones.zones .fzone #fin{padding-block:8px!important}
+  html.lux.clair.prestige.zones.zones .fzone #fin .fe{height:64px!important}
+  html.lux.clair.prestige.zones.zones .fzone #fin .fl{margin-top:4px!important;font-size:56px!important}
+  html.lux.clair.prestige.zones.zones .fzone #fin .ftag{margin-top:10px!important}
+  html.lux.clair.prestige.zones.zones .fzone #fin .orn{margin-block:8px 12px!important}
+}
+/* tablette : mêmes pages, à l'échelle */
+@media (min-width:600px) and (max-width:900px) and (min-height:900px){
+  html.lux.clair.prestige.zones.zones.zones.zones main #rouleau .hd h2,html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpjh h2,html.lux.clair.prestige.zones.zones.zones.zones main #etapes .hd h2,html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hx h2{font-size:54px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #rouleau .ofh p{font-size:18px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan,html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpc{max-width:680px!important;width:100%!important;gap:18px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>div:not(.pfree){grid-template-columns:120px minmax(0,1fr) auto!important;column-gap:26px!important;padding:22px 26px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan .lxo-part{width:120px;height:120px}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan .n{font-size:36px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan .pdesc{font-size:16px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #lettres.pan>.pfree{padding:20px 26px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk{grid-template-columns:170px minmax(0,1fr)!important;column-gap:26px!important;padding:24px 28px 24px 20px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk .lxo-pj{height:170px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk h3{font-size:30px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #apropos .gpk p{font-size:17px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols{width:max-content!important;max-width:560px!important;margin-inline:auto!important;gap:44px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols .col h3{font-size:34px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #etapes .cols .col p{font-size:18px!important}
+  html.lux.clair.prestige.zones.zones.zones.zones main #sefer .hall span{font-size:36px!important}
+}
 </style>
 <script id="lux-js">
 /* =====================================================================
@@ -4656,16 +4812,47 @@ let NOM=null,NV3=null;
   const c0=addCol;addCol=function(k,now){c0(k,now);if(!now)ouvre(1)};
   new MutationObserver(maj).observe(H,{attributes:true,attributeFilter:['lang']});maj()})();
 
+/* ---------------- pages : dès que le geste est fini, la page la plus logique vient se poser, en douceur ---------------- */
+parts.forEach(p=>{const b=p.querySelector('.btn');if(b)b.dataset.i='buy'});
+const PAGES=['#rouleau','.lxz','#apropos','#chayalim','#quote','#prog','#etapes','#sefer'].map(s=>document.querySelector(s)).filter(Boolean);
+PAGES.forEach(e=>e.classList.add('lxpg'));
+/* pendant un trajet commandé (menu, rouleau) ou une saisie au clavier, rien ne retient la page */
+const LIBRE=new Set(),libre=(k,o)=>{o?LIBRE.add(k):LIBRE.delete(k)};
+if(!RM)(function(){const der=$('contact');let doigt=0,tab=0,att=0,af=0,y0=scrollY,sens=1,moi=0;
+  /* chaque arrêt : le haut d'une page, et ce qu'elle a de plus que l'écran (on peut le lire sans être ramené) */
+  const arrets=()=>{const h=innerHeight,max=H.scrollHeight-h,L=[...PAGES,der].filter(Boolean).map(e=>Math.round(e.getBoundingClientRect().top+scrollY));
+    const T=[Math.round(rollY()),...L,max].filter((v,i,a)=>!i||v>a[i-1]+h*.2);
+    return T.map((t,i)=>({t,z:i<T.length-1?Math.max(0,T[i+1]-t-h):0}))};
+  const fin=()=>{if(af){cancelAnimationFrame(af);af=0;moi=0;H.style.scrollBehavior=''}};
+  const glisse=y=>{const a=scrollY,e=y-a;if(Math.abs(e)<2)return;const d=Math.min(780,360+Math.abs(e)*.75);let t0=0;fin();moi=1;H.style.scrollBehavior='auto';
+    const pas=n=>{t0=t0||n;const k=Math.min(1,(n-t0)/d),u=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo(0,a+e*u);if(k<1)af=requestAnimationFrame(pas);else fin()};af=requestAnimationFrame(pas)};
+  const pose=()=>{if(doigt||tab||tweening||AUTO||LIBRE.size||$('mask').classList.contains('on')||(window.visualViewport&&visualViewport.scale>1.02))return;
+    const A=arrets(),y=scrollY;if(y<A[0].t-2)return;let i=0;while(i<A.length-1&&A[i+1].t<=y+2)i++;
+    const c=A[i],s=A[i+1],bas=c.t+c.z;if(!s||y<=bas+2)return;
+    const k=(y-bas)/(s.t-bas);
+    if(sens>0)glisse(k>.07?s.t:bas);else glisse(1-k>.07?(c.z<innerHeight*.2?c.t:bas):s.t)};
+  const arme=()=>{clearTimeout(att);att=setTimeout(pose,130)};
+  addEventListener('scroll',()=>{const y=scrollY;if(y!==y0){sens=y>y0?1:-1;y0=y}if(!moi)arme()},{passive:true});
+  addEventListener('touchstart',()=>{doigt=1;tab=0;fin();clearTimeout(att)},{passive:true,capture:true});
+  ['touchend','touchcancel'].forEach(k=>addEventListener(k,e=>{doigt=e.touches.length;if(!doigt)arme()},{passive:true,capture:true}));
+  addEventListener('wheel',e=>{tab=0;if(Math.abs(e.deltaY)>=4){fin();arme()}},{passive:true,capture:true});
+  addEventListener('pointerdown',e=>{tab=0;fin();if(e.pointerType==='mouse'){doigt=1;clearTimeout(att)}},{passive:true,capture:true});
+  ['pointerup','pointercancel','blur'].forEach(k=>addEventListener(k,e=>{if(e.pointerType==='mouse'||k==='blur'){doigt=0;if(k!=='blur')arme()}},{passive:true,capture:k!=='blur'}));
+  /* au clavier, la tabulation montre l'élément choisi : on ne le déplace pas */
+  addEventListener('keydown',e=>{fin();tab=e.key==='Tab'?1:0},{capture:true})})();
+(function(){const tw=window.tweenTo;let v=0;window.tweenTo=function(y,d){libre('trajet',1);cancelAnimationFrame(v);tw(y,d);const suit=()=>{v=requestAnimationFrame(()=>tweening?suit():libre('trajet',0))};suit()};
+  addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))libre('saisie',1)});addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))libre('saisie',0)},300))})();
+
 /* ---------------- menus : on arrive toujours sur le premier texte de la section, juste sous l'en-tête ----------------
    L'arrivée est recalculée à chaque image : si une photo ou le film change la hauteur de la page en route, on arrive quand même juste. */
 (function(){const j0=jump,hd=document.querySelector('header');let garde=0;
   const haut=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
-  const texte=s=>[...s.querySelectorAll('.eb,h1,h2,h3')].find(e=>e.offsetParent&&e.offsetHeight>2)||s;
-  const cible=e=>Math.max(0,Math.min(H.scrollHeight-innerHeight,Math.round(haut(e)-hd.offsetHeight-(innerWidth<900?28:44))));
-  const stop=()=>{if(!garde)return;garde=0;cancelAnimationFrame(TW);H.style.scrollBehavior='';tweening=0};
+  const texte=s=>s.classList.contains('lxpg')||s.id==='contact'?null:[...s.querySelectorAll('.eb,h1,h2,h3')].find(e=>e.offsetParent&&e.offsetHeight>2)||s;
+  const cible=e=>Math.max(0,Math.min(H.scrollHeight-innerHeight,e.classList.contains('lxpg')||e.id==='contact'?haut(e):Math.round(haut(e)-hd.offsetHeight-(innerWidth<900?28:44))));
+  const stop=()=>{if(!garde)return;garde=0;cancelAnimationFrame(TW);H.style.scrollBehavior='';tweening=0;libre('trajet',0)};
   ['wheel','touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,stop,{passive:true,capture:true}));
-  const va=(s,net)=>{const e=texte(s),y0=scrollY,d=net?0:Math.min(1700,650+Math.abs(cible(e)-y0)*.12);let t0=0;
-    cancelAnimationFrame(TW);garde=1;tweening=1;H.style.scrollBehavior='auto';
+  const va=(s,net)=>{const e=texte(s)||s,y0=scrollY,d=net?0:Math.min(1700,650+Math.abs(cible(e)-y0)*.12);let t0=0;
+    cancelAnimationFrame(TW);garde=1;tweening=1;libre('trajet',1);H.style.scrollBehavior='auto';
     const pas=n=>{if(!garde)return;t0=t0||n;const k=d?Math.min(1,(n-t0)/d):1,u=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,y=cible(e);
       if(k<1)scrollTo(0,y0+(y-y0)*u);else if(Math.abs(scrollY-y)>1)scrollTo(0,y);
       if(n-t0<d+1200)TW=requestAnimationFrame(pas);else stop()};TW=requestAnimationFrame(pas)};
